@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Campiña - Tarifas</title>
+    <link rel="stylesheet" href="../output.css">
+    <!--fuentes-->
+    <style>@import url('https://fonts.googleapis.com/css2?family=Antic+Didone&family=Geologica:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Whisper&display=swap');</style>
+    
+    <!--Iconos-->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=directions_car" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=directions_walk" /> 
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=timer" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=keyboard_arrow_down" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=cancel" />
+    <!--swiper-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
+    <!--Aos--> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css" integrity="sha512-1cK78a1o+ht2JcaW6g8OXYwqpev9+6GqOkz9xmBN9iUUhIndKtxwILGWYOSibOKjLsEdjyjZvYDq/cZwNeak0w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!--Favicon-->
+    <link rel="icon" href="../favicon.png" type="image/x-icon">
+    <!--Leaflet--> 
+    
+    <link rel="stylesheet" href="/libs/leaflet.css" />
+    
+    <style>
+        /* Scrollbar personalizada para la tabla */
+        .table-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .table-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .table-scroll::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        .table-scroll::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+        
+</head>
+
+<body class="w-full max-width-100vw m-0 p-0 ">    <div class="absolute flex flex-row gap-2 top-2 right-2 md:top-4 md:right-4 z-50">
+        <button type="button" class="flex border-2 border-white p-1 justify-center items-center cursor-pointer" onclick="window.open('https://www.facebook.com/profile.php?id=61552521399288', '_blank');" aria-label="Ir a Facebook">
+            <svg class="w-4 h-4 md:w-5 md:h-5 text-white align-middle" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" d="M13.135 6H15V3h-1.865a4.147 4.147 0 0 0-4.142 4.142V9H7v3h2v9.938h3V12h2.021l.592-3H12V6.591A.6.6 0 0 1 12.592 6h.543Z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+        <button type="button" class="flex border-2 border-white p-1 justify-center items-center cursor-pointer" onclick="window.open('https://www.instagram.com/cabanaslacampina.cl/', '_blank');" aria-label="Ir a Instagram">
+            <svg class="w-4 h-4 md:w-5 md:h-5 text-white dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" d="M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm5-3a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8Zm7.597 2.214a1 1 0 0 1 1-1h.01a1 1 0 1 1 0 2h-.01a1 1 0 0 1-1-1ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-5 3a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z" clip-rule="evenodd"/>
+              </svg>     
+        </button>
+    </div>
+<div id="duda" class="fade-out items-center justify-center fixed w-30 text-center align-middle h-6 bottom-20 md:bottom-24 right-2 p-2 md:p-4 rounded-md z-50 text-xs md:text-sm font-geologica text-white bg-black bg-opacity-50">Tienes alguna duda?</div>
+<div id="logoWsp" class="fixed w-10 h-10 md:w-12 md:h-12 bottom-4 right-4 z-[9999]" style="z-index: 9999 !important;"><a href="https://wa.me/56979004253" target="_blank"><img class="w-full h-full" src="https://ik.imagekit.io/kirt8tkpk/img/logowsp.webp" alt="WhatsApp"></a></div>
+<nav id="navbar" aria-label="Navegación principal" class="navbar hidden items-center px-4 sm:px-12 fixed z-50 h-[40px] bg-fondoVerde top-0 left-0 w-full tracking-widest transition-all duration-300 ease-in-out">
+        <div class="container lg:px-2 items-center lg:p-2 flex flex-row  w-full justify-between mx-auto  text-fondoCrema">   
+            <div class="flex flex-row items-center justify-between w-full">
+                <ul id="opcionesNav" class="h-8 flex flex-row items-center justify-start md:justify-start lg:justify-between w-full">
+                    <a href="/" class="w-1/2 md:w-1/3 text-2xl lg:text-3xl font-bold font-whisper tracking-widest 
+                lg:w-1/4">La Campiña</a>
+
+                    
+                <div class="hidden lg:flex z-100 lg:flex-row items-center justify-between w-full">
+                    <a href="/#recinto" class="hover:bg-gray-500 z-100 hover:bg-opacity-40 duration-300 ease-in-out font-antic p-2">Recinto</a>
+                    <a href="/#cabanas" class="hover:bg-gray-500 hover:bg-opacity-40 transition duration-300 ease-in-out font-antic p-2">Cabañas</a>
+                    <a href="/#suites" class="hover:bg-gray-500 hover:bg-opacity-40 transition duration-300 ease-in-out font-antic p-2">Suites</a>
+                    <a href="/#instalaciones" class="hover:bg-gray-500 hover:bg-opacity-40 transition duration-300 ease-in-out font-antic p-2">Instalaciones</a>
+                    <a href="/#panoramas" class="hover:bg-gray-500 hover:bg-opacity-40 transition duration-300 ease-in-out font-antic p-2">Panoramas</a>
+                    <a href="/#ubicacion" class="hover:bg-gray-500 hover:bg-opacity-40 transition duration-300 ease-in-out font-antic p-2">Ubicación</a>
+                    <button type="button" class="flex items-center cursor-pointer" onclick="window.open('https://www.instagram.com/cabanaslacampina.cl/', '_blank');" aria-label="Ir a Instagram">
+                    <svg class="w-6 h-6 text-fondoCrema dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path fill="currentColor" fill-rule="evenodd" d="M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm5-3a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8Zm7.597 2.214a1 1 0 0 1 1-1h.01a1 1 0 1 1 0 2h-.01a1 1 0 0 1-1-1ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-5 3a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z" clip-rule="evenodd"/>
+                    </svg>
+                    </button>
+                    <button type="button" class="flex items-center cursor-pointer" onclick="window.open('https://www.facebook.com/profile.php?id=61552521399288', '_blank');" aria-label="Ir a Facebook">
+                        <svg class="w-6 h-6 text-fondoCrema dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" d="M13.135 6H15V3h-1.865a4.147 4.147 0 0 0-4.142 4.142V9H7v3h2v9.938h3V12h2.021l.592-3H12V6.591A.6.6 0 0 1 12.592 6h.543Z" clip-rule="evenodd"/>
+                          </svg>
+                    </button>
+                </div>
+                        
+                </ul>
+            <!-- Botón de menú visible solo en pantallas pequeñas -->
+                <button id="menu-toggle" class="lg:hidden  items-center px-3 py-2 border rounded text-white border-white hover:text-white hover:border-white" >
+                    <svg class="fill-current h-3 w-3" viewBox="0 0 20 20">
+                    <path d="M0 3h20v2H0V3zm0 6h20v2H0v-2zm0 6h20v2H0v-2zm0 6h20v2H0v-2z"/>
+                    </svg>
+                </button>
+            </div>
+    </div>
+</nav>
+
+<div id="mobile-menu" class="max-h-0 xl:hidden lg:hidden overflow-hidden transition-all duration-300 ease-in-out z-50 fixed top-8 mt-1 right-0  rounded rounded-4 bg-fondoVerde">
+    <ul class="flex flex-col py-4 pb-8 gap-2 items-center text-fondoCrema px-16 ">
+        
+        <li><a href="/#recinto" class="menuMob hidden md:flex hover:bg-gray-500 hover:bg-opacity-40 font-antic">Recinto</a></li>
+        <li><a href="/#cabanas" class="menuMob hover:bg-gray-500 hover:bg-opacity-40 font-antic">Cabañas</a></li>
+        <li><a href="/#suites" class="menuMob hover:bg-gray-500 hover:bg-opacity-40 font-antic">Suites</a></li>
+        <li><a href="/#instalaciones" class="menuMob hover:bg-gray-500 hover:bg-opacity-40 font-antic">Instalaciones</a></li>
+        <li><a href="/#panoramas" class="menuMob hover:bg-gray-500 hover:bg-opacity-40 font-antic">Panoramas</a></li>
+        <li><a href="/#ubicacion" class="menuMob hover:bg-gray-500 hover:bg-opacity-40 font-antic p-2">Ubicación</a></li>
+        <li>
+            <button type="button" class="menuMob flex items-center cursor-pointer" onclick="window.open('https://www.instagram.com/cabanaslacampina.cl/', '_blank');" aria-label="Ir a Instagram">
+                <svg class="w-6 h-6 text-fondoCrema dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path fill="currentColor" fill-rule="evenodd" d="M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm5-3a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8Zm7.597 2.214a1 1 0 0 1 1-1h.01a1 1 0 1 1 0 2h-.01a1 1 0 0 1-1-1ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-5 3a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z" clip-rule="evenodd"/>
+                </svg>
+            </button>
+        </li>
+        <li>
+            <button type="button" class="menuMob flex items-center cursor-pointer" onclick="window.open('https://www.facebook.com/profile.php?id=61552521399288', '_blank');" aria-label="Ir a Facebook">
+                <svg class="w-6 h-6 text-fondoCrema dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" d="M13.135 6H15V3h-1.865a4.147 4.147 0 0 0-4.142 4.142V9H7v3h2v9.938h3V12h2.021l.592-3H12V6.591A.6.6 0 0 1 12.592 6h.543Z" clip-rule="evenodd"/>
+                </svg>
+            </button>
+        </li>
+    </ul>
+</div>
+
+
+<div id="contenedor1" class="bg-fondoVerde z-0 mx-auto  flex flex-col overflow-hidden">
+
+
+<section id="bajada" class="mx-auto min-h-[100vh] w-full sm:w-[95%] md:w-4/5 lg:w-3/5 mt-2 md:mt-4 flex flex-col items-center justify-start py-6 sm:py-8 md:py-12 lg:py-16 px-2 sm:px-4 relative">
+    <h2 id="titulo" class="font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-7xl 2xl:text-8xl font-whisper text-fondoCrema text-center px-2 mb-3 sm:mb-4 md:mb-6">Tarifas</h2>
+
+    <div class="w-full sm:mx-2 md:mx-4 lg:mx-[50px] mb-4 md:mb-6 lg:mb-[30px] mt-2 md:mt-4">
+        <div class="text-black text-center rounded-lg bg-opacity-30 bg-white text-xs sm:text-sm md:text-base lg:text-lg font-poppins px-3 sm:px-4 md:px-6 lg:px-10 xl:px-16 py-4 sm:py-5 md:py-6">
+
+            <!-- ============================================================
+                 PROMOCIONES ACTIVAS
+                 Para editar: cambia el texto de los <li>. Para agregar otra
+                 promo, copia un <li> completo. Si no hay promos, deja solo el
+                 <li> "Por el momento no hay promociones activas."
+                 ============================================================ -->
+            <div id="promociones" class="mb-6 sm:mb-8 border-2 border-fondoVerde rounded-lg bg-white bg-opacity-60 p-3 sm:p-4 md:p-5">
+                <b class="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl block text-center mb-2 sm:mb-3">Promociones activas</b>
+                <ul class="space-y-2">
+                    <li>10% de dcto. sobre tarifas entre el 14 y 17 de diciembre 2026</li>
+                </ul>
+            </div>
+
+            <!-- ============================================================
+                 TABLAS DE TARIFAS
+                 Para editar: cambia los valores de cada celda. Los "$ —" son
+                 marcadores: reemplázalos por el precio real.
+                 ============================================================ -->
+            <i class="text-[10px] sm:text-xs md:text-sm lg:text-base block text-center mb-4">Valores por noche en pesos chilenos. Última actualización: diciembre 2026.</i>
+
+            <div class="mb-6 sm:mb-8">
+                <b class="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl block text-center mb-3 sm:mb-4">Cabañas</b>
+                <div class="overflow-x-auto table-scroll border border-gray-300 rounded-lg">
+                    <table class="w-full min-w-[480px] text-left border-collapse">
+                        <thead class="bg-gray-300/50">
+                            <tr>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-xs sm:text-sm md:text-base">Alojamiento</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-xs sm:text-sm md:text-base">Temporada Baja</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-xs sm:text-sm md:text-base">Temporada Alta</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white align-top">
+                        <tr>
+                            <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-xs sm:text-sm md:text-base">Cabaña 1 (capacidad)</td>
+                            <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-xs sm:text-sm md:text-base">$ —</td>
+                            <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-xs sm:text-sm md:text-base">$ —</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-xs sm:text-sm md:text-base">Cabaña 2 (capacidad)</td>
+                            <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-xs sm:text-sm md:text-base">$ —</td>
+                            <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-xs sm:text-sm md:text-base">$ —</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mb-6 sm:mb-8">
+                <b class="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl block text-center mb-3 sm:mb-4">Suites</b>
+                <div class="overflow-x-auto table-scroll border border-gray-300 rounded-lg">
+                    <table class="w-full min-w-[480px] text-left border-collapse">
+                        <thead class="bg-gray-300/50">
+                            <tr>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-xs sm:text-sm md:text-base">Alojamiento</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-xs sm:text-sm md:text-base">Temporada Baja</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-xs sm:text-sm md:text-base">Temporada Alta</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white align-top">
+                        <tr>
+                            <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-xs sm:text-sm md:text-base">Suite (capacidad)</td>
+                            <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-xs sm:text-sm md:text-base">$ —</td>
+                            <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-xs sm:text-sm md:text-base">$ —</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Notas adicionales (mascotas, persona extra, etc.) -->
+            <p class="leading-relaxed">Para conocer períodos de temporada, plazos de cancelación y demás condiciones, revisa nuestros <a href="/terminos" class="underline font-bold">Términos y Condiciones</a>.</p>
+        </div>
+    </div>
+</section>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js" integrity="sha512-RmCE+nEdKZ45TpbCJgvYvfEDz3XaiGmTTJl6GfyITW3fouks4lNTOkoMXWJ9WA6aQO+3FV8cjA6fvTosOgbCrg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+    AOS.init(); // Asegúrate de que esto se ejecute después de que AOS se haya cargado
+</script>
+<script src="/libs/flowbite.min.js"></script>
+<script src="/libs/leaflet.js"></script>
+<script src="/libs/swiper-bundle.min.js"></script>
+<script type="module" src="../src/js/script.js"></script>
+
+
+
+
+</body>
+
+</html>
