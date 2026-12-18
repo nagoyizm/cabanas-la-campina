@@ -44,7 +44,16 @@
         
 </head>
 
-<body class="w-full max-width-100vw m-0 p-0 ">    <div class="absolute flex flex-row gap-2 top-2 right-2 md:top-4 md:right-4 z-50">
+<body class="w-full max-width-100vw m-0 p-0 bg-fondoVerde">
+<!-- ================================================================
+     INTERRUPTOR DE PROMOCIONES
+     true  = se muestra el recuadro "Promociones activas"
+     false = se oculta por completo
+     ================================================================ -->
+<script>
+    const MOSTRAR_PROMOCIONES = true;
+</script>
+    <div class="absolute flex flex-row gap-2 top-2 right-2 md:top-4 md:right-4 z-50">
         <button type="button" class="flex border-2 border-white p-1 justify-center items-center cursor-pointer" onclick="window.open('https://www.facebook.com/profile.php?id=61552521399288', '_blank');" aria-label="Ir a Facebook">
             <svg class="w-4 h-4 md:w-5 md:h-5 text-white align-middle" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
             <path fill-rule="evenodd" d="M13.135 6H15V3h-1.865a4.147 4.147 0 0 0-4.142 4.142V9H7v3h2v9.938h3V12h2.021l.592-3H12V6.591A.6.6 0 0 1 12.592 6h.543Z" clip-rule="evenodd"/>
@@ -123,11 +132,11 @@
 </div>
 
 
-<div id="contenedor1" class="bg-fondoVerde z-0 mx-auto  flex flex-col overflow-hidden">
+<div id="contenedor1" class="bg-fondoVerde z-0 mx-auto flex flex-col overflow-hidden min-h-screen">
 
 
 <section id="bajada" class="mx-auto min-h-[100vh] w-full sm:w-[95%] md:w-4/5 lg:w-3/5 mt-2 md:mt-4 flex flex-col items-center justify-start py-6 sm:py-8 md:py-12 lg:py-16 px-2 sm:px-4 relative">
-    <h2 id="titulo" class="font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-7xl 2xl:text-8xl font-whisper text-fondoCrema text-center px-2 mb-3 sm:mb-4 md:mb-6">Tarifas</h2>
+    <h2 id="titulo" class="font-bold text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] font-whisper text-fondoCrema text-center px-2 mb-3 sm:mb-4 md:mb-6">Tarifas</h2>
 
     <div class="w-full sm:mx-2 md:mx-4 lg:mx-[50px] mb-4 md:mb-6 lg:mb-[30px] mt-2 md:mt-4">
         <div class="text-black text-center rounded-lg bg-opacity-30 bg-white text-xs sm:text-sm md:text-base lg:text-lg font-poppins px-3 sm:px-4 md:px-6 lg:px-10 xl:px-16 py-4 sm:py-5 md:py-6">
@@ -144,6 +153,7 @@
                     <li>10% de dcto. sobre tarifas entre el 14 y 17 de diciembre 2026</li>
                 </ul>
             </div>
+            <script>if (!MOSTRAR_PROMOCIONES) document.getElementById('promociones').style.display = 'none';</script>
 
             <!-- ============================================================
                  TABLAS DE TARIFAS
@@ -155,24 +165,24 @@
             <div class="mb-6 sm:mb-8">
                 <b class="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl block text-center mb-3 sm:mb-4">Cabañas</b>
                 <div class="overflow-x-auto table-scroll border border-gray-300 rounded-lg">
-                    <table class="w-full min-w-[480px] text-left border-collapse">
+                    <table class="w-full min-w-[560px] text-left border-collapse">
                         <thead class="bg-gray-300/50">
                             <tr>
-                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-xs sm:text-sm md:text-base">Alojamiento</th>
-                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-xs sm:text-sm md:text-base">Temporada Baja</th>
-                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-xs sm:text-sm md:text-base">Temporada Alta</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">Alojamiento</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">Temporada Baja</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">Temporada Alta</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white align-top">
                         <tr>
-                            <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-xs sm:text-sm md:text-base">Cabaña 1 (capacidad)</td>
-                            <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-xs sm:text-sm md:text-base">$ —</td>
-                            <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-xs sm:text-sm md:text-base">$ —</td>
+                            <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Cabaña 1 (capacidad)</td>
+                            <td class="p-3 sm:p-4 md:p-5 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$ —</td>
+                            <td class="p-3 sm:p-4 md:p-5 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$ —</td>
                         </tr>
                         <tr>
-                            <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-xs sm:text-sm md:text-base">Cabaña 2 (capacidad)</td>
-                            <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-xs sm:text-sm md:text-base">$ —</td>
-                            <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-xs sm:text-sm md:text-base">$ —</td>
+                            <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Cabaña 2 (capacidad)</td>
+                            <td class="p-3 sm:p-4 md:p-5 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$ —</td>
+                            <td class="p-3 sm:p-4 md:p-5 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$ —</td>
                         </tr>
                         </tbody>
                     </table>
@@ -182,19 +192,19 @@
             <div class="mb-6 sm:mb-8">
                 <b class="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl block text-center mb-3 sm:mb-4">Suites</b>
                 <div class="overflow-x-auto table-scroll border border-gray-300 rounded-lg">
-                    <table class="w-full min-w-[480px] text-left border-collapse">
+                    <table class="w-full min-w-[560px] text-left border-collapse">
                         <thead class="bg-gray-300/50">
                             <tr>
-                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-xs sm:text-sm md:text-base">Alojamiento</th>
-                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-xs sm:text-sm md:text-base">Temporada Baja</th>
-                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-xs sm:text-sm md:text-base">Temporada Alta</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">Alojamiento</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">Temporada Baja</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">Temporada Alta</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white align-top">
                         <tr>
-                            <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-xs sm:text-sm md:text-base">Suite (capacidad)</td>
-                            <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-xs sm:text-sm md:text-base">$ —</td>
-                            <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-xs sm:text-sm md:text-base">$ —</td>
+                            <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Suite (capacidad)</td>
+                            <td class="p-3 sm:p-4 md:p-5 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$ —</td>
+                            <td class="p-3 sm:p-4 md:p-5 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$ —</td>
                         </tr>
                         </tbody>
                     </table>
