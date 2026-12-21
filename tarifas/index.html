@@ -142,76 +142,162 @@
         <div class="text-black text-center rounded-lg bg-opacity-30 bg-white text-xs sm:text-sm md:text-base lg:text-lg font-poppins px-3 sm:px-4 md:px-6 lg:px-10 xl:px-16 py-4 sm:py-5 md:py-6">
 
             <!-- ============================================================
-                 PROMOCIONES ACTIVAS
-                 Para editar: cambia el texto de los <li>. Para agregar otra
-                 promo, copia un <li> completo. Si no hay promos, deja solo el
-                 <li> "Por el momento no hay promociones activas."
+                 CONVENIOS Y DESCUENTOS
+                 Para editar: cambia el texto de los <li>.
+                 Se muestra/oculta con MOSTRAR_PROMOCIONES (arriba del archivo).
                  ============================================================ -->
             <div id="promociones" class="mb-6 sm:mb-8 border-2 border-fondoVerde rounded-lg bg-white bg-opacity-60 p-3 sm:p-4 md:p-5">
-                <b class="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl block text-center mb-2 sm:mb-3">Promociones activas</b>
+                <b class="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl block text-center mb-2 sm:mb-3">Convenios y descuentos</b>
                 <ul class="space-y-2">
-                    <li>10% de dcto. sobre tarifas entre el 14 y 17 de diciembre 2026</li>
+                    <li><b>Convenios activos:</b> SIDARTE · CONFETSACH · Fundación Africa Dream</li>
+                    <li><b>Descuentos para:</b> clubes de adulto mayor · colegios · otras instituciones</li>
+                    <li>Consulta las condiciones por <a href="https://wa.me/56979004253?text=Hola%2C%20quiero%20consultar%20por%20convenios%20y%20descuentos" target="_blank" class="underline font-bold">WhatsApp</a>.</li>
                 </ul>
             </div>
             <script>if (!MOSTRAR_PROMOCIONES) document.getElementById('promociones').style.display = 'none';</script>
 
             <!-- ============================================================
-                 TABLAS DE TARIFAS
-                 Para editar: cambia los valores de cada celda. Los "$ —" son
-                 marcadores: reemplázalos por el precio real.
+                 TARIFAS — CANAL DIRECTO (IVA incluido)
+                 Para editar: cambia el número dentro de cada <td>.
+                 Cada celda = valor POR NOCHE según el total de noches de la estadía.
                  ============================================================ -->
-            <i class="text-[10px] sm:text-xs md:text-sm lg:text-base block text-center mb-4">Valores por noche en pesos chilenos. Última actualización: diciembre 2026.</i>
+            <i class="text-[10px] sm:text-xs md:text-sm lg:text-base block text-center mb-4">Valores por noche en pesos chilenos, IVA incluido, para reservas directas. Última actualización: diciembre 2026.</i>
 
+            <!-- ===================== CABAÑA CHICA ===================== -->
             <div class="mb-6 sm:mb-8">
-                <b class="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl block text-center mb-3 sm:mb-4">Cabañas</b>
+                <b class="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl block text-center mb-3 sm:mb-4">Cabaña chica · 2 a 5 personas</b>
                 <div class="overflow-x-auto table-scroll border border-gray-300 rounded-lg">
                     <table class="w-full min-w-[560px] text-left border-collapse">
                         <thead class="bg-gray-300/50">
                             <tr>
-                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">Alojamiento</th>
-                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">Temporada Baja</th>
-                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">Temporada Alta</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">Temporada</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">1 noche</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">2 noches</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">3 o más</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white align-top">
-                        <tr>
-                            <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Cabaña 1 (capacidad)</td>
-                            <td class="p-3 sm:p-4 md:p-5 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$ —</td>
-                            <td class="p-3 sm:p-4 md:p-5 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$ —</td>
-                        </tr>
-                        <tr>
-                            <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Cabaña 2 (capacidad)</td>
-                            <td class="p-3 sm:p-4 md:p-5 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$ —</td>
-                            <td class="p-3 sm:p-4 md:p-5 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$ —</td>
-                        </tr>
+                            <tr>
+                                <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Baja · domingo a jueves</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$72.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$66.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$66.000</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Baja · viernes y sábado</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$80.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$75.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$75.000</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Alta (incluye Navidad)</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$100.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$92.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$87.000</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
 
+            <!-- ===================== CABAÑA GRANDE ===================== -->
             <div class="mb-6 sm:mb-8">
-                <b class="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl block text-center mb-3 sm:mb-4">Suites</b>
+                <b class="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl block text-center mb-3 sm:mb-4">Cabaña grande · 2 a 8 personas</b>
                 <div class="overflow-x-auto table-scroll border border-gray-300 rounded-lg">
                     <table class="w-full min-w-[560px] text-left border-collapse">
                         <thead class="bg-gray-300/50">
                             <tr>
-                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">Alojamiento</th>
-                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">Temporada Baja</th>
-                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">Temporada Alta</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">Temporada</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">1 noche</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">2 noches</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">3 o más</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white align-top">
-                        <tr>
-                            <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Suite (capacidad)</td>
-                            <td class="p-3 sm:p-4 md:p-5 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$ —</td>
-                            <td class="p-3 sm:p-4 md:p-5 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$ —</td>
-                        </tr>
+                            <tr>
+                                <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Baja · domingo a jueves</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$88.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$81.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$81.000</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Baja · viernes y sábado</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$100.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$94.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$94.000</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Alta (incluye Navidad)</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$125.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$115.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$107.000</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            <!-- Notas adicionales (mascotas, persona extra, etc.) -->
+            <!-- ===================== SUITES ===================== -->
+            <div class="mb-6 sm:mb-8">
+                <b class="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl block text-center mb-3 sm:mb-4">Suites · 2 personas</b>
+                <div class="overflow-x-auto table-scroll border border-gray-300 rounded-lg">
+                    <table class="w-full min-w-[560px] text-left border-collapse">
+                        <thead class="bg-gray-300/50">
+                            <tr>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">Temporada</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">1 noche</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">2 noches</th>
+                                <th class="p-2 sm:p-2.5 md:p-3 font-semibold text-gray-900 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">3 o más</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white align-top">
+                            <tr>
+                                <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Baja · domingo a jueves</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$57.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$52.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$52.000</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Baja · viernes y sábado</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$62.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$59.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$59.000</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Alta · Clásica y Jardín</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$76.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$70.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$64.000</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 sm:p-2.5 md:p-3 font-bold text-gray-900 border-b border-gray-300 bg-white text-sm sm:text-base md:text-lg lg:text-xl">Alta · con Balcón</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$84.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$77.000</td>
+                                <td class="p-2 sm:p-2.5 md:p-3 text-gray-700 border-b border-gray-300 text-sm sm:text-base md:text-lg lg:text-xl">$70.000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ===================== AÑO NUEVO ===================== -->
+            <div class="mb-6 sm:mb-8 border-2 border-fondoVerde rounded-lg bg-white bg-opacity-60 p-3 sm:p-4 md:p-5">
+                <b class="block text-center mb-2 sm:mb-3">Año Nuevo (29 dic – 3 ene)</b>
+                <p class="leading-relaxed">Las estadías que incluyan la noche del 31 de diciembre o la del 1 de enero requieren mínimo 3 noches. Consulta los valores por <a href="https://wa.me/56979004253?text=Hola%2C%20quiero%20consultar%20por%20A%C3%B1o%20Nuevo" target="_blank" class="underline font-bold">WhatsApp</a>.</p>
+            </div>
+
+            <!-- ===================== CONDICIONES Y EXTRAS ===================== -->
+            <div class="mb-6 sm:mb-8" style="text-align:left;">
+                <b class="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl block text-center mb-3 sm:mb-4">Condiciones y extras</b>
+                <ul class="space-y-2">
+                    <li>• <b>Estadías que combinan días en temporada baja:</b> cada noche se cobra según el día en que cae (domingo a jueves o viernes y sábado). El valor por noche depende del total de noches de la estadía.</li>
+                    <li>• <b>Horarios:</b> temporada baja, check-in de 14:00 a 23:00 y check-out de 11:00 a 12:00. Temporada alta, check-in de 15:00 a 23:00 y check-out de 10:00 a 11:00.</li>
+                    <li>• <b>Mascotas (solo cabañas):</b> $5.000 por noche por mascota. Las suites no admiten mascotas.</li>
+                    <li>• <b>Check-in temprano / check-out tarde</b> (por hora o fracción): cabaña chica $6.000 en baja y $8.000 en alta · cabaña grande $7.000 en baja y $9.000 en alta · suites $5.000 en baja y $7.000 en alta.</li>
+                    <li>• <b>Garantía (cabañas):</b> $20.000 por cabaña, que se devuelve al entregar las llaves, después de revisar la cabaña.</li>
+                </ul>
+            </div>
+
             <p class="leading-relaxed">Para conocer períodos de temporada, plazos de cancelación y demás condiciones, revisa nuestros <a href="/terminos" class="underline font-bold">Términos y Condiciones</a>.</p>
         </div>
     </div>
