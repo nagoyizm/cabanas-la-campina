@@ -312,6 +312,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     navbarLinks.forEach(link => {
         link.addEventListener('click', function(e) {
+            const destino = this.getAttribute('href');
+            if (!destino.startsWith('#') || destino === '#reservar') return; // Tarifas, Términos y Reservar funcionan por su cuenta
             e.preventDefault(); // Evitar el comportamiento predeterminado del enlace
             console.log(`Clicked link: ${this.getAttribute('href')}`); // Verificar el clic
 
@@ -338,7 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // Verificar si el h2 existe antes de calcular la posición
-            const h2Element = targetElement.querySelector('h2'); // Selecciona el h2 dentro de la sección
+            const h2Element = targetElement.querySelector('h1, h2'); // Selecciona el h2 dentro de la sección
             if (!h2Element) {
                 console.error(`Elemento h2 no encontrado en: ${targetId}`);
                 return; // Salir si el h2 no existe
@@ -682,138 +684,112 @@ document.getElementById('logoWsp').addEventListener('mouseout', () => {
 
 
 
-function mandarWSP(mensaje) {
-    const url = `https://wa.me/56979004253?text=${mensaje}`; // El enlace que deseas abrir
-    window.open(url, '_blank'); // Abre el enlace en una nueva ventana o pestaña
+// ================================================================
+// FORMULARIO DE RESERVA -> WHATSAPP
+// ================================================================
+const NUMERO_WSP = '56979004253';
+const modalReserva = document.getElementById('modalReserva');
+const rs = id => document.getElementById(id);
+
+// Muestra la pregunta de mascota (cabañas) o de niños (suites) según lo elegido
+function ajustarCamposReserva() {
+    const opcion = rs('rsAlojamiento').selectedOptions[0];
+    const tipo = opcion ? opcion.dataset.tipo : '';
+    rs('rsCampoMascota').style.display = tipo === 'suite' ? 'none' : 'block';
+    rs('rsCampoInfante').style.display = tipo === 'suite' ? 'block' : 'none';
 }
 
-//funcion para modal para mandar arriendo
-const botonEnvioSuites=document.getElementById('botonEnvioSuites');
-// Temporariamente desactivar la funcionalidad del botón
-botonEnvioSuites.addEventListener('click',(event)=>  
-{   
-    event.preventDefault();
-   
-    let adicional = document.getElementById('adicional').value || ''; // Guardar como texto vacío si no hay contenido
-    const fechaInicio = new Date(document.getElementById('fechaInicio').value); // Obtener el valor del input
-    const fechaTermino = new Date(document.getElementById('fechaTermino').value); // Obtener el valor del input
-    const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-    const diaCheckIn = String(fechaInicio.getUTCDate()).padStart(2, '0'); // Corregido: padStart debe aplicarse después de convertir a String
-    const mesCheckIn = meses[fechaInicio.getMonth()]; // Obtener el nombre del mes
-    const anioCheckin = fechaInicio.getFullYear();
-    const diaCheckOut = String(fechaTermino.getUTCDate()).padStart(2, '0'); // Corregido: padStart debe aplicarse después de convertir a String
-    const mesCheckOut = meses[fechaTermino.getMonth()]; // Obtener el nombre del mes
-    const anioCheckOut = fechaTermino.getFullYear();
-    const checkboxSuite=document.getElementById('checkboxSuite');
+function abrirReserva(alojamiento) {
+    if (alojamiento) rs('rsAlojamiento').value = alojamiento;
+    ajustarCamposReserva();
+    const hoy = new Date();
+    const min = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
+    rs('rsLlegada').min = min;
+    rs('rsSalida').min = rs('rsLlegada').value || min;
+    rs('rsError').style.display = 'none';
+    modalReserva.classList.add('abierto');
+    document.body.style.overflow = 'hidden';
+}
 
-    const inputs = ['selectSuites','cantidadPersonas', 'infantesSuite'];
-    const [selectSuites, cantidadPersonas, infantes] = inputs.map(id => document.getElementById(id).value);
-    console.log(selectSuites, fechaInicio, fechaTermino, cantidadPersonas, infantes);
+function cerrarReserva() {
+    modalReserva.classList.remove('abierto');
+    document.body.style.overflow = '';
+    if (location.hash === '#reservar') history.replaceState(null, '', location.pathname);
+}
 
-    
-    if (fechaInicio > fechaTermino) {
-        alert("La fecha de inicio no puede ser después de la fecha de término.");
-        return; // Salir de la función si la validación falla
-    }
-    if (fechaTermino < fechaInicio) {
-        alert("La fecha de término no puede ser antes de la fecha de inicio.");
-        return; // Salir de la función si la validación falla
-    }
+// Las fechas se arman a mediodía, hora local, para que nunca cambien de día ni de mes
+function leerFecha(valor) {
+    if (!valor) return null;
+    const [anio, mes, dia] = valor.split('-').map(Number);
+    return new Date(anio, mes - 1, dia, 12);
+}
+const fechaTexto = f => f.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
-    if (cantidadPersonas === "0" || cantidadPersonas < 1) { // Verifica si es 0 o negativo
-        alert("Debe especificar un número de personas."); // Alerta si el valor es 0 o negativo
-        return; // Salir de la función si la validación falla
-    }
+rs('rsAlojamiento').addEventListener('change', ajustarCamposReserva);
+rs('rsLlegada').addEventListener('change', () => { if (rs('rsLlegada').value) rs('rsSalida').min = rs('rsLlegada').value; });
+rs('rsCerrar').addEventListener('click', cerrarReserva);
+modalReserva.addEventListener('click', e => { if (e.target === modalReserva) cerrarReserva(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarReserva(); });
 
-    if (infantes !== "Sí" && infantes !== "No") {
-        alert("Debe especificar si viene con infantes");
-        return; // Salir de la función si la validación falla
-    }
-    
-    if(!checkboxSuite.checked){
-        alert("Debe indicar que leyó todo lo que incluye la cabaña");
+rs('formReserva').addEventListener('submit', e => {
+    e.preventDefault();
+    const alojamiento = rs('rsAlojamiento').value;
+    const esSuite = alojamiento.startsWith('Suite');
+    const llegada = leerFecha(rs('rsLlegada').value);
+    const salida = leerFecha(rs('rsSalida').value);
+    const personas = Number(rs('rsPersonas').value);
+    const extra = esSuite ? rs('rsInfante').value : rs('rsMascota').value;
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+
+    let error = '';
+    if (!alojamiento) error = 'Elija el alojamiento que busca.';
+    else if (!llegada) error = 'Elija la fecha de llegada.';
+    else if (llegada < hoy) error = 'La fecha de llegada ya pasó. Elija otra.';
+    else if (!salida) error = 'Elija la fecha de salida.';
+    else if (salida <= llegada) error = 'La fecha de salida debe ser posterior a la de llegada.';
+    else if (!Number.isInteger(personas) || personas < 1) error = 'Indique cuántas personas vienen.';
+    else if (!extra) error = esSuite ? 'Indique si viene con niños.' : 'Indique si viene con mascota.';
+    if (error) {
+        rs('rsError').textContent = error;
+        rs('rsError').style.display = 'block';
+        rs('rsError').scrollIntoView({ block: 'center' });
         return;
     }
 
-    let mensaje = `Hola!\nMe gustaría cotizar/reservar una ${selectSuites} con check-in el ${diaCheckIn} de ${mesCheckIn} del ${anioCheckin} y check-out el ${diaCheckOut} de ${mesCheckOut} del ${anioCheckOut}.\nLa cantidad de personas es ${cantidadPersonas}.\n${infantes} contamos con infante acompañante.\n${adicional}`; // Corregido: espacio agregado antes de "desde"
+    rs('rsError').style.display = 'none';
 
-    mensaje = encodeURIComponent(mensaje);
-    mandarWSP(mensaje);
-    document.getElementById('fechaInicio').value=''
-    document.getElementById('fechaTermino').value=''
-    // Reiniciar los valores de todos los inputs
-    inputs.forEach(id => {
-        document.getElementById(id).value = ''; // Establecer el valor de cada input a vacío
-    });
-    document.getElementById('adicional').value = ''; // Asegurarse de reiniciar el campo adicional
+    const noches = Math.round((salida - llegada) / 86400000);
+    const comentario = rs('rsComentario').value.trim();
+    const lineas = [
+        'Hola, quiero cotizar/reservar:',
+        `*Alojamiento:* ${alojamiento}`,
+        `*Llegada:* ${fechaTexto(llegada)}`,
+        `*Salida:* ${fechaTexto(salida)}`,
+        `*Noches:* ${noches}`,
+        `*Personas:* ${personas}`,
+        esSuite ? `*Niños:* ${extra}` : `*Mascota:* ${extra}`
+    ];
+    if (comentario) lineas.push(`*Comentario:* ${comentario}`);
+
+    const url = `https://wa.me/${NUMERO_WSP}?text=${encodeURIComponent(lineas.join('\n'))}`;
+    // Si el navegador bloquea la ventana nueva (pasa dentro de Instagram o Facebook), abre en la misma
+    if (!window.open(url, '_blank')) window.location.href = url;
 });
 
-
-
-const botonEnvioCabanas=document.getElementById('botonEnvioCabanas');
-botonEnvioCabanas.addEventListener('click',(event)=> 
-{   event.preventDefault();
-    
-    let adicional = document.getElementById('adicionalC').value || ''; // Guardar como texto vacío si no hay contenido
-    const fechaInicio = new Date(document.getElementById('fechaInicioC').value); // Obtener el valor del input
-    const fechaTermino = new Date(document.getElementById('fechaTerminoC').value); // Obtener el valor del input
-    const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-    const diaCheckIn = String(fechaInicio.getUTCDate()).padStart(2, '0'); // Corregido: padStart debe aplicarse después de convertir a String
-    const mesCheckIn = meses[fechaInicio.getMonth()]; // Obtener el nombre del mes
-    const anioCheckin = fechaInicio.getFullYear();
-    const diaCheckOut = String(fechaTermino.getUTCDate()).padStart(2, '0'); // Corregido: padStart debe aplicarse después de convertir a String
-    const mesCheckOut = meses[fechaTermino.getMonth()]; // Obtener el nombre del mes
-    const anioCheckOut = fechaTermino.getFullYear();
-    const checkboxCabana = document.getElementById('checkboxCabana')
-    const inputs = ['selectCabanas','cantidadPersonasC', 'mascotaC'];
-    const [selectCabanas, cantidadPersonas, mascotas] = inputs.map(id => document.getElementById(id).value);
-    console.log(selectCabanas, fechaInicio, fechaTermino, cantidadPersonas, mascotas);
-
-
-    if (fechaInicio > fechaTermino) {
-        alert("La fecha de inicio no puede ser después de la fecha de término.");
-        return; // Salir de la función si la validación falla
-    }
-    if (fechaTermino < fechaInicio) {
-        alert("La fecha de término no puede ser antes de la fecha de inicio.");
-        return; // Salir de la función si la validación falla
-    }
-
-    if (cantidadPersonas === "0" || cantidadPersonas < 1) { // Verifica si es 0 o negativo
-        alert("Debe especificar un número de personas."); // Alerta si el valor es 0 o negativo
-        return; // Salir de la función si la validación falla
-    }
-
-    if (mascotas !== "Si" && mascotas !== "No") {
-        alert("Debe especificar si viene con mascotas");
-        return; // Salir de la función si la validación falla
-    }
-    
-    if(!checkboxCabana.checked){
-        alert("Debe indicar que leyó todo lo que incluye la cabaña");
-        return;
-    }
-
-    let mensaje = `Hola!\nMe gustaría cotizar/reservar una ${selectCabanas} con check-in el ${diaCheckIn} de ${mesCheckIn} del ${anioCheckin} y check-out el ${diaCheckOut} de ${mesCheckOut} del ${anioCheckOut}.\nLa cantidad de personas es ${cantidadPersonas}.\n${mascotas} contamos con mascota.\n${adicional}`; // Corregido: espacio agregado antes de "desde"
-
-
-    mensaje = encodeURIComponent(mensaje);
-    mandarWSP(mensaje);
-    
-    document.getElementById('fechaInicioC').value=''
-    document.getElementById('fechaTerminoC').value=''
-    // Reiniciar los valores de todos los inputs
-    inputs.forEach(id => {
-        document.getElementById(id).value = ''; // Establecer el valor de cada input a vacío
-    });
-    document.getElementById('adicionalC').value = ''; // Asegurarse de reiniciar el campo adicional
-
+// Cualquier enlace a #reservar abre el formulario (también al llegar desde otra página)
+document.addEventListener('click', e => {
+    const enlace = e.target.closest('a[href="#reservar"]');
+    if (!enlace) return;
+    e.preventDefault();
+    abrirReserva();
 });
+if (location.hash === '#reservar') abrirReserva();
+window.addEventListener('hashchange', () => { if (location.hash === '#reservar') abrirReserva(); });
 
-const cabana1 = `<br>En el primer piso cuenta con una pieza con cama de dos plazas con baño en suite, living-comedor con cocina y baño independiente. En el segundo piso hay una habitación abierta y otra cerrada. En la abierta hay tres camas de una plaza, y en la cerrada hay dos camas de una plaza (<i>opción de sofá cama según disponibilidad</i>) <b>Admite mascotas</b>.<br><br>
+const cabana1 = `<br>En el primer piso cuenta con una pieza con cama de dos plazas con baño en suite, living-comedor con cocina y baño independiente. En el segundo piso hay una habitación abierta y otra cerrada. En la abierta hay tres camas de una plaza, y en la cerrada hay dos camas de una plaza (<i>incluye futón para 1 persona extra, a solicitud; en Año Nuevo tiene costo adicional</i>). <b>Admite mascotas</b>.<br><br>
 <strong>Incluye:</strong>
     <br>-Ropa de cama, juego de toallas (de cuerpo x6, de mano x2, de pie x2).
-    <br>-Rollo de papel higiénico(x2), jabón líquido(2x 30ml), shampoo(2x 30ml) y acondicionador(2x 30ml).
+    <br>-Rollo de papel higiénico(x2), shampoo (2x 30ml), acondicionador (2x 30ml) y jabón líquido (2x 30ml).
     <br>-Vajilla, tetera, refrigerador, microondas, detergente lavalozas, y fósforos.
     <br>-Televisor con DirecTV.
     <br>-Quincho privado con comedor en terraza.
@@ -824,11 +800,11 @@ const cabana1 = `<br>En el primer piso cuenta con una pieza con cama de dos plaz
 
 <strong>IMPORTANTE: Se deja GARANTÍA DE 20mil con devolución contra entrega de llaves y revisión del inmueble. La cabaña no cuenta con Wi-Fi.</strong><br><br>`;
 
-const cabana2 = `<br>En el primer piso cuenta con una pieza con cama dos plazas, living-comedor con cocina y baño independiente. En el segundo piso abierto, se encuentran dos camas de una plaza (<i>opción de sofá cama según disponibilidad</i>). <b>Admite mascotas</b>.<br><br>
+const cabana2 = `<br>En el primer piso cuenta con una pieza con cama dos plazas, living-comedor con cocina y baño independiente. En el segundo piso abierto, se encuentran dos camas de una plaza (<i>incluye futón para 1 persona extra, a solicitud; en Año Nuevo tiene costo adicional</i>). <b>Admite mascotas</b>.<br><br>
 <strong>Incluye:</strong>
 
     <br>-Ropa de cama, juego de toallas (de cuerpo x4, de mano x1, de pie x1).
-    <br>-Rollo de papel higiénico(x1), jabón líquido(30ml), shampoo(30ml) y acondicionador(30ml).
+    <br>-Rollo de papel higiénico(x1), shampoo (30ml), acondicionador (30ml) y jabón líquido (30ml).
     <br>-Vajilla, tetera, refrigerador, microondas, detergente lavalozas, y fósforos.
     <br>-Televisor con DirecTV.
     <br>-Quincho privado con comedor en terraza.
@@ -974,7 +950,7 @@ const suitesInfo = {
             'https://ik.imagekit.io/kirt8tkpk/img/suites/4.jpg?v=2',
             'https://ik.imagekit.io/kirt8tkpk/img/suites/14.png'
         ],
-        parrafo: `<br>Se encuentra en un 1er piso con vista al jardín, y cuenta con una cama de dos plazas, ducha frente a la cama, espacio con lavaplatos y mueble para loza, un baño, y una mesita con dos sillas (<i>opción de cama inflable extra por costo adicional y según disponibilidad</i>). <b>No admite mascotas</b>. <br><br><strong>Incluye:</strong><br>-Ropa de cama, juego de toallas (de cuerpo x2, de mano x1, de pie x1), y secador de cabello. <br>-Rollo de papel higiénico(x1), jabón líquido(20ml), shampoo/acondicionador(20ml) y crema humectante(20ml). <br>-Vajilla, frigobar, hervidor eléctrico, sobres de café, azúcar/endulzante de cortesía, y detergente lavalozas. <br>-Televisor con DirecTV. <br>-Acceso a quinchos grandes y comedores comunitarios al exterior. <br>-Estacionamiento. <br>-Wifi. <br>-Acceso a juegos infantiles. <br>-Acceso a piscinas al aire libre (10:30~20:30hrs) <b>SOLO desde diciembre hasta Semana Santa</b>. <br><br> <strong>IMPORTANTE: Se solicitará una GARANTÍA DE $20.000, la cual será reembolsada al momento de la entrega de llaves y tras la revisión del inmueble. Se prohíben los ruidos y la música a alto volumen; a partir de las 21:00 horas, se solicita mantener el silencio para favorecer el descanso de todos los huéspedes. Por seguridad, no se permite conectar aparatos de alto consumo eléctrico.</strong><br><br>`
+        parrafo: `<br>Se encuentra en un 1er piso con vista al jardín, y cuenta con una cama de dos plazas, ducha frente a la cama, espacio con lavaplatos y mueble para loza, un baño, y una mesita con dos sillas (<i>opción de cama inflable extra por costo adicional y según disponibilidad</i>). <b>No admite mascotas</b>. <br><br><strong>Incluye:</strong><br>-Ropa de cama, juego de toallas (de cuerpo x2, de mano x1, de pie x1), y secador de cabello. <br>-Rollo de papel higiénico(x1), shampoo (20ml), acondicionador (20ml) y jabón líquido (20ml). <br>-Vajilla, frigobar, hervidor eléctrico, sobres de café, azúcar/endulzante de cortesía, y detergente lavalozas. <br>-Televisor con DirecTV. <br>-Acceso a quinchos grandes y comedores comunitarios al exterior. <br>-Estacionamiento. <br>-Wifi. <br>-Acceso a juegos infantiles. <br>-Acceso a piscinas al aire libre (10:30~20:30hrs) <b>SOLO desde diciembre hasta Semana Santa</b>. <br><br> <strong>IMPORTANTE: Se solicitará una GARANTÍA DE $20.000, la cual será reembolsada al momento de la entrega de llaves y tras la revisión del inmueble. Se prohíben los ruidos y la música a alto volumen; a partir de las 21:00 horas, se solicita mantener el silencio para favorecer el descanso de todos los huéspedes. Por seguridad, no se permite conectar aparatos de alto consumo eléctrico.</strong><br><br>`
     },
     'Balcón de 1 a 2 personas': {
         imagenes: [
@@ -984,7 +960,7 @@ const suitesInfo = {
             'https://ik.imagekit.io/kirt8tkpk/img/suites/12.jpg?v=3',
             'https://ik.imagekit.io/kirt8tkpk/img/suites/13.png'
         ],
-        parrafo: `<br>Se encuentra en un 2do piso con balcón, vista al jardín y piscina (verano), y cuenta con una cama de dos plazas, espacio con lavaplatos y mueble para loza, un baño con ducha, y una mesita con dos sillas. (<i>opción de cama inflable extra por costo adicional y según disponibilidad</i>). <b>No admite mascotas</b>. <br><br><strong>Incluye:</strong><br>-Ropa de cama, juego de toallas (de cuerpo x2, de mano x1, de pie x1), y secador de cabello. <br>-Rollo de papel higiénico(x1), jabón líquido(20ml), shampoo/acondicionador(20ml) y crema humectante(20ml). <br>-Vajilla, frigobar, y detergente lavalozas. <br>-Televisor con DirecTV y ventilador. <br>-Acceso a quinchos grandes con comedores comunitarios al exterior y coffee bar de cortesía en área común interior. <br>-Estacionamiento. <br>-Wifi. <br>-Acceso a juegos infantiles. <br>-Acceso a piscinas al aire libre (10:30~20:30hrs) <b>SOLO desde diciembre hasta Semana Santa</b>. <br><br> <strong>IMPORTANTE: Se solicitará una GARANTÍA DE $20.000, la cual será reembolsada al momento de la entrega de llaves y tras la revisión del inmueble. Se prohíben los ruidos y la música a alto volumen; a partir de las 21:00 horas, se solicita mantener el silencio para favorecer el descanso de todos los huéspedes. Por seguridad, no se permite conectar aparatos de alto consumo eléctrico.</strong><br><br>`
+        parrafo: `<br>Se encuentra en un 2do piso con balcón, vista al jardín y piscina (verano), y cuenta con una cama de dos plazas, espacio con lavaplatos y mueble para loza, un baño con ducha, y una mesita con dos sillas. (<i>opción de cama inflable extra por costo adicional y según disponibilidad</i>). <b>No admite mascotas</b>. <br><br><strong>Incluye:</strong><br>-Ropa de cama, juego de toallas (de cuerpo x2, de mano x1, de pie x1), y secador de cabello. <br>-Rollo de papel higiénico(x1), shampoo (20ml), acondicionador (20ml) y jabón líquido (20ml). <br>-Vajilla, frigobar, y detergente lavalozas. <br>-Televisor con DirecTV y ventilador. <br>-Acceso a quinchos grandes con comedores comunitarios al exterior y coffee bar de cortesía en área común interior. <br>-Estacionamiento. <br>-Wifi. <br>-Acceso a juegos infantiles. <br>-Acceso a piscinas al aire libre (10:30~20:30hrs) <b>SOLO desde diciembre hasta Semana Santa</b>. <br><br> <strong>IMPORTANTE: Se solicitará una GARANTÍA DE $20.000, la cual será reembolsada al momento de la entrega de llaves y tras la revisión del inmueble. Se prohíben los ruidos y la música a alto volumen; a partir de las 21:00 horas, se solicita mantener el silencio para favorecer el descanso de todos los huéspedes. Por seguridad, no se permite conectar aparatos de alto consumo eléctrico.</strong><br><br>`
     },
     'Clásica de 1 a 2 personas': {
         imagenes: [
@@ -994,7 +970,7 @@ const suitesInfo = {
             'https://ik.imagekit.io/kirt8tkpk/img/suites/12.jpg?v=3',
             'https://ik.imagekit.io/kirt8tkpk/img/suites/15.png'
         ],
-        parrafo: `<br>Se encuentra en un 2do piso con vista trasera, y cuenta con una cama de dos plazas, espacio con lavaplatos y mueble para loza, un baño con ducha, y una mesita con dos sillas. (<i>opción de cama inflable extra por costo adicional y según disponibilidad</i>). <b>No admite mascotas</b>. <br><br><strong>Incluye:</strong><br>-Ropa de cama, juego de toallas (de cuerpo x2, de mano x1, de pie x1), y secador de cabello. <br>-Rollo de papel higiénico(x1), jabón líquido(20ml), shampoo/acondicionador(20ml) y crema humectante(20ml). <br>-Vajilla, frigobar, y detergente lavalozas. <br>-Televisor con DirecTV. <br>-Acceso a quinchos grandes con comedores comunitarios al exterior y coffee bar de cortesía en área común interior. <br>-Estacionamiento. <br>-Wifi. <br>-Acceso a juegos infantiles. <br>-Acceso a piscinas al aire libre (10:30~20:30hrs) <b>SOLO desde diciembre hasta Semana Santa</b>. <br><br> <strong>IMPORTANTE: Se solicitará una GARANTÍA DE $20.000, la cual será reembolsada al momento de la entrega de llaves y tras la revisión del inmueble. Las suites no disponen de conexión Wi-Fi. Se prohíben los ruidos y la música a alto volumen; a partir de las 21:00 horas, se solicita mantener el silencio para favorecer el descanso de todos los huéspedes. Por seguridad, no se permite conectar aparatos de alto consumo eléctrico.</strong><br><br>`
+        parrafo: `<br>Se encuentra en un 2do piso con vista trasera, y cuenta con una cama de dos plazas, espacio con lavaplatos y mueble para loza, un baño con ducha, y una mesita con dos sillas. (<i>opción de cama inflable extra por costo adicional y según disponibilidad</i>). <b>No admite mascotas</b>. <br><br><strong>Incluye:</strong><br>-Ropa de cama, juego de toallas (de cuerpo x2, de mano x1, de pie x1), y secador de cabello. <br>-Rollo de papel higiénico(x1), shampoo (20ml), acondicionador (20ml) y jabón líquido (20ml). <br>-Vajilla, frigobar, y detergente lavalozas. <br>-Televisor con DirecTV. <br>-Acceso a quinchos grandes con comedores comunitarios al exterior y coffee bar de cortesía en área común interior. <br>-Estacionamiento. <br>-Wifi. <br>-Acceso a juegos infantiles. <br>-Acceso a piscinas al aire libre (10:30~20:30hrs) <b>SOLO desde diciembre hasta Semana Santa</b>. <br><br> <strong>IMPORTANTE: Se solicitará una GARANTÍA DE $20.000, la cual será reembolsada al momento de la entrega de llaves y tras la revisión del inmueble. Las suites no disponen de conexión Wi-Fi. Se prohíben los ruidos y la música a alto volumen; a partir de las 21:00 horas, se solicita mantener el silencio para favorecer el descanso de todos los huéspedes. Por seguridad, no se permite conectar aparatos de alto consumo eléctrico.</strong><br><br>`
     }
 };
 
@@ -1173,66 +1149,14 @@ instalaciones.forEach(instalacion => {
 });
 
 
-const botonCabanas=document.getElementById('botonCabanas')
-botonCabanas.addEventListener('click',()=> {
-    const modal = document.getElementById('crud-modal');
-    const subtituloModalCabana=document.getElementById('subtituloModalCabana')
-    subtituloModalCabana.innerHTML = `${selectCabanas.value.charAt(0).toUpperCase()}${selectCabanas.value.slice(1)}`;
-    modal.classList.remove('hidden');
-    
-    // Esperar un breve momento para permitir que la clase 'hidden' se elimine antes de cambiar la opacidad
-    setTimeout(() => {
-        modal.classList.remove('opacity-0');
-        modal.classList.add('opacity-100', 'flex');
-    }, 10); // 10 ms de retraso para permitir la transición
-})
-
-const cerrarModal1=document.getElementById('cerrarModal1')
-cerrarModal1.addEventListener('click',()=> {
-    const modal = document.getElementById('crud-modal');
-    
-    // Cambiar la opacidad a 0 para aplicar fade-out
-    modal.classList.remove('opacity-100');
-    modal.classList.add('opacity-0');
-
-    // Esperar a que termine la transición antes de ocultar el modal
-    setTimeout(() => {
-        modal.classList.add('hidden'); // Ocultar el modal
-        modal.classList.remove('flex'); // Remover la clase flex
-    }, 500); // Debe coincidir con la duración de la transición
-})
-
-const botonsuites=document.getElementById('botonSuites')
-botonsuites.addEventListener('click',()=> {
-    const subtituloModalSuite=document.getElementById('subtituloModalSuite')
-    subtituloModalSuite.innerHTML = `${selectSuites.value.charAt(0).toUpperCase()}${selectSuites.value.slice(1)}`
-    const modal = document.getElementById('crud-modal2');
-    
-    modal.classList.remove('hidden');
-    
-    // Esperar un breve momento para permitir que la clase 'hidden' se elimine antes de cambiar la opacidad
-    setTimeout(() => {
-        modal.classList.remove('opacity-0');
-        modal.classList.add('opacity-100', 'flex');
-    }, 10); // 10 ms de retraso para permitir la transición
-})
-
-const cerrarModal2=document.getElementById('cerrarModal2')
-cerrarModal2.addEventListener('click',()=> {
-    const modal = document.getElementById('crud-modal2');
-    
-    // Cambiar la opacidad a 0 para aplicar fade-out
-    modal.classList.remove('opacity-100');
-    modal.classList.add('opacity-0');
-
-    // Esperar a que termine la transición antes de ocultar el modal
-    setTimeout(() => {
-        modal.classList.add('hidden'); // Ocultar el modal
-        modal.classList.remove('flex'); // Remover la clase flex
-    }, 500); // Debe coincidir con la duración de la transición
-})
-
-
+// Botones "Cotizar/Reservar" de cada sección: abren el formulario con el alojamiento ya elegido
+document.getElementById('botonCabanas').addEventListener('click', () => {
+    const v = selectCabanas.value;
+    abrirReserva(v.charAt(0).toUpperCase() + v.slice(1));
+});
+document.getElementById('botonSuites').addEventListener('click', () => {
+    abrirReserva(`Suite ${selectSuites.value.split(' ')[0]}`);
+});
 
 const ruta = (inicio, final, arrayRuta) => {
     // Dibuja la ruta con una línea
@@ -1667,7 +1591,8 @@ function mostrarNavbar() {
     const rect = carruselSection.getBoundingClientRect();
 
     // Verifica si la sección 'carrusel' está completamente fuera de la ventana
-    if (rect.bottom < 0) { // Cambiado para verificar si está fuera
+    if (rect.bottom < 0 || window.innerWidth < 1280) { // En celular y tablet, siempre visible
+        // Mostrar el menú
         navbar.classList.remove('hidden', 'opacity-0'); // Mostrar la navbar
         navbar.classList.add('flex', 'opacity-100'); // Asegúrate de que sea visible
     } else {
@@ -1685,6 +1610,7 @@ function mostrarNavbar() {
 
 // Agregar el evento de scroll
 window.addEventListener('scroll', mostrarNavbar);
+window.addEventListener('resize', mostrarNavbar);
 
 // Llamar a la función al cargar la página para verificar la posición inicial
 mostrarNavbar();
