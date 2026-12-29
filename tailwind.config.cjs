@@ -4,8 +4,23 @@ module.exports = {
     "./src/**/*.{html,js}",
     "./*.html",
     "./index.html",
-    "./prueba1/**/*.{html,js}",
     "./node_modules/flowbite/**/*.js"
+  ],
+
+  // Clases que usan las páginas Tarifas y Términos. No las borre: al publicar,
+  // el sitio vuelve a generar output.css y sin esta lista esas páginas se desarman.
+  safelist: [
+    "border-fondoVerde",
+    "border-gray-300",
+    "font-poppins",
+    "font-semibold",
+    "h-10",
+    "lg:mx-[50px]",
+    "md:p-5",
+    "p-3",
+    "px-2",
+    "text-6xl",
+    "w-10"
   ],
 
   theme: {

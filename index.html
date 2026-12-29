@@ -78,7 +78,9 @@
             .al-texto > a { order: 4; margin-top: .9rem; }
         }
 
-        .al-texto h3 { text-align: center; }
+        .al-texto { overflow-x: hidden !important; }
+        .al-texto h3 { text-align: center; line-height: 1.15 !important; padding: .25rem .5rem; }
+        .al-texto p { margin-left: auto !important; margin-right: auto !important; flex-shrink: 1; }
 
         /* ===== Foto ampliada ===== */
         #visor { display: none; position: fixed; inset: 0; z-index: 10001; background: rgba(0,0,0,.94); }
@@ -124,7 +126,7 @@
           </svg>     
     </button>
 <div id="duda" class="fade-out items-center justify-center fixed w-30 text-center align-middle h-6 bottom-20 right-2 p-4 rounded-md z-50 text-sm font-geologica text-white bg-black bg-opacity-50">Tienes alguna duda?</div>
-<div id="logoWsp" class="fixed w-12 h-12 bottom-4 right-4 z-50"><a href="https://wa.me/56979004253" target="_blank"><img src="https://ik.imagekit.io/kirt8tkpk/img/logowsp.webp" alt="Escribir por WhatsApp"></a></div>
+<div id="logoWsp" class="fixed w-12 h-12 bottom-4 right-4 z-50" style="width: 48px; height: 48px;"><a href="https://wa.me/56979004253" target="_blank"><img src="https://ik.imagekit.io/kirt8tkpk/img/logowsp.webp" alt="Escribir por WhatsApp"></a></div>
 <nav id="navbar" aria-label="Navegación principal" class="navbar hidden items-center px-4 sm:px-12 fixed z-50 h-[40px] bg-fondoVerde top-0 left-0 w-full tracking-widest transition-all duration-300 ease-in-out">
         <div class="container lg:px-2 items-center lg:p-2 flex flex-row  w-full justify-between mx-auto  text-fondoCrema">   
             <div class="flex flex-row items-center justify-between w-full">
