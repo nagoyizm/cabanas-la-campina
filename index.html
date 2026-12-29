@@ -18,23 +18,12 @@
     <meta property="og:image:height" content="630">
     <link rel="stylesheet" href="output.css">
     <!--fuentes-->
-    <style>@import url('https://fonts.googleapis.com/css2?family=Antic+Didone&family=Geologica:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Whisper&display=swap');</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Geologica:wght@400;700&family=Poppins:wght@400;500;600;700&family=Whisper&display=swap">
     
-    <!--Iconos-->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=directions_car" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=directions_walk" /> 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=timer" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=keyboard_arrow_down" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=cancel" />
-    <!--swiper-->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
-    <!--Aos--> 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css" integrity="sha512-1cK78a1o+ht2JcaW6g8OXYwqpev9+6GqOkz9xmBN9iUUhIndKtxwILGWYOSibOKjLsEdjyjZvYDq/cZwNeak0w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!--Favicon-->
     <link rel="icon" href="./favicon.png" type="image/x-icon">
-    <!--Leaflet--> 
-    
-    <link rel="stylesheet" href="/libs/leaflet.css" />
     
     
         
@@ -50,6 +39,15 @@
         /* En celular el menú está siempre visible, así que se ocultan los íconos sueltos de arriba */
         @media (max-width: 1279px) { .redes-portada { display: none !important; } .banner-portada { padding-top: 40px; } }
 
+        .carousel picture { display: contents; }
+        /* Carrusel de fotos: reserva su lugar mientras se carga, para que la página no salte */
+        .carousel-3D-swiper:not(.swiper-initialized) { overflow: hidden; width: 1200px; height: 400px; flex-shrink: 0; }
+        .carousel-3D-swiper:not(.swiper-initialized) .swiper-wrapper { display: flex; }
+        .carousel-3D-swiper:not(.swiper-initialized) .swiper-slide { flex-shrink: 0; width: 33.333%; }
+        /* Aparición suave de las secciones (solo en computador) */
+        .por-aparecer { opacity: 0; transform: translateY(40px); }
+        .apareciendo { transition: opacity .6s ease, transform .6s ease; }
+
         /* ===== Galerías de fotos ===== */
         .gl-cont { width: 100%; }
         .galeria { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 6px; background: #24412a; }
@@ -61,6 +59,8 @@
         .gl-item img, .gl-item video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
         .gl-item img { cursor: zoom-in; }
         .gl-flecha { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 44px; height: 44px; border-radius: 999px; background: rgba(45,81,50,.85); color: #E3D7BB; font-size: 1.1rem; line-height: 1; }
+        .gl-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; background: #E3D7BB; color: #2D5132; font: 700 1.1rem Poppins, sans-serif; padding: .8rem 1.5rem; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+        .gl-play.oculto, #btnMuteCabana.oculto { display: none; }
         .gl-ant { left: 8px; } .gl-sig { right: 8px; }
         .gl-cuenta { position: absolute; left: 10px; bottom: 10px; z-index: 5; background: rgba(0,0,0,.6); color: #fff; font: 600 .9rem Poppins, sans-serif; padding: .2rem .65rem; border-radius: 999px; }
         @media (min-width: 1024px) { .gl-cont { flex: 0 0 60%; height: 100%; padding-left: 1.5rem; } }
@@ -126,7 +126,7 @@
           </svg>     
     </button>
 <div id="duda" class="fade-out items-center justify-center fixed w-30 text-center align-middle h-6 bottom-20 right-2 p-4 rounded-md z-50 text-sm font-geologica text-white bg-black bg-opacity-50">Tienes alguna duda?</div>
-<div id="logoWsp" class="fixed w-12 h-12 bottom-4 right-4 z-50" style="width: 48px; height: 48px;"><a href="https://wa.me/56979004253" target="_blank"><img src="https://ik.imagekit.io/kirt8tkpk/img/logowsp.webp" alt="Escribir por WhatsApp"></a></div>
+<div id="logoWsp" class="fixed w-12 h-12 bottom-4 right-4 z-50" style="width: 48px; height: 48px;"><a href="https://wa.me/56979004253" target="_blank"><img src="https://ik.imagekit.io/kirt8tkpk/img/logowsp.webp?tr=w-96,f-auto" alt="Escribir por WhatsApp"></a></div>
 <nav id="navbar" aria-label="Navegación principal" class="navbar hidden items-center px-4 sm:px-12 fixed z-50 h-[40px] bg-fondoVerde top-0 left-0 w-full tracking-widest transition-all duration-300 ease-in-out">
         <div class="container lg:px-2 items-center lg:p-2 flex flex-row  w-full justify-between mx-auto  text-fondoCrema">   
             <div class="flex flex-row items-center justify-between w-full">
@@ -197,9 +197,9 @@
 <section id="carrusel" class="w-full h-screen object-fill flex-wrap">
     <div class="carousel-container relative w-full h-screen overflow-hidden">
         <div class="relative carousel flex h-full w-full overflow-hidden">
-            <img id="imgCarrusel1" src="https://ik.imagekit.io/kirt8tkpk/img/foto1.webp?tr=w-auto" alt="Vista panorámica de cabañas La Campiña" class="absolute object-cover top-0 left-0 w-full flex h-full scale-125 opacity-100" loading="lazy">
-            <img id="imgCarrusel2" src="https://ik.imagekit.io/kirt8tkpk/img/foto2.webp?tr=w-auto" alt="Entorno natural de cabañas La Campiña" class="absolute object-cover top-0 left-0 w-full h-full scale-125 opacity-0" loading="lazy">
-            <img id="imgCarrusel3" src="https://ik.imagekit.io/kirt8tkpk/img/foto3.webp?tr=w-auto" alt="Instalaciones exteriores de La Campiña" class="absolute object-cover top-0 left-0 w-full h-full scale-125 opacity-0" loading="lazy">
+            <picture><source media="(max-width: 768px)" srcset="https://ik.imagekit.io/kirt8tkpk/img/foto1chica.webp?tr=w-900,c-at_max,q-75,f-auto"><img src="https://ik.imagekit.io/kirt8tkpk/img/foto1.webp?tr=w-1920,c-at_max,q-75,f-auto" fetchpriority="high" id="imgCarrusel1" alt="Vista panorámica de cabañas La Campiña" class="absolute object-cover top-0 left-0 w-full flex h-full scale-125 opacity-100"></picture>
+            <picture><source media="(max-width: 768px)" data-srcset="https://ik.imagekit.io/kirt8tkpk/img/foto2chica.webp?tr=w-900,c-at_max,q-75,f-auto"><img data-src="https://ik.imagekit.io/kirt8tkpk/img/foto2.webp?tr=w-1920,c-at_max,q-75,f-auto" id="imgCarrusel2" alt="Entorno natural de cabañas La Campiña" class="absolute object-cover top-0 left-0 w-full h-full scale-125 opacity-0"></picture>
+            <picture><source media="(max-width: 768px)" data-srcset="https://ik.imagekit.io/kirt8tkpk/img/foto3chica.webp?tr=w-900,c-at_max,q-75,f-auto"><img data-src="https://ik.imagekit.io/kirt8tkpk/img/foto3.webp?tr=w-1920,c-at_max,q-75,f-auto" id="imgCarrusel3" alt="Instalaciones exteriores de La Campiña" class="absolute object-cover top-0 left-0 w-full h-full scale-125 opacity-0"></picture>
         </div>
     
 
@@ -214,7 +214,7 @@
             <div class="z-5 flex flex-col mt-4 justify-center items-start mx-32 
                          w-full md:px-0 lg:px-0 xl:px-32  mb-16 rounded border-1">
 
-                <img src="https://ik.imagekit.io/kirt8tkpk/img/logosintexto.webp" class="w-[100px] mx-auto" alt="" loading="lazy">
+                <img src="https://ik.imagekit.io/kirt8tkpk/img/logosintexto.webp?tr=w-200,c-at_max,f-auto" class="w-[100px] mx-auto" alt="" loading="lazy">
                 <!-- texto banner -->
                 <img src="https://ik.imagekit.io/kirt8tkpk/img/titulo.png?v=2" alt="Título" class="mx-auto" >
                 
@@ -280,7 +280,7 @@
                     <!-- Slides -->
                     <div class="swiper-slide aspect-square">
                         <div class="image-wrapper aspect-square">
-                            <img class="aspect-square" src="https://ik.imagekit.io/kirt8tkpk/img/slider/1.png" alt="" loading="lazy">
+                            <img class="aspect-square" src="https://ik.imagekit.io/kirt8tkpk/img/slider/1.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
                         </div>
                         <div class="details">
                             <h3 class="font-whisper text-4xl text-black">Naturaleza</h3>
@@ -288,7 +288,7 @@
                     </div>
                     <div class="swiper-slide aspect-square">
                         <div class="image-wrapper aspect-square">
-                            <img class="aspect-square" src="https://ik.imagekit.io/kirt8tkpk/img/slider/2.png" alt="" loading="lazy">
+                            <img class="aspect-square" src="https://ik.imagekit.io/kirt8tkpk/img/slider/2.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
                         </div>
                         <div class="details">
                             <h3 class="font-whisper text-4xl text-black">Actividades</h3>
@@ -296,7 +296,7 @@
                     </div>
                     <div class="swiper-slide aspect-square">
                         <div class="image-wrapper aspect-square ">
-                            <img class="" src="https://ik.imagekit.io/kirt8tkpk/img/slider/3.png" alt="" loading="lazy">
+                            <img class="" src="https://ik.imagekit.io/kirt8tkpk/img/slider/3.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
                         </div>
                         <div class="details">
                             <h3 class="font-whisper text-4xl text-black">Relajo</h3>
@@ -304,7 +304,7 @@
                     </div>
                     <div class="swiper-slide aspect-square">
                         <div class="image-wrapper aspect-square">
-                            <img class="" src="https://ik.imagekit.io/kirt8tkpk/img/slider/4.png" alt="" loading="lazy">
+                            <img class="" src="https://ik.imagekit.io/kirt8tkpk/img/slider/4.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
                         </div>
                         <div class="details">
                             <h3 class="font-whisper text-4xl text-black">Comfort</h3>
@@ -312,7 +312,7 @@
                     </div>
                     <div class="swiper-slide aspect-square">
                         <div class="image-wrapper aspect-square ">
-                            <img class="" src="https://ik.imagekit.io/kirt8tkpk/img/slider/5.png" alt="" loading="lazy">
+                            <img class="" src="https://ik.imagekit.io/kirt8tkpk/img/slider/5.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
                         </div>
                         <div class="details">
                             <h3 class="font-whisper text-4xl text-black">Playa</h3>
@@ -320,7 +320,7 @@
                     </div>
                     <div class="swiper-slide aspect-square">
                         <div class="image-wrapper aspect-square ">
-                            <img class="" src="https://ik.imagekit.io/kirt8tkpk/img/slider/6.png" alt="" loading="lazy">
+                            <img class="" src="https://ik.imagekit.io/kirt8tkpk/img/slider/6.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
                         </div>
                         <div class="details">
                             <h3 class="font-whisper text-4xl text-black">Bosques</h3> 
@@ -366,23 +366,23 @@
 
                      <img id="imgRecintoActual" src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero.webp" alt="Recinto" class="w-full h-full relative transition-opacity duration-500 ease-in-out" loading="lazy">
 
-                    <img id="imgRecinto1" src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero1.webp" alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto1" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero1.webp" alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto2" src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero2.webp" alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto2" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero2.webp" alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto3" src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero3.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto3" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero3.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto4" src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero4.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto4" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero4.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto5" src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero5.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto5" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero5.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto6" src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero6.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto6" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero6.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto7" src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero7.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto7" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero7.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto8" src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero8.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto8" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero8.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto9" loading="lazy" src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero9.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20">
+                    <img id="imgRecinto9" loading="lazy" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero9.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20">
         </div>
     </div>
 </section>
@@ -410,8 +410,8 @@
                     <!-- Fotos: se deslizan con el dedo o con las flechas, y se amplían al tocarlas -->
                     <div class="gl-pista">
                         <div class="gl-item">
-                            <video id="videoCabana" class="cursor-pointer" autoplay loop muted playsinline preload="metadata" src="https://ik.imagekit.io/kirt8tkpk/video/videocanba%C3%B1achica.mp4">
-                            </video>
+                            <video id="videoCabana" class="cursor-pointer" loop muted playsinline preload="none" poster="https://ik.imagekit.io/kirt8tkpk/img/cabanas/1.webp?tr=w-1000,c-at_max,q-75,f-auto" src="https://ik.imagekit.io/kirt8tkpk/video/videocanba%C3%B1achica.mp4"></video>
+                            <button type="button" id="btnPlayCabana" class="gl-play"><span aria-hidden="true">&#9654;</span> Ver video</button>
                             <button type="button" id="btnMuteCabana" class="absolute bottom-4 right-4 z-40 p-2 text-white bg-black/60 hover:bg-black/80 rounded-full cursor-pointer transition duration-300 focus:outline-none" aria-label="Activar o desactivar sonido">
                                 <svg id="iconMutedCabana" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
@@ -422,11 +422,11 @@
                                 </svg>
                             </button>
                         </div>
-                        <div class="gl-item"><img id="imagenCabana1" src="https://ik.imagekit.io/kirt8tkpk/img/cabanas/1.webp" alt="Foto 1 de la cabaña" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenCabana2" src="https://ik.imagekit.io/kirt8tkpk/img/cabanas/2.webp" alt="Foto 2 de la cabaña" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenCabana3" src="https://ik.imagekit.io/kirt8tkpk/img/cabanas/3.webp" alt="Foto 3 de la cabaña" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenCabana4" src="https://ik.imagekit.io/kirt8tkpk/img/cabanas/4.webp" alt="Foto 4 de la cabaña" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenCabana5" src="https://ik.imagekit.io/kirt8tkpk/img/cabanas/9.png" alt="Foto 5 de la cabaña" loading="lazy"></div>
+                        <div class="gl-item"><img id="imagenCabana1" src="https://ik.imagekit.io/kirt8tkpk/img/cabanas/1.webp?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 1 de la cabaña" loading="lazy"></div>
+                        <div class="gl-item"><img id="imagenCabana2" src="https://ik.imagekit.io/kirt8tkpk/img/cabanas/2.webp?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 2 de la cabaña" loading="lazy"></div>
+                        <div class="gl-item"><img id="imagenCabana3" src="https://ik.imagekit.io/kirt8tkpk/img/cabanas/3.webp?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 3 de la cabaña" loading="lazy"></div>
+                        <div class="gl-item"><img id="imagenCabana4" src="https://ik.imagekit.io/kirt8tkpk/img/cabanas/4.webp?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 4 de la cabaña" loading="lazy"></div>
+                        <div class="gl-item"><img id="imagenCabana5" src="https://ik.imagekit.io/kirt8tkpk/img/cabanas/9.png?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 5 de la cabaña" loading="lazy"></div>
                     </div>
                     <button type="button" class="gl-flecha gl-ant" aria-label="Foto anterior">&#10094;</button>
                     <button type="button" class="gl-flecha gl-sig" aria-label="Foto siguiente">&#10095;</button>
@@ -493,11 +493,11 @@
                 <div id="animation-carousel-suites" class="galeria">
                     <!-- Fotos: se deslizan con el dedo o con las flechas, y se amplían al tocarlas -->
                     <div class="gl-pista">
-                        <div class="gl-item"><img id="imagenSuite1" src="https://ik.imagekit.io/kirt8tkpk/img/suites/1.jpg" alt="Foto 1 de la suite" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenSuite2" src="https://ik.imagekit.io/kirt8tkpk/img/suites/2.jpg" alt="Foto 2 de la suite" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenSuite3" src="https://ik.imagekit.io/kirt8tkpk/img/suites/3.jpg?v=2" alt="Foto 3 de la suite" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenSuite4" src="https://ik.imagekit.io/kirt8tkpk/img/suites/4.jpg?v=2" alt="Foto 4 de la suite" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenSuite5" src="https://ik.imagekit.io/kirt8tkpk/img/suites/14.png" alt="Foto 5 de la suite" loading="lazy"></div>
+                        <div class="gl-item"><img id="imagenSuite1" src="https://ik.imagekit.io/kirt8tkpk/img/suites/1.jpg?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 1 de la suite" loading="lazy"></div>
+                        <div class="gl-item"><img id="imagenSuite2" src="https://ik.imagekit.io/kirt8tkpk/img/suites/2.jpg?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 2 de la suite" loading="lazy"></div>
+                        <div class="gl-item"><img id="imagenSuite3" src="https://ik.imagekit.io/kirt8tkpk/img/suites/3.jpg?v=2&tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 3 de la suite" loading="lazy"></div>
+                        <div class="gl-item"><img id="imagenSuite4" src="https://ik.imagekit.io/kirt8tkpk/img/suites/4.jpg?v=2&tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 4 de la suite" loading="lazy"></div>
+                        <div class="gl-item"><img id="imagenSuite5" src="https://ik.imagekit.io/kirt8tkpk/img/suites/14.png?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 5 de la suite" loading="lazy"></div>
                     </div>
                     <button type="button" class="gl-flecha gl-ant" aria-label="Foto anterior">&#10094;</button>
                     <button type="button" class="gl-flecha gl-sig" aria-label="Foto siguiente">&#10095;</button>
@@ -549,7 +549,7 @@
                 
                 <div id="instalacionJardin" class="flip-container flex w-full h-1/5 lg:h-[200%] lg:w-[22%] lg:mx-2 lg:aspect-square overflow-hidden relative mb-4 lg:mb-0">
                     <div class="flipper">
-                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/kirt8tkpk/img/instalaciones/jardin.webp" alt="Jardines y senderos de La Campiña" loading="lazy">
+                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/kirt8tkpk/img/instalaciones/jardin.webp?tr=w-700,c-at_max,q-75,f-auto" alt="Jardines y senderos de La Campiña" loading="lazy">
                         <div class="absolute inset-0 bg-black opacity-40" style="pointer-events: none;"></div>
                         <div class="absolute inset-0 flex items-center justify-center text-white" style="pointer-events: none;">
                             <span class="text-4xl font-whisper">Jardines y senderos</span>
@@ -559,7 +559,7 @@
     
                 <div id="instalacionPiscina" class="flip-container flex w-full h-1/5 lg:h-[200%] lg:w-[22%] lg:mx-2 lg:aspect-square overflow-hidden relative mb-4 lg:mb-0">
                     <div class="flipper">
-                        <img class="imgInstalacion w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/kirt8tkpk/img/instalaciones/Piscina1.webp" alt="Piscinas de La Campiña" loading="lazy">
+                        <img class="imgInstalacion w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/kirt8tkpk/img/instalaciones/Piscina1.webp?tr=w-700,c-at_max,q-75,f-auto" alt="Piscinas de La Campiña" loading="lazy">
                         <div class="absolute inset-0 bg-black opacity-40" style="pointer-events: none;"></div>
                         <div class="absolute inset-0 flex items-center justify-center text-white" style="pointer-events: none;">
                             <span class="text-4xl font-whisper">Piscinas</span>
@@ -569,7 +569,7 @@
                 
                 <div id="instalacionJuegos" class="flip-container flex w-full h-1/5 lg:h-[200%] lg:w-[22%] lg:mx-2 lg:aspect-square overflow-hidden relative mb-4 lg:mb-0">
                     <div class="flipper">
-                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/kirt8tkpk/img/instalaciones/JuegosNinos.webp?v=2" alt="Área de juegos infantiles de La Campiña" loading="lazy">
+                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/kirt8tkpk/img/instalaciones/JuegosNinos.webp?v=2&tr=w-700,c-at_max,q-75,f-auto" alt="Área de juegos infantiles de La Campiña" loading="lazy">
                         <div class="absolute inset-0 bg-black opacity-40" style="pointer-events: none;"></div>
                         <div class="absolute inset-0 flex items-center justify-center text-white" style="pointer-events: none;">
                             <span class="text-4xl font-whisper">Juegos para niños</span>
@@ -579,7 +579,7 @@
             
                 <div id="instalacionQuincho" class="flip-container flex w-full h-1/5 lg:h-[200%] lg:w-[22%] lg:mx-2 lg:aspect-square overflow-hidden relative mb-4 lg:mb-0">
                     <div class="flipper">
-                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/kirt8tkpk/img/instalaciones/Quincho.webp?v=2" alt="Quinchos de La Campiña" loading="lazy">
+                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/kirt8tkpk/img/instalaciones/Quincho.webp?v=2&tr=w-700,c-at_max,q-75,f-auto" alt="Quinchos de La Campiña" loading="lazy">
                         <div class="absolute inset-0 bg-black opacity-40" style="pointer-events: none;"></div>
                         <div class="absolute inset-0 flex items-center justify-center text-white" style="pointer-events: none;">
                             <span class="text-4xl font-whisper">Quinchos</span>
@@ -590,7 +590,7 @@
             
             <div id="instalacionAmenidades" class="flip-container relative flex h-1/5 w-full lg:mt-4 lg:h-1/3 lg:w-[92%] md:flex-row md:justify-between overflow-hidden">
                     <div class="flipper">
-                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/kirt8tkpk/img/foto1.webp" alt="Amenidades y servicios adicionales de La Campiña" loading="lazy">
+                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/kirt8tkpk/img/foto1.webp?tr=w-1000,c-at_max,q-70,f-auto" alt="Amenidades y servicios adicionales de La Campiña" loading="lazy">
                         <div class="absolute inset-0 bg-black opacity-40" style="pointer-events: none;"></div>
                         <div class="absolute inset-0 flex items-center justify-center text-white" style="pointer-events: none;">
                             <span class="text-4xl md:text-5xl lg:text-7xl font-whisper text-center">Amenidades y Servicios adicionales</span>
@@ -613,7 +613,7 @@
                 <ul class="w-full relative flex flex-wrap flex-row md:h-full lg:space-y-2  md:items-center justify-center md:flex-col gap-0 lg:gap-2 overflow-hidden  sm:space-y-0 ">
                 <li class="w-[45%] md:w-full flex flex-col items-center justify-center md:py-4">
                 <button type="button" class="togglePanoramas rounded-md md:rounded-full flex flex-col md:flex-row items-center p-1 justify-center w-full h-full md:h-30 md:p-4 text-base text-white transition duration-75 group bg-[#F2C078] shadow-lg">
-                            <img src="https://ik.imagekit.io/kirt8tkpk/img/iconos/playas.png" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
+                            <img src="https://ik.imagekit.io/kirt8tkpk/img/iconos/playas.png?tr=w-80,f-auto" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
 
                             <span class="text-center flex-1 font-antic font-bold md:ms-3  rtl:text-right whitespace-nowrap tracking-widest text-xs md:text-sm lg:text-base text-black">Playas<br>Caminables</span>
                                
@@ -656,7 +656,7 @@
                       </li>
                       <li class="w-[45%] md:w-full flex flex-col items-center justify-center md:py-4">
                         <button type="button" class="togglePanoramas rounded-md md:rounded-full flex flex-col md:flex-row items-center p-1 justify-center w-full h-full md:h-30 md:p-4 text-base text-white transition duration-75 group bg-[#FAEDCA] shadow-lg">
-                            <img src="https://ik.imagekit.io/kirt8tkpk/img/iconos/verano.png" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
+                            <img src="https://ik.imagekit.io/kirt8tkpk/img/iconos/verano.png?tr=w-80,f-auto" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
                                                        <span class="text-center flex-1 font-antic font-bold md:ms-3  rtl:text-right whitespace-nowrap tracking-widest text-xs md:text-sm lg:text-base text-black">Playas<br>para Baño</span>
                                
                          </button>
@@ -675,7 +675,7 @@
                      </li>
                      <li class="w-[45%] md:w-full flex flex-col items-center justify-center md:py-4">
                         <button type="button" class="togglePanoramas rounded-md md:rounded-full flex flex-col md:flex-row items-center p-1 justify-center w-full h-full  md:p-4 text-base text-white transition duration-75 group bg-[#C1DBB3] shadow-lg">
-                            <img src="https://ik.imagekit.io/kirt8tkpk/img/iconos/actividades.png" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
+                            <img src="https://ik.imagekit.io/kirt8tkpk/img/iconos/actividades.png?tr=w-80,f-auto" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
                             <span class="text-center flex-1 font-antic font-bold md:ms-3  rtl:text-right whitespace-nowrap tracking-widest text-xs md:text-sm lg:text-base text-black">Actividades</span>
                             
                         </button>
@@ -701,7 +701,7 @@
                      </li>
                      <li class="w-[45%] md:w-full flex flex-col items-center justify-center md:py-4">
                         <button type="button" class="togglePanoramas rounded-md md:rounded-full flex flex-col md:flex-row items-center p-1 justify-center w-full h-full  md:h-30 md:p-4 text-base text-white transition duration-75 bg-[#7EBC89] shadow-xl">
-                            <img src="https://ik.imagekit.io/kirt8tkpk/img/iconos/camera.png" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
+                            <img src="https://ik.imagekit.io/kirt8tkpk/img/iconos/camera.png?tr=w-80,f-auto" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
                             <span class="text-center flex-1 font-antic font-bold md:ms-3  rtl:text-right whitespace-nowrap tracking-widest text-xs md:text-sm lg:text-base text-black">Atractivos<br>Turísticos</span>
                              
                             </button>
@@ -783,7 +783,7 @@
                 
                 <div class="w-full md:w-1/3 flex flex-col items-center justify-center">
                     <div class="w-1/2 md:w-1/2 lg:w-1/3">
-                        <img src="https://ik.imagekit.io/kirt8tkpk/img/Logo.png" alt="Logo" class="w-full h-auto mx-auto rounded-full">
+                        <img loading="lazy" src="https://ik.imagekit.io/kirt8tkpk/img/Logo.png?tr=w-400,c-at_max,f-auto" alt="Logo" class="w-full h-auto mx-auto rounded-full">
                     </div>
                 </div>
     
@@ -796,7 +796,7 @@
                 <div class="w-full md:w-1/3 flex flex-col items-center justify-center">
                     <p class="font-bold font-whisper text-5xl text-center text-fondoCrema">Nuestras Redes</p>
                     <a href="https://linktr.ee/cabanaslacampina.cl" class="font-antic md:text-xl text-center text-fondoCrema">
-                        <img src="https://ik.imagekit.io/kirt8tkpk/img/Linktree_logo.svg.png" class="w-1/3 mx-auto" alt="">
+                        <img loading="lazy" src="https://ik.imagekit.io/kirt8tkpk/img/Linktree_logo.svg.png" class="w-1/3 mx-auto" alt="">
                     </a>
                 </div>
             </div>   
@@ -880,13 +880,6 @@
     </form>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js" integrity="sha512-RmCE+nEdKZ45TpbCJgvYvfEDz3XaiGmTTJl6GfyITW3fouks4lNTOkoMXWJ9WA6aQO+3FV8cjA6fvTosOgbCrg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script>
-    AOS.init(); // Asegúrate de que esto se ejecute después de que AOS se haya cargado
-</script>
-<script src="/libs/flowbite.min.js"></script>
-<script src="/libs/leaflet.js"></script>
-<script src="/libs/swiper-bundle.min.js"></script>
 <script type="module" src="./src/js/script.js"></script>
 
 

@@ -1,6 +1,57 @@
+// ================================================================
+// CARGA LIVIANA: cada cosa se descarga recién cuando se necesita
+// ================================================================
+// Pide a ImageKit la foto en el tamaño justo. Ejemplo: tamano(url, 1000)
+function tamano(url, ancho, extra = '') {
+    const limpia = url.replace(/([?&])tr=[^&]*&?/, '$1').replace(/[?&]$/, '');
+    return `${limpia}${limpia.includes('?') ? '&' : '?'}tr=w-${ancho}${extra || ',c-at_max,q-75,f-auto'}`;
+}
+const cargados = {};
+function cargarScript(src) {
+    if (!cargados[src]) cargados[src] = new Promise((ok, mal) => {
+        const s = document.createElement('script');
+        s.src = src; s.onload = ok;
+        s.onerror = () => { delete cargados[src]; s.remove(); mal(new Error(`No se pudo cargar ${src}`)); };
+        document.head.appendChild(s);
+    });
+    return cargados[src];
+}
+function cargarEstilo(href) {
+    if (!cargados[href]) cargados[href] = new Promise(ok => {
+        const l = document.createElement('link');
+        l.rel = 'stylesheet'; l.href = href; l.onload = l.onerror = ok;
+        document.head.appendChild(l);
+    });
+    return cargados[href];
+}
+// Avisa una sola vez cuando un elemento está por aparecer en pantalla
+function alAcercarse(el, hacer, margen = '600px') {
+    if (!('IntersectionObserver' in window)) return hacer();
+    const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { o.disconnect(); hacer(); } }, { rootMargin: margen });
+    o.observe(el);
+}
+const sinAnimaciones = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esComputador = window.matchMedia('(min-width: 1024px) and (hover: hover)').matches;
+const ahorroDatos = !!(navigator.connection && navigator.connection.saveData);
+
+// Aparición suave de las secciones, solo en computador
+if (esComputador && !sinAnimaciones && 'IntersectionObserver' in window) {
+    document.querySelectorAll('[data-aos]').forEach(el => {
+        el.classList.add('por-aparecer');
+        alAcercarse(el, () => {
+            el.classList.add('apareciendo');
+            requestAnimationFrame(() => el.classList.remove('por-aparecer'));
+            setTimeout(() => el.classList.remove('apareciendo'), 800);
+        }, '0px');
+    });
+}
 
 
-document.addEventListener("DOMContentLoaded", () => {
+
+alAcercarse(document.querySelector('.carousel-3D-swiper'), async () => {
+    try {
+        await Promise.all([cargarScript('/libs/swiper-bundle.min.js'), cargarEstilo('https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css')]);
+    } catch (err) { return console.warn(err); }
     const carousel3Dswiper = new Swiper(".carousel-3D-swiper", {
         loop: true,
         effect: "coverflow",
@@ -50,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
         slides[prevIndex].style.opacity = '0.7'; // Opacidad de la imagen anterior
         slides[nextIndex].style.opacity = '0.7'; // Opacidad de la imagen siguiente
     });
-});
+}, '100px');
 
 
 let map;
@@ -261,14 +312,36 @@ document.addEventListener("DOMContentLoaded", () => {
             }, durationOut); // Esperar a que la imagen actual desaparezca
         };
 
+        // La primera foto y su mensaje se muestran de inmediato
+        textoDinamico.textContent = mensajes[0];
+        textoDinamico.classList.add('animate-slide-in');
+        imgCarrusel[0].style.transition = `transform ${duration}ms`;
+        imgCarrusel[0].style.transform = 'scale(1)';
+
+        // Las otras dos fotos se descargan cuando la página ya está lista
+        const cargarOtras = () => imgCarrusel.slice(1).forEach(img => {
+            const fuente = img.parentElement.querySelector('source');
+            if (fuente.dataset.srcset) fuente.srcset = fuente.dataset.srcset;
+            img.src = img.dataset.src;
+        });
+        if (document.readyState === 'complete') cargarOtras();
+        else window.addEventListener('load', cargarOtras);
+
+        const portada = document.getElementById('carrusel');
         const cycleImages = () => {
+            const siguiente = imgCarrusel[(currentIndex + 1) % imgCarrusel.length];
+            // Si la portada no está a la vista, o la foto aún no llega, espera sin gastar batería
+            if (document.hidden || portada.getBoundingClientRect().bottom < 0 || !siguiente.complete || !siguiente.naturalWidth) {
+                setTimeout(cycleImages, 1000);
+                return;
+            }
             const nextIndex = (currentIndex + 1) % imgCarrusel.length; // Siguiente imagen
             showImageAndMessage(currentIndex, nextIndex);
             currentIndex = nextIndex; // Actualizar índice
             setTimeout(cycleImages, duration); // Iniciar siguiente transición
         };
 
-        cycleImages(); // Iniciar el ciclo
+        if (!sinAnimaciones) setTimeout(cycleImages, duration); // Iniciar el ciclo
     };
 
     inicioCarrusel();
@@ -437,7 +510,12 @@ const popup = document.createElement('div');
     document.body.appendChild(popup);
 
 
+function cargarRecinto(img) {
+    if (img && img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+}
+
  function mostrarImagen(img) {
+        cargarRecinto(img);
         // Muestra una imagen al eliminar la clase de opacidad 0 y agregar la de opacidad 100.
         img.classList.remove('opacity-0');
         img.classList.add('opacity-100');
@@ -464,6 +542,8 @@ for (let i = 1; i <= 10; i++) {
 document.addEventListener('DOMContentLoaded', () => {
     const imgRecintoActual = document.getElementById("imgRecintoActual");
     
+
+    imgRecintoActual.addEventListener('pointerenter', () => imgRecintos.forEach(cargarRecinto), { once: true });
 
     imgRecintoActual.addEventListener('mousemove', (event) => {
         const rect = imgRecintoActual.getBoundingClientRect();
@@ -838,7 +918,7 @@ let visorIndice = 0;
 
 function mostrarEnVisor(i) {
     visorIndice = (i + visorFotos.length) % visorFotos.length;
-    document.getElementById('visorImg').src = visorFotos[visorIndice].src;
+    document.getElementById('visorImg').src = tamano(visorFotos[visorIndice].src, 2000, ',c-at_max,q-80,f-auto');
     document.getElementById('visorImg').alt = visorFotos[visorIndice].alt;
     document.getElementById('visorCuenta').textContent = `${visorIndice + 1} de ${visorFotos.length}`;
 }
@@ -894,7 +974,7 @@ document.querySelectorAll('.galeria').forEach(galeria => {
 
     fotos.forEach((foto, i) => {
         // Miniatura borrosa de la misma foto (pesa muy poco) para rellenar los costados
-        const fondo = () => foto.parentElement.style.setProperty('--foto', `url("${foto.src}${foto.src.includes('?') ? '&' : '?'}tr=w-40,bl-10")`);
+        const fondo = () => foto.parentElement.style.setProperty('--foto', `url("${tamano(foto.src, 40, ',bl-10')}")`);
         foto.addEventListener('load', fondo);
         if (foto.complete && foto.naturalWidth) fondo();
         foto.addEventListener('click', () => abrirVisor(fotos, i));
@@ -967,14 +1047,42 @@ if (btnMuteCabana && videoCabana) {
     });
 }
 
-if (videoCabana) {
-    videoCabana.addEventListener('click', () => {
-        if (videoCabana.paused) {
-            videoCabana.play().catch(() => {});
-        } else {
-            videoCabana.pause();
-        }
-    });
+// El video no se descarga hasta que hace falta:
+//  - en celular, al tocar "Ver video"
+//  - en computador, parte solo cuando la sección está a la vista
+const btnPlayCabana = document.getElementById('btnPlayCabana');
+const videoAutomatico = esComputador && !sinAnimaciones && !ahorroDatos;
+let videoVisible = false;
+let pausadoPorCliente = false;
+
+const reproducirVideo = () => videoCabana.play().catch(() => {});
+const actualizarBotonesVideo = () => {
+    btnPlayCabana.classList.toggle('oculto', !videoCabana.paused);
+    btnMuteCabana.classList.toggle('oculto', videoCabana.paused);
+};
+videoCabana.addEventListener('play', actualizarBotonesVideo);
+videoCabana.addEventListener('pause', actualizarBotonesVideo);
+actualizarBotonesVideo();
+
+btnPlayCabana.addEventListener('click', () => { pausadoPorCliente = false; reproducirVideo(); });
+videoCabana.addEventListener('click', () => {
+    if (videoCabana.paused) { pausadoPorCliente = false; reproducirVideo(); }
+    else { pausadoPorCliente = true; videoCabana.pause(); }
+});
+if ('IntersectionObserver' in window) {
+    new IntersectionObserver(e => {
+        videoVisible = e[e.length - 1].isIntersecting;
+        if (!videoVisible) videoCabana.pause(); // Fuera de la vista no gasta datos ni batería
+        else if (videoAutomatico && !pausadoPorCliente) reproducirVideo();
+    }, { threshold: 0.3 }).observe(videoCabana);
+}
+function cambiarVideo(src, portada) {
+    pausadoPorCliente = false;
+    videoCabana.pause();
+    videoCabana.poster = tamano(portada, 1000);
+    videoCabana.src = src;
+    actualizarBotonesVideo();
+    if (videoAutomatico && videoVisible) reproducirVideo();
 }
 
 selectCabanas.addEventListener('change', () => {
@@ -1008,29 +1116,21 @@ selectCabanas.addEventListener('change', () => {
             console.warn('No se pudo mover el carrusel a la primera diapositiva:', err);
         }
         if (selectCabanas.value === 'cabaña de 5 a 8 personas') {
-            if (videoCabana) {
-                videoCabana.src = 'https://ik.imagekit.io/kirt8tkpk/video/Caba%C3%B1a%205%20a%208.mp4';
-                videoCabana.load();
-                videoCabana.play().catch(() => {});
-            }
-            document.getElementById('imagenCabana1').src = 'https://ik.imagekit.io/kirt8tkpk/img/cabanas/5.jpg?v=2';
-            document.getElementById('imagenCabana2').src = 'https://ik.imagekit.io/kirt8tkpk/img/cabanas/6.jpg?v=2';
-            document.getElementById('imagenCabana3').src = 'https://ik.imagekit.io/kirt8tkpk/img/cabanas/7.jpg?v=2';
-            document.getElementById('imagenCabana4').src = 'https://ik.imagekit.io/kirt8tkpk/img/cabanas/8.jpg?v=2';
-            document.getElementById('imagenCabana5').src = 'https://ik.imagekit.io/kirt8tkpk/img/cabanas/10.png?v=2';
+            cambiarVideo('https://ik.imagekit.io/kirt8tkpk/video/Caba%C3%B1a%205%20a%208.mp4', 'https://ik.imagekit.io/kirt8tkpk/img/cabanas/5.jpg?v=2');
+            document.getElementById('imagenCabana1').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/5.jpg?v=2', 1000);
+            document.getElementById('imagenCabana2').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/6.jpg?v=2', 1000);
+            document.getElementById('imagenCabana3').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/7.jpg?v=2', 1000);
+            document.getElementById('imagenCabana4').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/8.jpg?v=2', 1000);
+            document.getElementById('imagenCabana5').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/10.png?v=2', 1000);
             parrafoCabanas.innerHTML = cabana1;
             titulo.textContent = 'Cabaña de 5 a 8 personas';
         } else {
-            if (videoCabana) {
-                videoCabana.src = 'https://ik.imagekit.io/kirt8tkpk/video/videocanba%C3%B1achica.mp4';
-                videoCabana.load();
-                videoCabana.play().catch(() => {});
-            }
-            document.getElementById('imagenCabana1').src = 'https://ik.imagekit.io/kirt8tkpk/img/cabanas/1.webp';
-            document.getElementById('imagenCabana2').src = 'https://ik.imagekit.io/kirt8tkpk/img/cabanas/2.webp';
-            document.getElementById('imagenCabana3').src = 'https://ik.imagekit.io/kirt8tkpk/img/cabanas/3.webp';
-            document.getElementById('imagenCabana4').src = 'https://ik.imagekit.io/kirt8tkpk/img/cabanas/4.webp';
-            document.getElementById('imagenCabana5').src = 'https://ik.imagekit.io/kirt8tkpk/img/cabanas/9.png';
+            cambiarVideo('https://ik.imagekit.io/kirt8tkpk/video/videocanba%C3%B1achica.mp4', 'https://ik.imagekit.io/kirt8tkpk/img/cabanas/1.webp');
+            document.getElementById('imagenCabana1').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/1.webp', 1000);
+            document.getElementById('imagenCabana2').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/2.webp', 1000);
+            document.getElementById('imagenCabana3').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/3.webp', 1000);
+            document.getElementById('imagenCabana4').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/4.webp', 1000);
+            document.getElementById('imagenCabana5').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/9.png', 1000);
             parrafoCabanas.innerHTML = cabana2;
             titulo.textContent = 'Cabaña de 2 a 5 personas';
         }
@@ -1117,7 +1217,7 @@ function actualizarContenidoSuites() {
         tituloSuites.textContent = valorSeleccionado;
         parrafoSuites.innerHTML = info.parrafo;
         imagenesSuiteElements.forEach((img, index) => {
-            if (img) img.src = info.imagenes[index];
+            if (img) img.src = tamano(info.imagenes[index], 1000);
         });
 
         elementosParaAnimar.forEach(el => {
@@ -1221,7 +1321,7 @@ function crearOverlay(div) {
                 <p class="font-antic text-sm lg:text-lg  w-full px-8 text-center ">${parrafo}</p>
             </div>
             
-            <img src="https://ik.imagekit.io/kirt8tkpk/img/instalaciones/${img}.webp?v=2" class="relative w-full h-1/2 lg:h-full lg:w-1/2 object-cover overflow-hidden">
+            <img src="${tamano(`https://ik.imagekit.io/kirt8tkpk/img/instalaciones/${img}.webp?v=2`, 1200)}" alt="${nombre}" class="relative w-full h-1/2 lg:h-full lg:w-1/2 object-cover overflow-hidden">
             <button id="close-overlay" style="position: absolute; top: 3px; right: 10px;">${iconoCierre}</button>
         </div>`;
 
@@ -1283,7 +1383,14 @@ const ruta = (inicio, final, arrayRuta) => {
     }
 }
 
-const mapa = (zoom, arrayRuta, inicio, final) => {
+let pedidoMapa = 0;
+const mapa = async (zoom, arrayRuta, inicio, final) => {
+    if (getComputedStyle(document.getElementById('map')).display === 'none') return; // En celular el mapa no se muestra
+    const pedido = ++pedidoMapa;
+    try {
+        await Promise.all([cargarScript('/libs/leaflet.js'), cargarEstilo('/libs/leaflet.css')]);
+    } catch (err) { return console.warn(err); }
+    if (pedido !== pedidoMapa) return; // Ya se eligió otro lugar
     if (map) {
         map.remove(); // Eliminar el mapa anterior si existe
     }
@@ -1356,10 +1463,10 @@ let textoPueblitoLosArtesanos=`Este encantador espacio combina arte, naturaleza 
 const htmlImagenes = (nombre) => {
     const imagenes = [];
     for (let i = 1; i <= 4; i++) {
-        const imgSrc = `https://ik.imagekit.io/kirt8tkpk/img/panoramas/${nombre}/${i}.jpg?tr=f-webp`;
+        const imgSrc = `https://ik.imagekit.io/kirt8tkpk/img/panoramas/${nombre}/${i}.jpg?tr=w-520,q-75,f-webp`;
         imagenes.push(`
             <div class=" flex items-end justify-center relative">
-                <img class=" h-64 w-64 object-cover" src="${imgSrc}" alt="">
+                <img loading="lazy" class=" h-64 w-64 object-cover" src="${imgSrc}" alt="">
                 <button class="imagenPanoramas absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
                     <svg class="imagenPanoramas" xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 -960 960 960" width="50px" fill="#FFFFFF">
                         <path d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-440q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/>
@@ -1406,7 +1513,7 @@ if (!imagenPanorama.dataset.listenerAdded) {
                 const updatePopupContent = () => {
                     popupImagen.innerHTML = `
                         <button class="nav-arrow left-arrow" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: white;">&#10094;</button>
-                        <img src="${baseImgSrc}${currentIndex}.jpg" class="max-w-full max-h-full" alt="Imagen en tamaño real">
+                        <img src="${baseImgSrc}${currentIndex}.jpg?tr=w-1600,c-at_max,q-80,f-webp" class="max-w-full max-h-full" alt="Imagen en tamaño real">
                         <button class="nav-arrow right-arrow" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: white;">&#10095;</button>
                         <button class="close-popup" style="position: absolute; top: 20px; right: 20px; color: white;">Cerrar</button>
                     `;
@@ -1721,7 +1828,7 @@ function mostrarNavbar() {
 }
 
 // Agregar el evento de scroll
-window.addEventListener('scroll', mostrarNavbar);
+window.addEventListener('scroll', mostrarNavbar, { passive: true });
 window.addEventListener('resize', mostrarNavbar);
 
 // Llamar a la función al cargar la página para verificar la posición inicial
