@@ -691,17 +691,53 @@ const NUMERO_WSP = '56979004253';
 const modalReserva = document.getElementById('modalReserva');
 const rs = id => document.getElementById(id);
 
-// Muestra la pregunta de mascota (cabañas) o de niños (suites) según lo elegido
-function ajustarCamposReserva() {
-    const opcion = rs('rsAlojamiento').selectedOptions[0];
-    const tipo = opcion ? opcion.dataset.tipo : '';
-    rs('rsCampoMascota').style.display = tipo === 'suite' ? 'none' : 'block';
-    rs('rsCampoInfante').style.display = tipo === 'suite' ? 'block' : 'none';
+// REGLA DE EDAD: la Suite Clásica y la Suite Balcón reciben huéspedes desde esta edad.
+// La Suite Jardín admite niños de cualquier edad. Para cambiar la regla, cambie solo este número
+// (y el texto "desde 12 años" de la lista de suites en index.html).
+const EDAD_MINIMA_SUITES = 12;
+const MAX_NINOS = 8;
+
+rs('rsNinos').innerHTML = Array.from({ length: MAX_NINOS + 1 }, (_, n) => `<option value="${n}">${n}</option>`).join('');
+
+const esSuite = () => rs('rsAlojamiento').value.startsWith('Suite');
+const edadesElegidas = () => [...document.querySelectorAll('#rsEdades select')].map(x => x.value);
+
+// Muestra una casilla de edad por cada niño y conserva las que ya se eligieron
+function dibujarEdades() {
+    const antes = edadesElegidas();
+    const n = Number(rs('rsNinos').value);
+    rs('rsEdades').innerHTML = Array.from({ length: n }, (_, i) => `
+        <div class="rs-campo"><label for="rsEdad${i}">Edad niño/a ${i + 1}</label>
+        <select id="rsEdad${i}"><option value="">Elija</option>${Array.from({ length: 18 }, (_, e) =>
+            `<option value="${e}">${e === 0 ? 'Menos de 1 año' : e === 1 ? '1 año' : e + ' años'}</option>`).join('')}</select></div>`).join('');
+    antes.slice(0, n).forEach((v, i) => { rs(`rsEdad${i}`).value = v; });
+}
+
+// Avisa si lo elegido no se puede combinar. El aviso aparece junto al campo que se acaba de cambiar
+function revisarReglas(campo) {
+    const aviso = rs('rsAviso');
+    let texto = '';
+    const hayMenor = edadesElegidas().some(v => v !== '' && Number(v) < EDAD_MINIMA_SUITES);
+    if (esSuite() && rs('rsMascota').value === 'Sí') {
+        texto = 'Lo sentimos, solo recibimos mascotas en las cabañas. Para venir con su mascota, elija una cabaña.';
+    } else if (hayMenor && ['Suite Clásica', 'Suite Balcón'].includes(rs('rsAlojamiento').value)) {
+        rs('rsAlojamiento').value = 'Suite Jardín';
+        texto = `Cambiamos su elección a Suite Jardín: es la suite que recibe a menores de ${EDAD_MINIMA_SUITES} años.`;
+    }
+    aviso.textContent = texto;
+    aviso.style.display = texto ? 'block' : 'none';
+    if (texto && campo) (campo.closest('.rs-edades') || campo.closest('.rs-campo')).after(aviso);
+}
+
+// "5 y 9 años", "menos de 1 año y 3 años"
+function textoEdades(edades) {
+    const t = edades.map(e => e === 0 ? 'menos de 1 año' : e === 1 ? '1 año' : `${e} años`);
+    return t.length > 1 ? `${t.slice(0, -1).join(', ')} y ${t[t.length - 1]}` : t[0];
 }
 
 function abrirReserva(alojamiento) {
     if (alojamiento) rs('rsAlojamiento').value = alojamiento;
-    ajustarCamposReserva();
+    revisarReglas(rs('rsAlojamiento'));
     const hoy = new Date();
     const min = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
     rs('rsLlegada').min = min;
@@ -725,7 +761,11 @@ function leerFecha(valor) {
 }
 const fechaTexto = f => f.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
-rs('rsAlojamiento').addEventListener('change', ajustarCamposReserva);
+rs('formReserva').addEventListener('change', e => {
+    rs('rsError').style.display = 'none';
+    if (e.target.id === 'rsNinos') dibujarEdades();
+    if (['rsAlojamiento', 'rsMascota', 'rsNinos'].includes(e.target.id) || e.target.closest('.rs-edades')) revisarReglas(e.target);
+});
 rs('rsLlegada').addEventListener('change', () => { if (rs('rsLlegada').value) rs('rsSalida').min = rs('rsLlegada').value; });
 rs('rsCerrar').addEventListener('click', cerrarReserva);
 modalReserva.addEventListener('click', e => { if (e.target === modalReserva) cerrarReserva(); });
@@ -734,11 +774,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarReserv
 rs('formReserva').addEventListener('submit', e => {
     e.preventDefault();
     const alojamiento = rs('rsAlojamiento').value;
-    const esSuite = alojamiento.startsWith('Suite');
     const llegada = leerFecha(rs('rsLlegada').value);
     const salida = leerFecha(rs('rsSalida').value);
     const personas = Number(rs('rsPersonas').value);
-    const extra = esSuite ? rs('rsInfante').value : rs('rsMascota').value;
+    const mascota = rs('rsMascota').value;
+    const edades = edadesElegidas();
     const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
 
     let error = '';
@@ -748,7 +788,10 @@ rs('formReserva').addEventListener('submit', e => {
     else if (!salida) error = 'Elija la fecha de salida.';
     else if (salida <= llegada) error = 'La fecha de salida debe ser posterior a la de llegada.';
     else if (!Number.isInteger(personas) || personas < 1) error = 'Indique cuántas personas vienen.';
-    else if (!extra) error = esSuite ? 'Indique si viene con niños.' : 'Indique si viene con mascota.';
+    else if (!mascota) error = 'Indique si viene con mascota.';
+    else if (esSuite() && mascota === 'Sí') error = 'Solo recibimos mascotas en las cabañas. Elija una cabaña para continuar.';
+    else if (edades.includes('')) error = 'Indique la edad de cada niño.';
+    else if (edades.length >= personas) error = 'El total de personas debe incluir a los adultos y a los niños.';
     if (error) {
         rs('rsError').textContent = error;
         rs('rsError').style.display = 'block';
@@ -766,8 +809,8 @@ rs('formReserva').addEventListener('submit', e => {
         `*Llegada:* ${fechaTexto(llegada)}`,
         `*Salida:* ${fechaTexto(salida)}`,
         `*Noches:* ${noches}`,
-        `*Personas:* ${personas}`,
-        esSuite ? `*Niños:* ${extra}` : `*Mascota:* ${extra}`
+        `*Personas:* ${personas}${edades.length ? ` (incluye ${edades.length} ${edades.length === 1 ? 'niño/a' : 'niños'}: ${textoEdades(edades.map(Number))})` : ''}`,
+        `*Mascota:* ${mascota}`
     ];
     if (comentario) lineas.push(`*Comentario:* ${comentario}`);
 
@@ -785,6 +828,78 @@ document.addEventListener('click', e => {
 });
 if (location.hash === '#reservar') abrirReserva();
 window.addEventListener('hashchange', () => { if (location.hash === '#reservar') abrirReserva(); });
+
+// ================================================================
+// GALERÍAS DE FOTOS (cabañas y suites) Y FOTO AMPLIADA
+// ================================================================
+const visor = document.getElementById('visor');
+let visorFotos = [];
+let visorIndice = 0;
+
+function mostrarEnVisor(i) {
+    visorIndice = (i + visorFotos.length) % visorFotos.length;
+    document.getElementById('visorImg').src = visorFotos[visorIndice].src;
+    document.getElementById('visorImg').alt = visorFotos[visorIndice].alt;
+    document.getElementById('visorCuenta').textContent = `${visorIndice + 1} de ${visorFotos.length}`;
+}
+function abrirVisor(fotos, i) {
+    visorFotos = fotos;
+    mostrarEnVisor(i);
+    visor.classList.add('abierto');
+    document.body.style.overflow = 'hidden';
+    history.pushState({ visor: true }, ''); // así el botón "atrás" del celular cierra la foto y no la página
+}
+function ocultarVisor() {
+    visor.classList.remove('abierto');
+    document.body.style.overflow = '';
+}
+function cerrarVisor() {
+    if (!visor.classList.contains('abierto')) return;
+    ocultarVisor();
+    if (history.state && history.state.visor) history.back();
+}
+window.addEventListener('popstate', ocultarVisor);
+document.getElementById('visorCerrar').addEventListener('click', cerrarVisor);
+document.getElementById('visorAnt').addEventListener('click', () => mostrarEnVisor(visorIndice - 1));
+document.getElementById('visorSig').addEventListener('click', () => mostrarEnVisor(visorIndice + 1));
+document.addEventListener('keydown', e => {
+    if (!visor.classList.contains('abierto')) return;
+    if (e.key === 'Escape') cerrarVisor();
+    if (e.key === 'ArrowLeft') mostrarEnVisor(visorIndice - 1);
+    if (e.key === 'ArrowRight') mostrarEnVisor(visorIndice + 1);
+});
+// Deslizar con un dedo cambia la foto; con dos dedos se hace zoom sin cambiarla
+let toqueX = null;
+visor.addEventListener('touchstart', e => { toqueX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+visor.addEventListener('touchend', e => {
+    if (toqueX === null || (window.visualViewport && window.visualViewport.scale > 1.05)) return;
+    const d = e.changedTouches[0].clientX - toqueX;
+    if (Math.abs(d) > 50) mostrarEnVisor(visorIndice + (d < 0 ? 1 : -1));
+    toqueX = null;
+}, { passive: true });
+
+document.querySelectorAll('.galeria').forEach(galeria => {
+    const pista = galeria.querySelector('.gl-pista');
+    const items = [...pista.children];
+    const fotos = [...pista.querySelectorAll('img')];
+    const cuenta = galeria.querySelector('.gl-cuenta');
+    const actual = () => Math.round(pista.scrollLeft / (pista.clientWidth || 1));
+    const contar = () => { cuenta.textContent = `${actual() + 1} de ${items.length}`; };
+    const ir = i => pista.scrollTo({ left: ((i + items.length) % items.length) * pista.clientWidth, behavior: 'smooth' });
+
+    galeria.querySelector('.gl-ant').addEventListener('click', () => ir(actual() - 1));
+    galeria.querySelector('.gl-sig').addEventListener('click', () => ir(actual() + 1));
+    pista.addEventListener('scroll', contar, { passive: true });
+    contar();
+
+    fotos.forEach((foto, i) => {
+        // Miniatura borrosa de la misma foto (pesa muy poco) para rellenar los costados
+        const fondo = () => foto.parentElement.style.setProperty('--foto', `url("${foto.src}${foto.src.includes('?') ? '&' : '?'}tr=w-40,bl-10")`);
+        foto.addEventListener('load', fondo);
+        if (foto.complete && foto.naturalWidth) fondo();
+        foto.addEventListener('click', () => abrirVisor(fotos, i));
+    });
+});
 
 const cabana1 = `<br>En el primer piso cuenta con una pieza con cama de dos plazas con baño en suite, living-comedor con cocina y baño independiente. En el segundo piso hay una habitación abierta y otra cerrada. En la abierta hay tres camas de una plaza, y en la cerrada hay dos camas de una plaza (<i>incluye futón para 1 persona extra, a solicitud; en Año Nuevo tiene costo adicional</i>). <b>Admite mascotas</b>.<br><br>
 <strong>Incluye:</strong>
@@ -888,10 +1003,7 @@ selectCabanas.addEventListener('change', () => {
     setTimeout(() => {
         // Asegurar que el carrusel vuelva siempre a la primera diapositiva (el video)
         try {
-            const carouselCabanas = window.FlowbiteInstances?.getInstance('Carousel', 'animation-carousel');
-            if (carouselCabanas && typeof carouselCabanas.slideTo === 'function') {
-                carouselCabanas.slideTo(0);
-            }
+            document.querySelector('#animation-carousel .gl-pista').scrollTo({ left: 0 });
         } catch (err) {
             console.warn('No se pudo mover el carrusel a la primera diapositiva:', err);
         }
