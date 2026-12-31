@@ -4,6 +4,8 @@
 // - Una línea por foto, en el orden en que se ven en la página.
 // - Después de la barra | va el texto que aparece sobre la foto (es opcional).
 // - El nombre debe ser IDÉNTICO al de ImageKit: 1.jpg y 1.JPG son distintos.
+// - Si reemplaza una foto con el mismo nombre y la web sigue mostrando la antigua,
+//   agregue ?v=2 después del nombre (la próxima vez ?v=3):   '1.jpg?v=2',
 // - No borrar las comillas ni la coma del final de cada línea.
 // Ejemplo para agregar una foto:   '15.jpg | Vista al jardín',
 const CARPETA_FOTOS = 'https://ik.imagekit.io/campinaalgarrobo/img/';
@@ -42,7 +44,7 @@ const FOTOS = {
         '13.jpg',
     ],
     'cabana-grande': [
-        '1.jpg',
+        '1.jpg?v=2',
         '2.jpg',
         '3.jpg',
         '4.jpg',
@@ -99,7 +101,9 @@ const PISCINA = ['piscina', 'Piscinas al aire libre, <b>solo de diciembre a Sema
 const GARANTIA = ['garantia', '<b>Garantía de $20.000:</b> se deja al llegar y se devuelve al salir, después de revisar el alojamiento.'];
 const SUITE_INCLUYE = ['loza', 'Vajilla y frigobar'];
 const SUITE_TODO = [
-    'Ropa de cama y toallas (2 de cuerpo, 1 de mano y 1 de pie)',
+    'Ropa de cama',
+    'Toallas: 2 de cuerpo, 1 de mano y 1 de pie. Si se hospedan 3 personas, puede solicitar la que falta, hasta completar una de cuerpo por persona.',
+    'Recambio de toallas y sábanas a partir del 5.º día',
     'Secador de cabello',
     '1 rollo de papel higiénico',
     'Shampoo, acondicionador y jabón líquido (20 ml de cada uno)',
@@ -135,12 +139,14 @@ const FICHAS = {
             ['cocina', 'Cocina equipada: vajilla, tetera, refrigerador y microondas'],
             ['parrilla', 'Terraza con comedor y quincho privado'],
             ['tv', 'Televisor con DirecTV'],
-            ['calor', 'Calefacción, de otoño a primavera'],
+            ['calor', 'Calefacción'],
             ['auto', 'Estacionamiento privado'],
             PISCINA,
         ],
         todo: [
-            'Ropa de cama y toallas (4 de cuerpo, 1 de mano y 1 de pie)',
+            'Ropa de cama',
+            'Toallas: 4 de cuerpo, 1 de mano y 1 de pie. Si se hospedan 5 personas, puede solicitar la que falta, hasta completar una de cuerpo por persona.',
+            'Recambio de toallas y sábanas a partir del 5.º día',
             '1 rollo de papel higiénico',
             'Shampoo, acondicionador y jabón líquido (30 ml de cada uno)',
             'Detergente lavalozas y fósforos',
@@ -170,12 +176,14 @@ const FICHAS = {
             ['cocina', 'Cocina equipada: vajilla, tetera, refrigerador y microondas'],
             ['parrilla', 'Terraza con comedor y quincho privado'],
             ['tv', 'Televisor con DirecTV'],
-            ['calor', 'Calefacción, de otoño a primavera'],
+            ['calor', 'Calefacción'],
             ['auto', 'Estacionamiento privado'],
             PISCINA,
         ],
         todo: [
-            'Ropa de cama y toallas (6 de cuerpo, 2 de mano y 2 de pie)',
+            'Ropa de cama',
+            'Toallas: 6 de cuerpo, 2 de mano y 2 de pie. Si se hospedan 7 u 8 personas, puede solicitar las que falten, hasta completar una de cuerpo por persona.',
+            'Recambio de toallas y sábanas a partir del 5.º día',
             '2 rollos de papel higiénico',
             'Shampoo, acondicionador y jabón líquido (2 de 30 ml de cada uno)',
             'Detergente lavalozas y fósforos',
@@ -1422,7 +1430,7 @@ selectCabanas.addEventListener('change', () => {
     // Esperar a que termine la animación de desvanecimiento
     setTimeout(() => {
         if (selectCabanas.value === 'cabaña de 5 a 8 personas') {
-            cambiarVideo('https://ik.imagekit.io/kirt8tkpk/video/Caba%C3%B1a%205%20a%208.mp4', `${CARPETA_FOTOS}cabana-grande/1.jpg`);
+            cambiarVideo('https://ik.imagekit.io/kirt8tkpk/video/Caba%C3%B1a%205%20a%208.mp4', `${CARPETA_FOTOS}cabana-grande/1.jpg?v=2`);
             ponerFotosCabana(fotosDe('cabana-grande', 'Cabaña de 5 a 8 personas'));
             mostrarFicha('Cabanas', 'cabana-grande');
             titulo.textContent = 'Cabaña de 5 a 8 personas';
@@ -1625,6 +1633,25 @@ instalaciones.forEach(instalacion => {
     });
 });
 
+
+// Botones para elegir el tipo de cabaña o suite. Mueven la lista oculta, que actualiza fotos y textos
+document.querySelectorAll('.tipos').forEach(grupo => {
+    const lista = document.getElementById(grupo.dataset.lista);
+    const botones = [...grupo.querySelectorAll('button')];
+    const nota = grupo.nextElementSibling;
+    const marcar = () => botones.forEach(b => {
+        const elegido = b.dataset.valor === lista.value;
+        b.setAttribute('aria-pressed', elegido);
+        if (elegido && nota.classList.contains('tipo-nota')) nota.textContent = b.dataset.nota || '';
+    });
+    botones.forEach(b => b.addEventListener('click', () => {
+        if (lista.value === b.dataset.valor) return;
+        lista.value = b.dataset.valor;
+        lista.dispatchEvent(new Event('change'));
+        marcar();
+    }));
+    marcar();
+});
 
 // Botones "Cotizar/Reservar" de cada sección: abren el formulario con el alojamiento ya elegido
 document.getElementById('botonCabanas').addEventListener('click', () => {

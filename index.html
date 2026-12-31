@@ -75,8 +75,7 @@
             .gl-cont { padding: 0; }
             .galeria { flex: none; height: min(100vw, 70vh); border-radius: 0; }
             .al-texto { height: auto !important; overflow: visible !important; padding-top: .5rem; }
-            .al-texto select { min-height: 48px; font-size: 1.05rem; }
-            .al-texto > a { order: 4; margin-top: .9rem; }
+            .al-texto > a { margin-bottom: .9rem; }
         }
 
         .al-texto { overflow-x: hidden !important; }
@@ -90,6 +89,15 @@
         }
         @media (min-width: 1024px) and (max-width: 1439px) { #opcionesNav > div > a { font-size: .92rem; letter-spacing: .02em; } }
         #mobile-menu ul { gap: .1rem; }
+
+        /* ===== Botones para elegir cabaña o suite ===== */
+        .solo-lector { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        .tipos { display: flex; justify-content: center; gap: .5rem; max-width: 640px; margin: .9rem auto .75rem; padding: 0 .75rem; }
+        .tipos button { flex: 1 1 0; min-height: 52px; padding: .5rem .4rem; border: 2px solid #2D5132; border-radius: 8px; background: #F6F1E4; color: #2D5132; font: 600 1.05rem/1.2 Poppins, sans-serif; }
+        .tipos button:hover { background: #fff; }
+        .tipos button[aria-pressed="true"] { background: #6F4C3E; border-color: #F6F1E4; color: #fff; }
+        .tipos button[aria-pressed="true"]::before { content: "✓ "; }
+        .tipo-nota { margin: 0 .75rem .75rem; text-align: center; font: 600 1rem/1.4 Poppins, sans-serif; color: #2b2b26; }
 
         /* ===== Descripción de cabañas y suites ===== */
         .ficha { z-index: 10; width: 83.333%; margin: 1rem auto; padding: 1rem 1.1rem 1.25rem; background: #F6F1E4; color: #2b2b26; border-radius: 6px; font: 400 1rem/1.5 Poppins, sans-serif; flex-shrink: 0; }
@@ -118,17 +126,21 @@
             .al-cuerpo { height: auto !important; overflow: visible !important; flex-wrap: wrap; align-items: stretch; padding: 1.25rem !important; gap: 1.25rem; }
             .gl-cont { flex: 0 1 58%; height: clamp(440px, 66vh, 680px); padding: 0; }
             .al-texto { flex: 1 1 0 !important; width: auto !important; height: auto !important; margin: 0 !important; overflow: visible !important; }
-            .al-texto h3 { font-size: 2.5rem; }
-            .al-texto select, .al-texto .ficha, .al-texto > a { width: 100%; }
-            .al-texto .ficha { margin: .9rem 0; flex: 1 0 auto; }
+            .al-texto .ficha, .al-texto > a { width: 100%; }
+            .al-texto .ficha { margin: 0 0 .9rem; flex: 1 0 auto; }
             .ficha-detalle { width: 100%; margin: 0; padding: 1.4rem 1.5rem; display: grid; grid-template-columns: 1fr 1.25fr 1.25fr; gap: 1.75rem; }
             .ficha-detalle > div + div { margin: 0; padding: 0 0 0 1.75rem; border-top: 0; border-left: 1px solid #d9cfb4; }
         }
         @media (max-width: 1023px) {
             .ficha { width: calc(100% - 1.5rem); max-width: 640px; }
-            .al-texto .ficha { order: 5; margin-bottom: .6rem; }
+            .al-texto .ficha { margin: .75rem auto .9rem; }
+            #logoWsp { width: 42px !important; height: 42px !important; right: 4px; }
             .ficha-detalle { margin-top: 0; }
         }
+
+        /* En cabañas el fondo es verde: el botón va en crema para que resalte */
+        #botonCabanas { background: #E3D7BB !important; color: #2D5132 !important; opacity: 1; font-weight: 700; border-radius: 6px; }
+        #botonCabanas:hover { background: #fff !important; }
 
         /* ===== Preguntas frecuentes ===== */
         #preguntas { padding: 2.5rem 1rem 3.5rem; }
@@ -468,11 +480,16 @@
             lg:text-8xl">Cabañas</h2>
 
             <div class="flex justify-center my-2 lg:mb-2">
-                <a href="/tarifas" class="font-antic text-sm lg:text-base tracking-wider px-4 py-1 border-2 border-white text-white bg-black bg-opacity-40 hover:bg-opacity-60 transition duration-300 rounded-sm">Ver tarifas y promociones</a>
+                <a href="/tarifas" class="font-antic text-sm lg:text-base tracking-wider px-4 py-1 border-2 border-white text-white bg-black bg-opacity-40 hover:bg-opacity-60 transition duration-300 rounded-sm">Ver tarifas, promociones y convenios</a>
             </div>
 
 
 
+            <!-- Botones para elegir el alojamiento -->
+            <div class="tipos" role="group" aria-label="Elija la cabaña" data-lista="selectCabanas">
+                <button type="button" data-valor="cabaña de 2 a 5 personas">2 a 5 personas</button>
+                <button type="button" data-valor="cabaña de 5 a 8 personas">5 a 8 personas</button>
+            </div>
             <div  class="al-cuerpo  w-full lg:w-[82%] rounded-none bg-opacity-0 md:bg-black md:bg-opacity-40 justify-around lg:rounded-sm md:rounded-sm h-[85%]  lg:mt-2  flex flex-col lg:flex-row lg:h-[70vh] lg:py-4 mx-auto overflow-hidden shadow-lg " data-aos="fade-up" data-aos-delay="300" data-aos-duration="800">
                 <div id="contCarruselCabanas" class="gl-cont">
                 <div id="animation-carousel" class="galeria">
@@ -505,8 +522,8 @@
                 
                 <div class="al-texto flex flex-col bg-none w-full mt-2 md:h-1/2 lg:h-[95%] lg:w-[30%] text-black flex-grow rounded-lg relative items-center   overflow-auto">
                     <div class="z-0  absolute inset-0 bg-black opacity-0"></div>
-                    <h3 id="tituloCabanas" class="z-10 text-4xl md:text-4xl lg:text-5xl text-fondoCrema font-whisper">Selecciona la cabaña</h3>
-                    <select id="selectCabanas" aria-label="Selecciona la cabaña" class="bg-fondoCrema z-10 mt-2 font-antic rounded-sm w-5/6">
+                    <h3 id="tituloCabanas" class="solo-lector z-10 text-4xl md:text-4xl lg:text-5xl text-fondoCrema font-whisper">Selecciona la cabaña</h3>
+                    <select id="selectCabanas" hidden aria-label="Selecciona la cabaña" class="">
                         <option class="font-antic" value="cabaña de 2 a 5 personas" selected="">Cabañas de 2 a 5 personas</option>
                         <option class="font-antic" value="cabaña de 5 a 8 personas">Cabañas de 5 a 8 personas</option>
                     </select>
@@ -536,11 +553,18 @@
             lg:text-8xl">Suites</h2>
 
             <div class="flex justify-center my-2 lg:mb-2">
-                <a href="/tarifas" class="font-antic text-sm lg:text-base tracking-wider px-4 py-1 border-2 border-white text-white bg-black bg-opacity-40 hover:bg-opacity-60 transition duration-300 rounded-sm">Ver tarifas y promociones</a>
+                <a href="/tarifas" class="font-antic text-sm lg:text-base tracking-wider px-4 py-1 border-2 border-white text-white bg-black bg-opacity-40 hover:bg-opacity-60 transition duration-300 rounded-sm">Ver tarifas, promociones y convenios</a>
             </div>
 
 
         <!-- cuerpo carrusels -->
+            <!-- Botones para elegir el alojamiento -->
+            <div class="tipos" role="group" aria-label="Elija la suite" data-lista="selectSuites">
+                <button type="button" data-valor="Jardín de 1 a 2 personas" data-nota="Suite Jardín: primer piso, admite niños">Jardín</button>
+                <button type="button" data-valor="Clásica de 1 a 2 personas" data-nota="Suite Clásica: segundo piso, desde 12 años">Clásica</button>
+                <button type="button" data-valor="Balcón de 1 a 2 personas" data-nota="Suite Balcón: segundo piso, desde 12 años">Balcón</button>
+            </div>
+            <p class="tipo-nota" aria-live="polite"></p>
             <div  class="al-cuerpo  w-full rounded-none lg:w-[82%] md:bg-black md:bg-opacity-30 justify-around  
             h-[85%]  lg:mt-2  flex flex-col lg:flex-row lg:h-[70vh] lg:py-4 mx-auto overflow-hidden" data-aos="fade-up" data-aos-delay="300" data-aos-duration="800">
 
@@ -562,8 +586,8 @@
                 
                 <div class="al-texto flex flex-col bg-none  w-full mt-4 md:h-1/2 lg:h-[95%] lg:w-1/3 text-black flex-grow rounded-md relative items-center lg:m-4 overflow-auto">
                     <div class="z-0 absolute inset-0 bg-black opacity-0"></div>
-                    <h3 id="tituloSuites" class="z-10 backtext-center text-4xl md:text-4xl lg:text-5xl text-black font-whisper">Selecciona la suite</h3>
-                    <select id="selectSuites" aria-label="Selecciona la suite" class="bg-fondoCrema z-10 mt-2 font-antic rounded-sm w-5/6">
+                    <h3 id="tituloSuites" class="solo-lector z-10 backtext-center text-4xl md:text-4xl lg:text-5xl text-black font-whisper">Selecciona la suite</h3>
+                    <select id="selectSuites" hidden aria-label="Selecciona la suite" class="">
                         <option class="font-antic" value="Jardín de 1 a 2 personas" selected>Suite Jardín (1er piso, admite niños) </option>
                         <option class="font-antic" value="Clásica de 1 a 2 personas">Suite Clásica (2do piso, desde 12 años) </option>
                         
@@ -813,7 +837,7 @@
     lg:text-8xl">Preguntas frecuentes</h2>
     <div class="pf-lista">
         <details><summary>¿Cómo reservo?</summary><p>Envíenos sus fechas por WhatsApp. La reserva queda confirmada al pagar un abono del <b>50%</b>, por transferencia, depósito o efectivo. El resto se paga al llegar.</p></details>
-        <details><summary>¿A qué hora puedo llegar y a qué hora debo salir?</summary><p><b>Temporada alta:</b> se llega desde las 15:00 y se sale hasta las 11:00.<br><b>Temporada baja:</b> se llega desde las 14:00 y se sale hasta las 12:00.<br><br>El horario de llegada es hasta las 23:00. <b>Si va a llegar más tarde, avísenos con anticipación</b> para poder esperarlo.</p></details>
+        <details><summary>¿A qué hora puedo llegar y a qué hora debo salir?</summary><p><b>Temporada alta:</b> se llega desde las 15:00 y se sale hasta las 11:00.<br><b>Temporada baja:</b> se llega desde las 14:00 y se sale hasta las 12:00.<br><br>El horario de llegada es hasta las 23:00. <b>Si va a llegar más tarde, avísenos con anticipación</b> para estar atentos a su llegada.</p></details>
         <details><summary>¿Puedo llevar a mi mascota?</summary><p>Sí, si es pequeña o mediana, y <b>solo en las cabañas</b>. Cuesta <b>$5.000 por noche, por cada mascota</b>.<br><br><b>Si son más de 2 mascotas, consúltenos antes de reservar.</b> Depende de su tamaño, y se deja una garantía adicional de $20.000 ($40.000 en total).<br><br>Los perros de asistencia no son mascotas y no pagan. Avísenos al reservar.</p></details>
         <details><summary>¿Puedo ir con niños?</summary><p>Sí, en las cabañas y en la <b>Suite Jardín</b>. Las suites Clásica y Balcón son desde los 12 años.</p></details>
         <details><summary>¿Cuándo está abierta la piscina?</summary><p>De <b>diciembre a Semana Santa</b>, de 10:30 a 20:30.</p></details>
