@@ -49,8 +49,8 @@
         .apareciendo { transition: opacity .6s ease, transform .6s ease; }
 
         /* ===== Galerías de fotos ===== */
-        .gl-cont { width: 100%; }
-        .galeria { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 6px; background: #24412a; }
+        .gl-cont { width: 100%; display: flex; flex-direction: column; }
+        .galeria { position: relative; width: 100%; flex: 1 1 0; min-height: 0; overflow: hidden; border-radius: 6px; background: #24412a; }
         .gl-pista { display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
         .gl-pista::-webkit-scrollbar { display: none; }
         .gl-item { position: relative; flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
@@ -63,6 +63,9 @@
         .gl-play.oculto, #btnMuteCabana.oculto { display: none; }
         .gl-ant { left: 8px; } .gl-sig { right: 8px; }
         .gl-cuenta { position: absolute; left: 10px; bottom: 10px; z-index: 5; background: rgba(0,0,0,.6); color: #fff; font: 600 .9rem Poppins, sans-serif; padding: .2rem .65rem; border-radius: 999px; }
+        /* Texto sobre la foto y aviso bajo la galería */
+        .gl-texto { position: absolute; right: 10px; bottom: 10px; z-index: 3; max-width: calc(100% - 115px); background: rgba(0,0,0,.5); color: #fff; font: 500 .8rem/1.3 Poppins, sans-serif; padding: .25rem .6rem; border-radius: 6px; text-align: right; pointer-events: none; }
+        .gl-aviso { margin: .4rem 0 0; padding: .35rem .75rem; background: rgba(0,0,0,.55); color: #fff; font: 400 .85rem/1.35 Poppins, sans-serif; text-align: center; border-radius: 6px; }
         @media (min-width: 1024px) { .gl-cont { flex: 0 0 60%; height: 100%; padding-left: 1.5rem; } }
         /* En celular y tablet: foto grande arriba y texto completo abajo, sin alturas fijas */
         @media (max-width: 1023px) {
@@ -70,8 +73,8 @@
             #suites { padding-top: 1.5rem; }
             #cabanas > .container, #suites > .container { height: auto !important; max-width: 100%; }
             .al-cuerpo { height: auto !important; overflow: visible !important; box-shadow: none !important; }
-            .gl-cont { height: min(100vw, 70vh); padding: 0; }
-            .galeria { border-radius: 0; }
+            .gl-cont { padding: 0; }
+            .galeria { flex: none; height: min(100vw, 70vh); border-radius: 0; }
             .al-texto { height: auto !important; overflow: visible !important; padding-top: .5rem; }
             .al-texto select { min-height: 48px; font-size: 1.05rem; }
             .al-texto p { height: auto !important; overflow: visible !important; order: 5; }
@@ -89,7 +92,7 @@
         #visor button { position: absolute; z-index: 2; width: 52px; height: 52px; border-radius: 999px; background: rgba(255,255,255,.92); color: #2D5132; font-size: 1.5rem; line-height: 1; }
         #visorCerrar { top: 12px; right: 12px; font-size: 2rem !important; }
         #visorAnt { left: 10px; bottom: 16px; } #visorSig { right: 10px; bottom: 16px; }
-        #visorCuenta { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; color: #fff; font: 600 1rem Poppins, sans-serif; text-shadow: 0 1px 3px #000; pointer-events: none; }
+        #visorCuenta { position: absolute; left: 0; right: 0; bottom: 24px; padding: 0 72px; white-space: pre-line; text-align: center; color: #fff; font: 600 1rem Poppins, sans-serif; text-shadow: 0 1px 3px #000; pointer-events: none; }
         @media (min-width: 1024px) { #visorAnt, #visorSig { top: 50%; bottom: auto; transform: translateY(-50%); } }
 
         #accesosPortada a { display: flex; align-items: center; justify-content: center; }
@@ -410,7 +413,7 @@
                     <!-- Fotos: se deslizan con el dedo o con las flechas, y se amplían al tocarlas -->
                     <div class="gl-pista">
                         <div class="gl-item">
-                            <video id="videoCabana" class="cursor-pointer" loop muted playsinline preload="none" poster="https://ik.imagekit.io/kirt8tkpk/img/cabanas/1.webp?tr=w-1000,c-at_max,q-75,f-auto" src="https://ik.imagekit.io/kirt8tkpk/video/videocanba%C3%B1achica.mp4"></video>
+                            <video id="videoCabana" class="cursor-pointer" loop muted playsinline preload="none" poster="https://ik.imagekit.io/campinaalgarrobo/img/cabana-chica/1.jpg?tr=w-1000,c-at_max,q-75,f-auto" src="https://ik.imagekit.io/kirt8tkpk/video/videocanba%C3%B1achica.mp4"></video>
                             <button type="button" id="btnPlayCabana" class="gl-play"><span aria-hidden="true">&#9654;</span> Ver video</button>
                             <button type="button" id="btnMuteCabana" class="absolute bottom-4 right-4 z-40 p-2 text-white bg-black/60 hover:bg-black/80 rounded-full cursor-pointer transition duration-300 focus:outline-none" aria-label="Activar o desactivar sonido">
                                 <svg id="iconMutedCabana" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -422,16 +425,14 @@
                                 </svg>
                             </button>
                         </div>
-                        <div class="gl-item"><img id="imagenCabana1" src="https://ik.imagekit.io/kirt8tkpk/img/cabanas/1.webp?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 1 de la cabaña" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenCabana2" src="https://ik.imagekit.io/kirt8tkpk/img/cabanas/2.webp?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 2 de la cabaña" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenCabana3" src="https://ik.imagekit.io/kirt8tkpk/img/cabanas/3.webp?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 3 de la cabaña" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenCabana4" src="https://ik.imagekit.io/kirt8tkpk/img/cabanas/4.webp?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 4 de la cabaña" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenCabana5" src="https://ik.imagekit.io/kirt8tkpk/img/cabanas/9.png?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 5 de la cabaña" loading="lazy"></div>
+                        <!-- Las fotos se eligen al inicio de src/js/script.js -->
+                        <div class="gl-item gl-foto"><img src="https://ik.imagekit.io/campinaalgarrobo/img/cabana-chica/1.jpg?tr=w-1000,c-at_max,q-75,f-auto" alt="Cabaña de 2 a 5 personas" loading="lazy"></div>
                     </div>
                     <button type="button" class="gl-flecha gl-ant" aria-label="Foto anterior">&#10094;</button>
                     <button type="button" class="gl-flecha gl-sig" aria-label="Foto siguiente">&#10095;</button>
                     <span class="gl-cuenta" aria-live="polite"></span>
                 </div>
+                <p class="gl-aviso">Los detalles pueden variar según la cabaña: por ejemplo, el color o estilo de los muebles, la terraza o la decoración.</p>
                 </div>
             
 
@@ -493,16 +494,14 @@
                 <div id="animation-carousel-suites" class="galeria">
                     <!-- Fotos: se deslizan con el dedo o con las flechas, y se amplían al tocarlas -->
                     <div class="gl-pista">
-                        <div class="gl-item"><img id="imagenSuite1" src="https://ik.imagekit.io/kirt8tkpk/img/suites/1.jpg?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 1 de la suite" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenSuite2" src="https://ik.imagekit.io/kirt8tkpk/img/suites/2.jpg?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 2 de la suite" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenSuite3" src="https://ik.imagekit.io/kirt8tkpk/img/suites/3.jpg?v=2&tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 3 de la suite" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenSuite4" src="https://ik.imagekit.io/kirt8tkpk/img/suites/4.jpg?v=2&tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 4 de la suite" loading="lazy"></div>
-                        <div class="gl-item"><img id="imagenSuite5" src="https://ik.imagekit.io/kirt8tkpk/img/suites/14.png?tr=w-1000,c-at_max,q-75,f-auto" alt="Foto 5 de la suite" loading="lazy"></div>
+                        <!-- Las fotos se eligen al inicio de src/js/script.js -->
+                        <div class="gl-item gl-foto"><img src="https://ik.imagekit.io/campinaalgarrobo/img/suite-jardin/1.jpg?tr=w-1000,c-at_max,q-75,f-auto" alt="Suite Jardín" loading="lazy"></div>
                     </div>
                     <button type="button" class="gl-flecha gl-ant" aria-label="Foto anterior">&#10094;</button>
                     <button type="button" class="gl-flecha gl-sig" aria-label="Foto siguiente">&#10095;</button>
                     <span class="gl-cuenta" aria-live="polite"></span>
                 </div>
+                <p class="gl-aviso">Los detalles pueden variar según la suite: por ejemplo, el color o estilo de los muebles o la decoración.</p>
                 </div>
             
 
