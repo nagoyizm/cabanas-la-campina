@@ -1,4 +1,110 @@
 // ================================================================
+// FOTOS DE CABAÑAS Y SUITES  <-- ESTO ES LO QUE SE EDITA
+// ================================================================
+// - Una línea por foto, en el orden en que se ven en la página.
+// - Después de la barra | va el texto que aparece sobre la foto (es opcional).
+// - El nombre debe ser IDÉNTICO al de ImageKit: 1.jpg y 1.JPG son distintos.
+// - No borrar las comillas ni la coma del final de cada línea.
+// Ejemplo para agregar una foto:   '15.jpg | Vista al jardín',
+const CARPETA_FOTOS = 'https://ik.imagekit.io/campinaalgarrobo/img/';
+
+// Áreas comunes: se suben una sola vez a la carpeta suites-comun
+const COMUN_TODAS = [
+    'suites-comun/1.jpg | Casona de las suites',
+    'suites-comun/2.jpg',
+    'suites-comun/3.jpg | Quincho común para suites',
+    'suites-comun/4.jpg | Jardín del recinto (piscina solo en temporada)',
+];
+const COMUN_JARDIN = [
+    'suites-comun/5.jpg | Juegos infantiles',
+];
+const COMUN_CASONA = [ // Solo Clásica y Balcón, que están dentro de la casona
+    'suites-comun/6.jpg | Sala común interior',
+    'suites-comun/7.jpg | Coffee bar de cortesía en área común',
+    'suites-comun/8.jpg | Mesa en área común',
+    'suites-comun/9.jpg | Segundo piso, donde están las suites',
+    'suites-comun/10.jpg | Pasillo del segundo piso',
+    'suites-comun/11.jpg | Sala común vista desde el segundo piso',
+];
+
+const FOTOS = {
+    'cabana-chica': [
+        '1.jpg',
+        '2.jpg',
+        '3.jpg',
+        '4.jpg',
+        '5.png',
+        '6.jpg',
+        '7.jpg | Segundo piso: dos camas de una plaza',
+        '8.jpg | Escalera al segundo piso',
+        '9.jpg',
+        '10.jpg',
+        '11.jpg',
+        '12.jpg',
+        '13.jpg',
+    ],
+    'cabana-grande': [
+        '1.jpg',
+        '2.jpg',
+        '3.jpg',
+        '4.jpg',
+        '5.jpg',
+        '6.jpg',
+        '7.jpg | Dormitorio con baño en suite',
+        '8.jpg | Baño en suite',
+        '9.jpg | Segundo baño',
+        '10.jpg | Segundo piso: pieza abierta, tres camas',
+        '11.jpg | Segundo piso: pieza cerrada, dos camas',
+        '12.jpg',
+        '13.jpg',
+        '14.jpg',
+    ],
+    'suite-jardin': [
+        '1.jpg',
+        '2.jpg | Ducha dentro de la habitación',
+        '3.jpg | Vista al jardín, saliendo de la suite',
+        '4.jpg',
+        '5.jpg | Baño con WC y lavamanos',
+        '6.jpg',
+        ...COMUN_TODAS,
+        ...COMUN_JARDIN,
+    ],
+    'suite-clasica': [
+        '1.jpg',
+        '2.jpg',
+        '3.jpg | Vista desde la ventana',
+        '4.jpg',
+        '5.jpg',
+        '6.jpg',
+        ...COMUN_TODAS,
+        ...COMUN_CASONA,
+    ],
+    'suite-balcon': [
+        '1.jpg',
+        '2.jpg',
+        '3.jpg | Vista desde el balcón',
+        '4.jpg',
+        '5.jpg',
+        '6.jpg',
+        '7.jpg',
+        '8.jpg',
+        '9.jpg',
+        ...COMUN_TODAS,
+        ...COMUN_CASONA,
+    ],
+};
+// ===================== FIN DE LO QUE SE EDITA ====================
+
+// Convierte la lista de una carpeta en direcciones completas
+function fotosDe(carpeta, nombre) {
+    return FOTOS[carpeta].map((linea, i) => {
+        const [archivo, texto = ''] = linea.split('|').map(t => t.trim());
+        const ruta = archivo.includes('/') ? archivo : `${carpeta}/${archivo}`;
+        return { url: CARPETA_FOTOS + ruta, texto, alt: texto ? `${nombre}: ${texto}` : `${nombre}, foto ${i + 1}` };
+    });
+}
+
+// ================================================================
 // CARGA LIVIANA: cada cosa se descarga recién cuando se necesita
 // ================================================================
 // Pide a ImageKit la foto en el tamaño justo. Ejemplo: tamano(url, 1000)
@@ -918,9 +1024,10 @@ let visorIndice = 0;
 
 function mostrarEnVisor(i) {
     visorIndice = (i + visorFotos.length) % visorFotos.length;
-    document.getElementById('visorImg').src = tamano(visorFotos[visorIndice].src, 2000, ',c-at_max,q-80,f-auto');
+    document.getElementById('visorImg').src = tamano(visorFotos[visorIndice].url, 2000, ',c-at_max,q-80,f-auto');
     document.getElementById('visorImg').alt = visorFotos[visorIndice].alt;
-    document.getElementById('visorCuenta').textContent = `${visorIndice + 1} de ${visorFotos.length}`;
+    const { texto } = visorFotos[visorIndice];
+    document.getElementById('visorCuenta').textContent = `${texto ? `${texto}\n` : ''}${visorIndice + 1} de ${visorFotos.length}`;
 }
 function abrirVisor(fotos, i) {
     visorFotos = fotos;
@@ -958,28 +1065,72 @@ visor.addEventListener('touchend', e => {
     toqueX = null;
 }, { passive: true });
 
-document.querySelectorAll('.galeria').forEach(galeria => {
+// Prepara una galería y devuelve la función que le cambia las fotos
+function crearGaleria(galeria) {
     const pista = galeria.querySelector('.gl-pista');
-    const items = [...pista.children];
-    const fotos = [...pista.querySelectorAll('img')];
     const cuenta = galeria.querySelector('.gl-cuenta');
+    let fotos = [];
+    let cerca = false; // Las fotos no se descargan hasta que la galería está por aparecer
     const actual = () => Math.round(pista.scrollLeft / (pista.clientWidth || 1));
-    const contar = () => { cuenta.textContent = `${actual() + 1} de ${items.length}`; };
-    const ir = i => pista.scrollTo({ left: ((i + items.length) % items.length) * pista.clientWidth, behavior: 'smooth' });
 
+    // Descarga solo la foto a la vista, la anterior y las dos siguientes
+    const cargar = item => {
+        const img = item && item.querySelector('img[data-foto]');
+        if (!img) return;
+        img.src = tamano(img.dataset.foto, 1000);
+        img.removeAttribute('data-foto');
+    };
+    const alMoverse = () => {
+        const i = actual();
+        cuenta.textContent = `${i + 1} de ${pista.children.length}`;
+        if (cerca) [i, i + 1, i + 2, i - 1].forEach(n => cargar(pista.children[n]));
+    };
+    const ir = i => {
+        const total = pista.children.length;
+        const destino = (i + total) % total;
+        // Al pasar de la última a la primera (o al revés) salta directo, sin recorrerlas todas
+        pista.scrollTo({ left: destino * pista.clientWidth, behavior: destino === i ? 'smooth' : 'instant' });
+    };
     galeria.querySelector('.gl-ant').addEventListener('click', () => ir(actual() - 1));
     galeria.querySelector('.gl-sig').addEventListener('click', () => ir(actual() + 1));
-    pista.addEventListener('scroll', contar, { passive: true });
-    contar();
+    pista.addEventListener('scroll', alMoverse, { passive: true });
+    alAcercarse(galeria, () => { cerca = true; alMoverse(); });
 
-    fotos.forEach((foto, i) => {
-        // Miniatura borrosa de la misma foto (pesa muy poco) para rellenar los costados
-        const fondo = () => foto.parentElement.style.setProperty('--foto', `url("${tamano(foto.src, 40, ',bl-10')}")`);
-        foto.addEventListener('load', fondo);
-        if (foto.complete && foto.naturalWidth) fondo();
-        foto.addEventListener('click', () => abrirVisor(fotos, i));
-    });
-});
+    return nuevas => {
+        fotos = nuevas;
+        pista.querySelectorAll('.gl-foto').forEach(f => f.remove());
+        fotos.forEach(foto => {
+            const item = document.createElement('div');
+            item.className = 'gl-item gl-foto';
+            const img = document.createElement('img');
+            img.alt = foto.alt;
+            img.dataset.foto = foto.url;
+            // Miniatura borrosa de la misma foto (pesa muy poco) para rellenar los costados
+            img.addEventListener('load', () => item.style.setProperty('--foto', `url("${tamano(foto.url, 40, ',bl-10')}")`));
+            // Si una foto no existe en ImageKit, se salta en vez de mostrarse rota
+            img.addEventListener('error', () => {
+                console.warn('No se encontró la foto:', foto.url);
+                fotos = fotos.filter(f => f !== foto);
+                item.remove();
+                alMoverse();
+            });
+            img.addEventListener('click', () => abrirVisor(fotos, fotos.indexOf(foto)));
+            item.appendChild(img);
+            if (foto.texto) {
+                const texto = document.createElement('span');
+                texto.className = 'gl-texto';
+                texto.textContent = foto.texto;
+                item.appendChild(texto);
+            }
+            pista.appendChild(item);
+        });
+        pista.scrollTo({ left: 0, behavior: 'instant' });
+        alMoverse();
+    };
+}
+const ponerFotosCabana = crearGaleria(document.getElementById('animation-carousel'));
+const ponerFotosSuite = crearGaleria(document.getElementById('animation-carousel-suites'));
+ponerFotosCabana(fotosDe('cabana-chica', 'Cabaña de 2 a 5 personas'));
 
 const cabana1 = `<br>En el primer piso cuenta con una pieza con cama de dos plazas con baño en suite, living-comedor con cocina y baño independiente. En el segundo piso hay una habitación abierta y otra cerrada. En la abierta hay tres camas de una plaza, y en la cerrada hay dos camas de una plaza (<i>incluye futón para 1 persona extra, a solicitud; en Año Nuevo tiene costo adicional</i>). <b>Admite mascotas</b>.<br><br>
 <strong>Incluye:</strong>
@@ -1088,60 +1239,31 @@ function cambiarVideo(src, portada) {
 selectCabanas.addEventListener('change', () => {
     const titulo = document.getElementById('tituloCabanas');
     const videoCabana = document.getElementById('videoCabana');
-    const imagenes = [
-        document.getElementById('imagenCabana1'),
-        document.getElementById('imagenCabana2'),
-        document.getElementById('imagenCabana3'),
-        document.getElementById('imagenCabana4'),
-        document.getElementById('imagenCabana5')
-    ];
-    if (videoCabana) {
-        imagenes.push(videoCabana);
-    }
+    const galeria = document.querySelector('#animation-carousel .gl-pista');
     const parrafoCabanas = document.getElementById('parrafoCabanas');
 
     // Añadir clase de fade-out
-    imagenes.forEach(img => {
-        if (img) img.classList.add('fade-out');
-    });
+    galeria.classList.add('fade-out');
     parrafoCabanas.classList.add('fade-out');
     titulo.classList.add('fade-out');
 
     // Esperar a que termine la animación de desvanecimiento
     setTimeout(() => {
-        // Asegurar que el carrusel vuelva siempre a la primera diapositiva (el video)
-        try {
-            document.querySelector('#animation-carousel .gl-pista').scrollTo({ left: 0 });
-        } catch (err) {
-            console.warn('No se pudo mover el carrusel a la primera diapositiva:', err);
-        }
         if (selectCabanas.value === 'cabaña de 5 a 8 personas') {
-            cambiarVideo('https://ik.imagekit.io/kirt8tkpk/video/Caba%C3%B1a%205%20a%208.mp4', 'https://ik.imagekit.io/kirt8tkpk/img/cabanas/5.jpg?v=2');
-            document.getElementById('imagenCabana1').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/5.jpg?v=2', 1000);
-            document.getElementById('imagenCabana2').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/6.jpg?v=2', 1000);
-            document.getElementById('imagenCabana3').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/7.jpg?v=2', 1000);
-            document.getElementById('imagenCabana4').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/8.jpg?v=2', 1000);
-            document.getElementById('imagenCabana5').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/10.png?v=2', 1000);
+            cambiarVideo('https://ik.imagekit.io/kirt8tkpk/video/Caba%C3%B1a%205%20a%208.mp4', `${CARPETA_FOTOS}cabana-grande/1.jpg`);
+            ponerFotosCabana(fotosDe('cabana-grande', 'Cabaña de 5 a 8 personas'));
             parrafoCabanas.innerHTML = cabana1;
             titulo.textContent = 'Cabaña de 5 a 8 personas';
         } else {
-            cambiarVideo('https://ik.imagekit.io/kirt8tkpk/video/videocanba%C3%B1achica.mp4', 'https://ik.imagekit.io/kirt8tkpk/img/cabanas/1.webp');
-            document.getElementById('imagenCabana1').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/1.webp', 1000);
-            document.getElementById('imagenCabana2').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/2.webp', 1000);
-            document.getElementById('imagenCabana3').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/3.webp', 1000);
-            document.getElementById('imagenCabana4').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/4.webp', 1000);
-            document.getElementById('imagenCabana5').src = tamano('https://ik.imagekit.io/kirt8tkpk/img/cabanas/9.png', 1000);
+            cambiarVideo('https://ik.imagekit.io/kirt8tkpk/video/videocanba%C3%B1achica.mp4', `${CARPETA_FOTOS}cabana-chica/1.jpg`);
+            ponerFotosCabana(fotosDe('cabana-chica', 'Cabaña de 2 a 5 personas'));
             parrafoCabanas.innerHTML = cabana2;
             titulo.textContent = 'Cabaña de 2 a 5 personas';
         }
 
         // Remover clase de fade-out y añadir fade-in
-        imagenes.forEach(img => {
-            if (img) {
-                img.classList.remove('fade-out');
-                img.classList.add('fade-in');
-            }
-        });
+        galeria.classList.remove('fade-out');
+        galeria.classList.add('fade-in');
 
         parrafoCabanas.classList.remove('fade-out');
         parrafoCabanas.classList.add('fade-in');
@@ -1155,33 +1277,15 @@ selectCabanas.addEventListener('change', () => {
 
 const suitesInfo = {
     'Jardín de 1 a 2 personas': {
-        imagenes: [
-            'https://ik.imagekit.io/kirt8tkpk/img/suites/1.jpg?v=2',
-            'https://ik.imagekit.io/kirt8tkpk/img/suites/2.jpg?v=2',
-            'https://ik.imagekit.io/kirt8tkpk/img/suites/3.jpg?v=2',
-            'https://ik.imagekit.io/kirt8tkpk/img/suites/4.jpg?v=2',
-            'https://ik.imagekit.io/kirt8tkpk/img/suites/14.png'
-        ],
+        carpeta: 'suite-jardin',
         parrafo: `<br>Se encuentra en un 1er piso con vista al jardín, y cuenta con una cama de dos plazas, ducha frente a la cama, espacio con lavaplatos y mueble para loza, un baño, y una mesita con dos sillas (<i>opción de cama inflable extra por costo adicional y según disponibilidad</i>). <b>No admite mascotas</b>. <br><br><strong>Incluye:</strong><br>-Ropa de cama, juego de toallas (de cuerpo x2, de mano x1, de pie x1), y secador de cabello. <br>-Rollo de papel higiénico(x1), shampoo (20ml), acondicionador (20ml) y jabón líquido (20ml). <br>-Vajilla, frigobar, hervidor eléctrico, sobres de café, azúcar/endulzante de cortesía, y detergente lavalozas. <br>-Televisor con DirecTV. <br>-Acceso a quinchos grandes y comedores comunitarios al exterior. <br>-Estacionamiento. <br>-Wifi. <br>-Acceso a juegos infantiles. <br>-Acceso a piscinas al aire libre (10:30~20:30hrs) <b>SOLO desde diciembre hasta Semana Santa</b>. <br><br> <strong>IMPORTANTE: Se solicitará una GARANTÍA DE $20.000, la cual será reembolsada al momento de la entrega de llaves y tras la revisión del inmueble. Se prohíben los ruidos y la música a alto volumen; a partir de las 21:00 horas, se solicita mantener el silencio para favorecer el descanso de todos los huéspedes. Por seguridad, no se permite conectar aparatos de alto consumo eléctrico.</strong><br><br>`
     },
     'Balcón de 1 a 2 personas': {
-        imagenes: [
-            'https://ik.imagekit.io/kirt8tkpk/img/suites/5.jpg?v=2',
-            'https://ik.imagekit.io/kirt8tkpk/img/suites/6.jpg?v=2',
-            'https://ik.imagekit.io/kirt8tkpk/img/suites/7.jpg?v=2',
-            'https://ik.imagekit.io/kirt8tkpk/img/suites/12.jpg?v=3',
-            'https://ik.imagekit.io/kirt8tkpk/img/suites/13.png'
-        ],
+        carpeta: 'suite-balcon',
         parrafo: `<br>Se encuentra en un 2do piso con balcón, vista al jardín y piscina (verano), y cuenta con una cama de dos plazas, espacio con lavaplatos y mueble para loza, un baño con ducha, y una mesita con dos sillas. (<i>opción de cama inflable extra por costo adicional y según disponibilidad</i>). <b>No admite mascotas</b>. <br><br><strong>Incluye:</strong><br>-Ropa de cama, juego de toallas (de cuerpo x2, de mano x1, de pie x1), y secador de cabello. <br>-Rollo de papel higiénico(x1), shampoo (20ml), acondicionador (20ml) y jabón líquido (20ml). <br>-Vajilla, frigobar, y detergente lavalozas. <br>-Televisor con DirecTV y ventilador. <br>-Acceso a quinchos grandes con comedores comunitarios al exterior y coffee bar de cortesía en área común interior. <br>-Estacionamiento. <br>-Wifi. <br>-Acceso a juegos infantiles. <br>-Acceso a piscinas al aire libre (10:30~20:30hrs) <b>SOLO desde diciembre hasta Semana Santa</b>. <br><br> <strong>IMPORTANTE: Se solicitará una GARANTÍA DE $20.000, la cual será reembolsada al momento de la entrega de llaves y tras la revisión del inmueble. Se prohíben los ruidos y la música a alto volumen; a partir de las 21:00 horas, se solicita mantener el silencio para favorecer el descanso de todos los huéspedes. Por seguridad, no se permite conectar aparatos de alto consumo eléctrico.</strong><br><br>`
     },
     'Clásica de 1 a 2 personas': {
-        imagenes: [
-            'https://ik.imagekit.io/kirt8tkpk/img/suites/9.jpg?v=3',
-            'https://ik.imagekit.io/kirt8tkpk/img/suites/10.jpg?v=5',
-            'https://ik.imagekit.io/kirt8tkpk/img/suites/11.jpg?v=3',
-            'https://ik.imagekit.io/kirt8tkpk/img/suites/12.jpg?v=3',
-            'https://ik.imagekit.io/kirt8tkpk/img/suites/15.png'
-        ],
+        carpeta: 'suite-clasica',
         parrafo: `<br>Se encuentra en un 2do piso con vista trasera, y cuenta con una cama de dos plazas, espacio con lavaplatos y mueble para loza, un baño con ducha, y una mesita con dos sillas. (<i>opción de cama inflable extra por costo adicional y según disponibilidad</i>). <b>No admite mascotas</b>. <br><br><strong>Incluye:</strong><br>-Ropa de cama, juego de toallas (de cuerpo x2, de mano x1, de pie x1), y secador de cabello. <br>-Rollo de papel higiénico(x1), shampoo (20ml), acondicionador (20ml) y jabón líquido (20ml). <br>-Vajilla, frigobar, y detergente lavalozas. <br>-Televisor con DirecTV. <br>-Acceso a quinchos grandes con comedores comunitarios al exterior y coffee bar de cortesía en área común interior. <br>-Estacionamiento. <br>-Wifi. <br>-Acceso a juegos infantiles. <br>-Acceso a piscinas al aire libre (10:30~20:30hrs) <b>SOLO desde diciembre hasta Semana Santa</b>. <br><br> <strong>IMPORTANTE: Se solicitará una GARANTÍA DE $20.000, la cual será reembolsada al momento de la entrega de llaves y tras la revisión del inmueble. Las suites no disponen de conexión Wi-Fi. Se prohíben los ruidos y la música a alto volumen; a partir de las 21:00 horas, se solicita mantener el silencio para favorecer el descanso de todos los huéspedes. Por seguridad, no se permite conectar aparatos de alto consumo eléctrico.</strong><br><br>`
     }
 };
@@ -1191,13 +1295,7 @@ const selectSuites = document.getElementById('selectSuites');
 selectSuites.value = 'Jardín de 1 a 2 personas';
 const tituloSuites = document.getElementById('tituloSuites');
 const parrafoSuites = document.getElementById('parrafoSuites');
-const imagenesSuiteElements = [
-    document.getElementById('imagenSuite1'),
-    document.getElementById('imagenSuite2'),
-    document.getElementById('imagenSuite3'),
-    document.getElementById('imagenSuite4'),
-    document.getElementById('imagenSuite5')
-];
+const pistaSuites = document.querySelector('#animation-carousel-suites .gl-pista');
 
 // 3. Función única y reutilizable para actualizar el contenido
 function actualizarContenidoSuites() {
@@ -1209,16 +1307,14 @@ function actualizarContenidoSuites() {
         return; 
     }
 
-    const elementosParaAnimar = [tituloSuites, parrafoSuites, ...imagenesSuiteElements];
+    const elementosParaAnimar = [tituloSuites, parrafoSuites, pistaSuites];
     
     elementosParaAnimar.forEach(el => el.classList.add('fade-out'));
 
     setTimeout(() => {
         tituloSuites.textContent = valorSeleccionado;
         parrafoSuites.innerHTML = info.parrafo;
-        imagenesSuiteElements.forEach((img, index) => {
-            if (img) img.src = tamano(info.imagenes[index], 1000);
-        });
+        ponerFotosSuite(fotosDe(info.carpeta, `Suite ${valorSeleccionado}`));
 
         elementosParaAnimar.forEach(el => {
             el.classList.remove('fade-out');
