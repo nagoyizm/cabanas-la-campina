@@ -761,6 +761,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+/* Al llegar desde Tarifas o Términos (/#preguntas, /#panoramas...): deja el título justo bajo el menú
+   y corrige la posición mientras la página termina de cargar. Se detiene apenas la persona toca o desplaza. */
+function irASeccionDeLaDireccion() {
+    if (location.hash.length < 2 || location.hash === '#reservar') return;
+    const seccion = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const titulo = seccion && seccion.querySelector('h1, h2');
+    if (!titulo) return;
+    const ubicar = () => {
+        const navbar = document.getElementById('navbar');
+        const destino = titulo.getBoundingClientRect().top + window.pageYOffset - (navbar ? navbar.offsetHeight : 0) - 20;
+        if (Math.abs(destino - window.pageYOffset) > 2) window.scrollTo({ top: destino, behavior: 'instant' });
+    };
+    const observador = new ResizeObserver(ubicar);
+    const eventos = ['touchstart', 'wheel', 'keydown', 'mousedown'];
+    const detener = () => {
+        observador.disconnect();
+        window.removeEventListener('load', ubicar);
+        eventos.forEach(e => window.removeEventListener(e, detener));
+    };
+    eventos.forEach(e => window.addEventListener(e, detener, { passive: true }));
+    window.addEventListener('load', ubicar);
+    observador.observe(document.body);
+    ubicar();
+    setTimeout(detener, 6000);
+}
+document.addEventListener('DOMContentLoaded', irASeccionDeLaDireccion);
+
 function easeInOutCubic(t) {
     return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // Nueva función de easing
 }
