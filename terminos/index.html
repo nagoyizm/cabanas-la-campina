@@ -103,6 +103,16 @@
         .boton-reservar:hover { background: #fff; }
         #mobile-menu { top: 40px; margin-top: 0; }
     </style>
+    <style>
+        /* Menú de computador: ocho opciones en una línea */
+        @media (min-width: 1024px) {
+            #opcionesNav > a { width: auto !important; margin-right: 1.25rem; white-space: nowrap; }
+            #opcionesNav a, #opcionesNav2 a { white-space: nowrap; }
+            #opcionesNav > div > a { padding: .4rem .35rem; }
+        }
+        @media (min-width: 1024px) and (max-width: 1439px) { #opcionesNav > div > a { font-size: .92rem; letter-spacing: .02em; } }
+        #mobile-menu ul { gap: .1rem; }
+    </style>
 </head>
 
 <body class="w-full max-width-100vw m-0 p-0 "><div id="duda" class="fade-out items-center justify-center fixed w-30 text-center align-middle h-6 bottom-20 md:bottom-24 right-2 p-2 md:p-4 rounded-md z-50 text-xs md:text-sm font-geologica text-white bg-black bg-opacity-50">¿Tienes alguna duda?</div>
@@ -118,8 +128,10 @@
                 <div class="hidden lg:flex z-100 lg:flex-row items-center justify-between w-full">
                     <a href="/#cabanas" class="font-antic p-2 hover:bg-gray-500 hover:bg-opacity-40 transition duration-300 ease-in-out">Cabañas</a>
                     <a href="/#suites" class="font-antic p-2 hover:bg-gray-500 hover:bg-opacity-40 transition duration-300 ease-in-out">Suites</a>
+                    <a href="/#instalaciones" class="font-antic p-2 hover:bg-gray-500 hover:bg-opacity-40 transition duration-300 ease-in-out">Instalaciones</a>
+                    <a href="/#panoramas" class="font-antic p-2 hover:bg-gray-500 hover:bg-opacity-40 transition duration-300 ease-in-out">Panoramas</a>
                     <a href="/tarifas" class="font-antic p-2 hover:bg-gray-500 hover:bg-opacity-40 transition duration-300 ease-in-out">Tarifas</a>
-                    <a href="/terminos" class="font-antic p-2 hover:bg-gray-500 hover:bg-opacity-40 transition duration-300 ease-in-out">Términos</a>
+                    <a href="/#preguntas" class="font-antic p-2 hover:bg-gray-500 hover:bg-opacity-40 transition duration-300 ease-in-out">Preguntas</a>
                     <a href="/#ubicacion" class="font-antic p-2 hover:bg-gray-500 hover:bg-opacity-40 transition duration-300 ease-in-out">Ubicación</a>
                     <a href="/#reservar" class="font-antic p-2 boton-reservar">Reservar</a>
                     <button type="button" class="flex items-center cursor-pointer" onclick="window.open('https://www.instagram.com/cabanaslacampina.cl/', '_blank');" aria-label="Ir a Instagram">
@@ -148,11 +160,14 @@
 <div id="mobile-menu" class="max-h-0 xl:hidden lg:hidden overflow-hidden transition-all duration-300 ease-in-out z-50 fixed top-8 mt-1 right-0  rounded rounded-4 bg-fondoVerde">
     <ul class="flex flex-col py-4 pb-8 gap-2 items-center text-fondoCrema px-16 ">
 
-        <li><a href="/#cabanas" class="menuMob font-antic text-lg" style="display:block;padding:.5rem 1rem;">Cabañas</a></li>
-        <li><a href="/#suites" class="menuMob font-antic text-lg" style="display:block;padding:.5rem 1rem;">Suites</a></li>
-        <li><a href="/tarifas" class="menuMob font-antic text-lg" style="display:block;padding:.5rem 1rem;">Tarifas</a></li>
-        <li><a href="/terminos" class="menuMob font-antic text-lg" style="display:block;padding:.5rem 1rem;">Términos</a></li>
-        <li><a href="/#ubicacion" class="menuMob font-antic text-lg" style="display:block;padding:.5rem 1rem;">Ubicación</a></li>
+        <li><a href="/#cabanas" class="menuMob font-antic text-lg" style="display:block;padding:.3rem 1rem;">Cabañas</a></li>
+        <li><a href="/#suites" class="menuMob font-antic text-lg" style="display:block;padding:.3rem 1rem;">Suites</a></li>
+        <li><a href="/#instalaciones" class="menuMob font-antic text-lg" style="display:block;padding:.3rem 1rem;">Instalaciones</a></li>
+        <li><a href="/#panoramas" class="menuMob font-antic text-lg" style="display:block;padding:.3rem 1rem;">Panoramas</a></li>
+        <li><a href="/tarifas" class="menuMob font-antic text-lg" style="display:block;padding:.3rem 1rem;">Tarifas</a></li>
+        <li><a href="/terminos" class="menuMob font-antic text-lg" style="display:block;padding:.3rem 1rem;">Términos</a></li>
+        <li><a href="/#preguntas" class="menuMob font-antic text-lg" style="display:block;padding:.3rem 1rem;">Preguntas</a></li>
+        <li><a href="/#ubicacion" class="menuMob font-antic text-lg" style="display:block;padding:.3rem 1rem;">Ubicación</a></li>
         <li><a href="/#reservar" class="menuMob font-antic text-lg boton-reservar" style="display:block;padding:.5rem 1rem;">Reservar</a></li>
         <li>
             <button type="button" class="menuMob flex items-center cursor-pointer" onclick="window.open('https://www.instagram.com/cabanaslacampina.cl/', '_blank');" aria-label="Ir a Instagram">
@@ -223,7 +238,7 @@
                         <li><span class="tc-etiqueta">Para reservar</span>
                             Su reserva queda confirmada al pagar un <b>abono del 50%</b> del total de la estadía, por transferencia, depósito o efectivo.</li>
                         <li><span class="tc-etiqueta">Al llegar (check-in)</span>
-                            Antes de ingresar a su alojamiento debe presentar su cédula de identidad o pasaporte, pagar el saldo de la reserva y dejar una <b>garantía de $20.000</b>. La garantía cubre posibles daños, malas condiciones de entrega o pérdida de llave o llavero.</li>
+                            Antes de ingresar a su alojamiento debe presentar su cédula de identidad o pasaporte, pagar el saldo de la reserva y dejar una <b>garantía de $20.000</b>. La garantía cubre posibles daños, malas condiciones de entrega o pérdida de llave o llavero. Con más de 2 mascotas, se deja además una garantía adicional de $20.000.</li>
                         <li><span class="tc-etiqueta">Al salir (check-out)</span>
                             Revisamos el alojamiento y le devolvemos la garantía según el estado en que lo entregue.</li>
                     </ol>
@@ -309,6 +324,8 @@
                             <b>No se permite el ingreso de personas no registradas</b>: las instalaciones son de uso exclusivo de los huéspedes. Si desea recibir visitas, avise en recepción y pague el valor por persona, sujeto a disponibilidad.</li>
                         <li><span class="tc-etiqueta">Mascotas</span>
                             Se permiten mascotas pequeñas y medianas, <b>solo en cabañas</b> y con cargo adicional (ver <a href="/tarifas" class="tc-link">Tarifas</a>). Deben andar con correa, traer su propia cama y estar supervisadas en todo momento; sus dueños recogen sus desechos. <b>No pueden ingresar al área de piscinas.</b> No alimente a animales que no sean su mascota.</li>
+                        <li><span class="tc-etiqueta">Más de 2 mascotas</span>
+                            Debe <b>consultarlo antes de reservar</b>: se acepta o no según la cantidad y el tamaño de las mascotas. Si se acepta, se deja una <b>garantía adicional de $20.000</b> (<b>$40.000 en total</b> por cabaña).</li>
                         <li><span class="tc-etiqueta">Perros de asistencia</span>
                             Los perros de asistencia de personas con discapacidad, con su identificación oficial, son bienvenidos en cabañas y suites, <b>sin costo adicional</b>. Avísenos al reservar para preparar su llegada.</li>
                         <li><span class="tc-etiqueta">Piscinas</span>

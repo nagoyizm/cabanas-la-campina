@@ -13,10 +13,8 @@ const COMUN_TODAS = [
     'suites-comun/1.jpg | Casona de las suites',
     'suites-comun/2.jpg',
     'suites-comun/3.jpg | Quincho común para suites',
+    'suites-comun/5.jpg | Segundo quincho común y juegos infantiles',
     'suites-comun/4.jpg | Jardín del recinto (piscina solo en temporada)',
-];
-const COMUN_JARDIN = [
-    'suites-comun/5.jpg | Juegos infantiles',
 ];
 const COMUN_CASONA = [ // Solo Clásica y Balcón, que están dentro de la casona
     'suites-comun/6.jpg | Sala común interior',
@@ -67,7 +65,6 @@ const FOTOS = {
         '5.jpg | Baño con WC y lavamanos',
         '6.jpg',
         ...COMUN_TODAS,
-        ...COMUN_JARDIN,
     ],
     'suite-clasica': [
         '1.jpg',
@@ -93,7 +90,211 @@ const FOTOS = {
         ...COMUN_CASONA,
     ],
 };
+// ================================================================
+// DESCRIPCIÓN DE CADA ALOJAMIENTO  <-- TAMBIÉN SE EDITA
+// ================================================================
+// Cambie solo el texto entre comillas. La primera palabra de cada par es el ícono
+// (los disponibles están en la lista ICONOS, más abajo).
+const PISCINA = ['piscina', 'Piscinas al aire libre, <b>solo de diciembre a Semana Santa</b>, de 10:30 a 20:30'];
+const GARANTIA = ['garantia', '<b>Garantía de $20.000:</b> se deja al llegar y se devuelve al salir, después de revisar el alojamiento.'];
+const SUITE_INCLUYE = ['loza', 'Vajilla y frigobar'];
+const SUITE_TODO = [
+    'Ropa de cama y toallas (2 de cuerpo, 1 de mano y 1 de pie)',
+    'Secador de cabello',
+    '1 rollo de papel higiénico',
+    'Shampoo, acondicionador y jabón líquido (20 ml de cada uno)',
+    'Detergente lavalozas',
+    'Acceso a juegos infantiles',
+];
+const SUITE_ANTES = [
+    GARANTIA,
+    ['silencio', '<b>Lugar de descanso:</b> no se permiten ruidos molestos ni música fuerte. Desde las 21:00 pedimos silencio.'],
+    ['enchufe', 'Por seguridad, no se pueden conectar aparatos de alto consumo eléctrico.'],
+];
+const SUITE_CAMAS = {
+    para: 'Para 2 personas',
+    camas: [['cama2', '1 cama de dos plazas', '2 personas']],
+    nota: 'Se puede agregar una cama inflable para una persona más, con costo adicional y según disponibilidad.',
+};
+
+const FICHAS = {
+    'cabana-chica': {
+        para: 'Hasta 5 personas',
+        camas: [
+            ['cama2', '1 cama de dos plazas', '2 personas'],
+            ['cama1', '2 camas de una plaza', '2 personas'],
+            ['futon', '1 futón', '1 persona'],
+        ],
+        nota: 'El futón se prepara a solicitud. En Año Nuevo tiene costo adicional.',
+        destacados: [['ducha', '1 baño'], ['mascota', 'Admite mascotas']],
+        distribucion: [
+            ['Primer piso', 'pieza con cama de dos plazas, living-comedor, cocina y baño.'],
+            ['Segundo piso (abierto)', 'dos camas de una plaza.'],
+        ],
+        incluye: [
+            ['cocina', 'Cocina equipada: vajilla, tetera, refrigerador y microondas'],
+            ['parrilla', 'Terraza con comedor y quincho privado'],
+            ['tv', 'Televisor con DirecTV'],
+            ['calor', 'Calefacción, de otoño a primavera'],
+            ['auto', 'Estacionamiento privado'],
+            PISCINA,
+        ],
+        todo: [
+            'Ropa de cama y toallas (4 de cuerpo, 1 de mano y 1 de pie)',
+            '1 rollo de papel higiénico',
+            'Shampoo, acondicionador y jabón líquido (30 ml de cada uno)',
+            'Detergente lavalozas y fósforos',
+            'Acceso a juegos infantiles',
+        ],
+        antes: [
+            GARANTIA,
+            ['mascota', '<b>¿Más de 2 mascotas?</b> Consúltenos antes de reservar.'],
+            ['sinwifi', 'Por el momento, las cabañas no tienen WiFi.'],
+        ],
+    },
+    'cabana-grande': {
+        para: 'Hasta 8 personas',
+        camas: [
+            ['cama2', '1 cama de dos plazas', '2 personas'],
+            ['cama1', '5 camas de una plaza', '5 personas'],
+            ['futon', '1 futón', '1 persona'],
+        ],
+        nota: 'El futón se prepara a solicitud. En Año Nuevo tiene costo adicional.',
+        destacados: [['ducha', '2 baños'], ['mascota', 'Admite mascotas']],
+        distribucion: [
+            ['Primer piso', 'pieza con cama de dos plazas y baño en suite, living-comedor, cocina y un segundo baño.'],
+            ['Segundo piso, pieza abierta', 'tres camas de una plaza.'],
+            ['Segundo piso, pieza cerrada', 'dos camas de una plaza.'],
+        ],
+        incluye: [
+            ['cocina', 'Cocina equipada: vajilla, tetera, refrigerador y microondas'],
+            ['parrilla', 'Terraza con comedor y quincho privado'],
+            ['tv', 'Televisor con DirecTV'],
+            ['calor', 'Calefacción, de otoño a primavera'],
+            ['auto', 'Estacionamiento privado'],
+            PISCINA,
+        ],
+        todo: [
+            'Ropa de cama y toallas (6 de cuerpo, 2 de mano y 2 de pie)',
+            '2 rollos de papel higiénico',
+            'Shampoo, acondicionador y jabón líquido (2 de 30 ml de cada uno)',
+            'Detergente lavalozas y fósforos',
+            'Acceso a juegos infantiles',
+        ],
+        antes: [
+            GARANTIA,
+            ['mascota', '<b>¿Más de 2 mascotas?</b> Consúltenos antes de reservar.'],
+            ['sinwifi', 'Por el momento, las cabañas no tienen WiFi.'],
+        ],
+    },
+    'suite-jardin': {
+        ...SUITE_CAMAS,
+        destacados: [['vista', 'Primer piso, vista al jardín'], ['ninos', 'Admite niños'], ['wifi', 'WiFi'], ['nopaw', 'No admite mascotas']],
+        distribucion: [
+            ['Habitación', 'cama de dos plazas, <b>ducha frente a la cama</b> y una mesita con dos sillas.'],
+            ['Aparte', 'baño con WC y lavamanos, y un espacio con lavaplatos y mueble para loza.'],
+        ],
+        incluye: [
+            SUITE_INCLUYE,
+            ['cafe', 'Hervidor eléctrico, sobres de café y azúcar o endulzante de cortesía'],
+            ['tv', 'Televisor con DirecTV'],
+            ['parrilla', 'Quinchos grandes con comedor, compartidos entre las suites'],
+            ['auto', 'Estacionamiento'],
+            PISCINA,
+        ],
+        todo: SUITE_TODO,
+        antes: SUITE_ANTES,
+    },
+    'suite-clasica': {
+        ...SUITE_CAMAS,
+        destacados: [['vista', 'Segundo piso, vista trasera'], ['ninos', 'Desde 12 años'], ['wifi', 'WiFi'], ['nopaw', 'No admite mascotas']],
+        distribucion: [
+            ['Habitación', 'cama de dos plazas y una mesita con dos sillas.'],
+            ['Aparte', 'baño con ducha, y un espacio con lavaplatos y mueble para loza.'],
+        ],
+        incluye: [
+            SUITE_INCLUYE,
+            ['cafe', 'Coffee bar de cortesía en el área común interior'],
+            ['tv', 'Televisor con DirecTV'],
+            ['parrilla', 'Quinchos grandes con comedor, compartidos entre las suites'],
+            ['auto', 'Estacionamiento'],
+            PISCINA,
+        ],
+        todo: SUITE_TODO,
+        antes: SUITE_ANTES,
+    },
+    'suite-balcon': {
+        ...SUITE_CAMAS,
+        destacados: [['vista', 'Segundo piso con balcón, vista al jardín y piscina'], ['ninos', 'Desde 12 años'], ['wifi', 'WiFi'], ['nopaw', 'No admite mascotas']],
+        distribucion: [
+            ['Habitación', 'cama de dos plazas, balcón y una mesita con dos sillas.'],
+            ['Aparte', 'baño con ducha, y un espacio con lavaplatos y mueble para loza.'],
+        ],
+        incluye: [
+            SUITE_INCLUYE,
+            ['cafe', 'Coffee bar de cortesía en el área común interior'],
+            ['tv', 'Televisor con DirecTV'],
+            ['ventilador', 'Ventilador'],
+            ['parrilla', 'Quinchos grandes con comedor, compartidos entre las suites'],
+            ['auto', 'Estacionamiento'],
+            PISCINA,
+        ],
+        todo: SUITE_TODO,
+        antes: SUITE_ANTES,
+    },
+};
 // ===================== FIN DE LO QUE SE EDITA ====================
+
+// Íconos de línea (Lucide, licencia ISC)
+const ICONOS = {
+    personas: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    cama2: '<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
+    cama1: '<path d="M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"/><path d="M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M3 18h18"/>',
+    futon: '<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/>',
+    ducha: '<path d="m4 4 2.5 2.5"/><path d="M13.5 6.5a4.95 4.95 0 0 0-7 7"/><path d="M15 5 5 15"/><path d="M14 17v.01"/><path d="M10 16v.01"/><path d="M13 13v.01"/><path d="M16 10v.01"/><path d="M11 20v.01"/><path d="M17 14v.01"/><path d="M20 11v.01"/>',
+    mascota: '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
+    wifi: '<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>',
+    sinwifi: '<path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/>',
+    vista: '<path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/>',
+    ninos: '<path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>',
+    cocina: '<path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/>',
+    parrilla: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+    tv: '<rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/>',
+    auto: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+    juegos: '<circle cx="12" cy="12" r="2"/><path d="M12 2v4"/><path d="m6.8 15-3.5 2"/><path d="m20.7 7-3.5 2"/><path d="M6.8 9 3.3 7"/><path d="m20.7 17-3.5-2"/><path d="m9 22 3-8 3 8"/><path d="M8 22h8"/><path d="M18 18.7a9 9 0 1 0-12 0"/>',
+    calor: '<path d="M11 8c2-3-2-3 0-6"/><path d="M15.5 8c2-3-2-3 0-6"/><path d="M6 10h.01"/><path d="M6 14h.01"/><path d="M10 16v-4"/><path d="M14 16v-4"/><path d="M18 16v-4"/><path d="M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/><path d="M5 20v2"/><path d="M19 20v2"/>',
+    piscina: '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+    garantia: '<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>',
+    silencio: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    enchufe: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
+    cafe: '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
+    loza: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+    ventilador: '<path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><path d="M12 12v.01"/>',
+    nopaw: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+};
+const icono = n => `<svg class="fc-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[n]}</svg>`;
+
+// Dibuja la descripción de un alojamiento a partir de FICHAS.
+// "seccion" es Cabanas o Suites: las camas van junto a las fotos y el resto, debajo.
+function mostrarFicha(seccion, clave) {
+    const f = FICHAS[clave];
+    const lista = items => `<ul class="fc-lista">${items.map(([i, t]) => `<li>${icono(i)}<span>${t}</span></li>`).join('')}</ul>`;
+    document.getElementById(`parrafo${seccion}`).innerHTML = `
+        <div class="fc-camas">
+            <h4>${icono('personas')}<span>${f.para}</span></h4>
+            <ul>${f.camas.map(([i, cama, personas]) => `<li>${icono(i)}<span>${cama}</span><b>${personas}</b></li>`).join('')}</ul>
+            <p>${f.nota}</p>
+        </div>
+        <ul class="fc-destacados">${f.destacados.map(([i, t]) => `<li>${icono(i)}<span>${t}</span></li>`).join('')}</ul>`;
+    document.getElementById(`detalle${seccion}`).innerHTML = `
+        <div><h4>Cómo se distribuye</h4>
+        ${f.distribucion.map(([donde, que]) => `<p><b>${donde}:</b> ${que}</p>`).join('')}</div>
+        <div><h4>Qué incluye</h4>
+        ${lista(f.incluye)}
+        <details><summary>Ver todo lo que incluye</summary><ul class="fc-todo">${f.todo.map(t => `<li>${t}</li>`).join('')}</ul></details></div>
+        <div><h4>Antes de reservar</h4>
+        ${lista(f.antes)}</div>`;
+}
 
 // Convierte la lista de una carpeta en direcciones completas
 function fotosDe(carpeta, nombre) {
@@ -1132,35 +1333,6 @@ const ponerFotosCabana = crearGaleria(document.getElementById('animation-carouse
 const ponerFotosSuite = crearGaleria(document.getElementById('animation-carousel-suites'));
 ponerFotosCabana(fotosDe('cabana-chica', 'Cabaña de 2 a 5 personas'));
 
-const cabana1 = `<br>En el primer piso cuenta con una pieza con cama de dos plazas con baño en suite, living-comedor con cocina y baño independiente. En el segundo piso hay una habitación abierta y otra cerrada. En la abierta hay tres camas de una plaza, y en la cerrada hay dos camas de una plaza (<i>incluye futón para 1 persona extra, a solicitud; en Año Nuevo tiene costo adicional</i>). <b>Admite mascotas</b>.<br><br>
-<strong>Incluye:</strong>
-    <br>-Ropa de cama, juego de toallas (de cuerpo x6, de mano x2, de pie x2).
-    <br>-Rollo de papel higiénico(x2), shampoo (2x 30ml), acondicionador (2x 30ml) y jabón líquido (2x 30ml).
-    <br>-Vajilla, tetera, refrigerador, microondas, detergente lavalozas, y fósforos.
-    <br>-Televisor con DirecTV.
-    <br>-Quincho privado con comedor en terraza.
-    <br>-Estacionamiento privado.
-    <br>-Acceso a juegos infantiles.
-    <br>-Calefacción (de otoño a primavera).
-    <br>-Acceso a piscinas al aire libre (10:30~20:30hrs) <b>SOLO desde diciembre hasta Semana Santa</b>. <br><br>
-
-<strong>IMPORTANTE: Se deja GARANTÍA DE 20mil con devolución contra entrega de llaves y revisión del inmueble. La cabaña no cuenta con Wi-Fi.</strong><br><br>`;
-
-const cabana2 = `<br>En el primer piso cuenta con una pieza con cama dos plazas, living-comedor con cocina y baño independiente. En el segundo piso abierto, se encuentran dos camas de una plaza (<i>incluye futón para 1 persona extra, a solicitud; en Año Nuevo tiene costo adicional</i>). <b>Admite mascotas</b>.<br><br>
-<strong>Incluye:</strong>
-
-    <br>-Ropa de cama, juego de toallas (de cuerpo x4, de mano x1, de pie x1).
-    <br>-Rollo de papel higiénico(x1), shampoo (30ml), acondicionador (30ml) y jabón líquido (30ml).
-    <br>-Vajilla, tetera, refrigerador, microondas, detergente lavalozas, y fósforos.
-    <br>-Televisor con DirecTV.
-    <br>-Quincho privado con comedor en terraza.
-    <br>-Estacionamiento privado.
-    <br>-Acceso a juegos infantiles.
-    <br>-Calefacción (de otoño a primavera).
-    <br>-Acceso a piscinas al aire libre (10:30~20:30hrs) <b>SOLO desde diciembre hasta Semana Santa</b>. <br><br>
-
-<strong>IMPORTANTE: Se solicitará una GARANTÍA DE $20.000, la cual será reembolsada al momento de la entrega de las llaves y tras la revisión del inmueble. Las cabañas no disponen de conexión Wi-Fi.</strong><br><br>`;
-
 const selectCabanas = document.getElementById('selectCabanas');
 
 // --- INICIO: CÓDIGO AÑADIDO PARA EL ESTADO INICIAL ---
@@ -1169,7 +1341,7 @@ const selectCabanas = document.getElementById('selectCabanas');
 document.getElementById('tituloCabanas').textContent = 'Cabaña de 2 a 5 personas';
 
 // 2. Establecer el párrafo de descripción por defecto.
-document.getElementById('parrafoCabanas').innerHTML = cabana2;
+mostrarFicha('Cabanas', 'cabana-chica');
 
 // 3. (Opcional) Asegurarse de que el <select> muestre la opción correcta.
 //    Esto es útil si tienes más de dos opciones.
@@ -1252,12 +1424,12 @@ selectCabanas.addEventListener('change', () => {
         if (selectCabanas.value === 'cabaña de 5 a 8 personas') {
             cambiarVideo('https://ik.imagekit.io/kirt8tkpk/video/Caba%C3%B1a%205%20a%208.mp4', `${CARPETA_FOTOS}cabana-grande/1.jpg`);
             ponerFotosCabana(fotosDe('cabana-grande', 'Cabaña de 5 a 8 personas'));
-            parrafoCabanas.innerHTML = cabana1;
+            mostrarFicha('Cabanas', 'cabana-grande');
             titulo.textContent = 'Cabaña de 5 a 8 personas';
         } else {
             cambiarVideo('https://ik.imagekit.io/kirt8tkpk/video/videocanba%C3%B1achica.mp4', `${CARPETA_FOTOS}cabana-chica/1.jpg`);
             ponerFotosCabana(fotosDe('cabana-chica', 'Cabaña de 2 a 5 personas'));
-            parrafoCabanas.innerHTML = cabana2;
+            mostrarFicha('Cabanas', 'cabana-chica');
             titulo.textContent = 'Cabaña de 2 a 5 personas';
         }
 
@@ -1278,15 +1450,12 @@ selectCabanas.addEventListener('change', () => {
 const suitesInfo = {
     'Jardín de 1 a 2 personas': {
         carpeta: 'suite-jardin',
-        parrafo: `<br>Se encuentra en un 1er piso con vista al jardín, y cuenta con una cama de dos plazas, ducha frente a la cama, espacio con lavaplatos y mueble para loza, un baño, y una mesita con dos sillas (<i>opción de cama inflable extra por costo adicional y según disponibilidad</i>). <b>No admite mascotas</b>. <br><br><strong>Incluye:</strong><br>-Ropa de cama, juego de toallas (de cuerpo x2, de mano x1, de pie x1), y secador de cabello. <br>-Rollo de papel higiénico(x1), shampoo (20ml), acondicionador (20ml) y jabón líquido (20ml). <br>-Vajilla, frigobar, hervidor eléctrico, sobres de café, azúcar/endulzante de cortesía, y detergente lavalozas. <br>-Televisor con DirecTV. <br>-Acceso a quinchos grandes y comedores comunitarios al exterior. <br>-Estacionamiento. <br>-Wifi. <br>-Acceso a juegos infantiles. <br>-Acceso a piscinas al aire libre (10:30~20:30hrs) <b>SOLO desde diciembre hasta Semana Santa</b>. <br><br> <strong>IMPORTANTE: Se solicitará una GARANTÍA DE $20.000, la cual será reembolsada al momento de la entrega de llaves y tras la revisión del inmueble. Se prohíben los ruidos y la música a alto volumen; a partir de las 21:00 horas, se solicita mantener el silencio para favorecer el descanso de todos los huéspedes. Por seguridad, no se permite conectar aparatos de alto consumo eléctrico.</strong><br><br>`
     },
     'Balcón de 1 a 2 personas': {
         carpeta: 'suite-balcon',
-        parrafo: `<br>Se encuentra en un 2do piso con balcón, vista al jardín y piscina (verano), y cuenta con una cama de dos plazas, espacio con lavaplatos y mueble para loza, un baño con ducha, y una mesita con dos sillas. (<i>opción de cama inflable extra por costo adicional y según disponibilidad</i>). <b>No admite mascotas</b>. <br><br><strong>Incluye:</strong><br>-Ropa de cama, juego de toallas (de cuerpo x2, de mano x1, de pie x1), y secador de cabello. <br>-Rollo de papel higiénico(x1), shampoo (20ml), acondicionador (20ml) y jabón líquido (20ml). <br>-Vajilla, frigobar, y detergente lavalozas. <br>-Televisor con DirecTV y ventilador. <br>-Acceso a quinchos grandes con comedores comunitarios al exterior y coffee bar de cortesía en área común interior. <br>-Estacionamiento. <br>-Wifi. <br>-Acceso a juegos infantiles. <br>-Acceso a piscinas al aire libre (10:30~20:30hrs) <b>SOLO desde diciembre hasta Semana Santa</b>. <br><br> <strong>IMPORTANTE: Se solicitará una GARANTÍA DE $20.000, la cual será reembolsada al momento de la entrega de llaves y tras la revisión del inmueble. Se prohíben los ruidos y la música a alto volumen; a partir de las 21:00 horas, se solicita mantener el silencio para favorecer el descanso de todos los huéspedes. Por seguridad, no se permite conectar aparatos de alto consumo eléctrico.</strong><br><br>`
     },
     'Clásica de 1 a 2 personas': {
         carpeta: 'suite-clasica',
-        parrafo: `<br>Se encuentra en un 2do piso con vista trasera, y cuenta con una cama de dos plazas, espacio con lavaplatos y mueble para loza, un baño con ducha, y una mesita con dos sillas. (<i>opción de cama inflable extra por costo adicional y según disponibilidad</i>). <b>No admite mascotas</b>. <br><br><strong>Incluye:</strong><br>-Ropa de cama, juego de toallas (de cuerpo x2, de mano x1, de pie x1), y secador de cabello. <br>-Rollo de papel higiénico(x1), shampoo (20ml), acondicionador (20ml) y jabón líquido (20ml). <br>-Vajilla, frigobar, y detergente lavalozas. <br>-Televisor con DirecTV. <br>-Acceso a quinchos grandes con comedores comunitarios al exterior y coffee bar de cortesía en área común interior. <br>-Estacionamiento. <br>-Wifi. <br>-Acceso a juegos infantiles. <br>-Acceso a piscinas al aire libre (10:30~20:30hrs) <b>SOLO desde diciembre hasta Semana Santa</b>. <br><br> <strong>IMPORTANTE: Se solicitará una GARANTÍA DE $20.000, la cual será reembolsada al momento de la entrega de llaves y tras la revisión del inmueble. Las suites no disponen de conexión Wi-Fi. Se prohíben los ruidos y la música a alto volumen; a partir de las 21:00 horas, se solicita mantener el silencio para favorecer el descanso de todos los huéspedes. Por seguridad, no se permite conectar aparatos de alto consumo eléctrico.</strong><br><br>`
     }
 };
 
@@ -1313,7 +1482,7 @@ function actualizarContenidoSuites() {
 
     setTimeout(() => {
         tituloSuites.textContent = valorSeleccionado;
-        parrafoSuites.innerHTML = info.parrafo;
+        mostrarFicha('Suites', info.carpeta);
         ponerFotosSuite(fotosDe(info.carpeta, `Suite ${valorSeleccionado}`));
 
         elementosParaAnimar.forEach(el => {
@@ -1359,14 +1528,14 @@ const parrafoQuincho = `Disfruta de un asado en nuestros quinchos equipados con 
 
 <strong>TEMPORADA ALTA (incluye baño, estacionamiento, acceso a ducha, y piscinas [desde diciembre hasta Semana Santa])<br>
 Fijo: $25.000.-<br></strong>
-Joven/adulto (desde 16 años): <b>$8.000</b>
-<br>Niñ@ (hasta 15 años): <b>$6.000</b>
+Joven/adulto (desde 12 años): <b>$8.000</b>
+<br>Niñ@ (menor de 12 años): <b>$6.000</b>
 <br>Mascota: <b>$4.000</b><br><br>
 
 <strong>TEMPORADA BAJA (incluye baño y estacionamiento).<br>
 Fijo: $15.000.-</strong><br>
-Joven/adulto (desde 16 años): <b>$6.000</b>
-<br>Niñ@ (hasta 15 años): <b>$4.000</b>
+Joven/adulto (desde 12 años): <b>$6.000</b>
+<br>Niñ@ (menor de 12 años): <b>$4.000</b>
 <br>Mascota: <b>$2.000</b><br><br>`
 
 const parrafoJuegos = `¡Diversión para los pequeños en nuestra área de juegos! <br> <br> Con columpios, resbalines, camas saltarinas y áreas verdes con asientos para poder supervisar a tus niños cómodamente.`;
