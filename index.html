@@ -13,7 +13,7 @@
     <meta property="og:title" content="Cabañas en Algarrobo | La Campiña">
     <meta property="og:description" content="Cabañas y suites en Algarrobo, en un recinto familiar, tranquilo y con áreas verdes. Cabañas para 2 a 8 personas que admiten mascotas. Reserva directa por WhatsApp.">
     <meta property="og:url" content="https://cabanaslacampina.cl/">
-    <meta property="og:image" content="https://ik.imagekit.io/kirt8tkpk/img/foto1.webp?tr=w-1200,h-630,f-jpg,q-75">
+    <meta property="og:image" content="https://ik.imagekit.io/campinaalgarrobo/web/portada/foto1.webp?tr=w-1200,h-630,f-jpg,q-75">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <link rel="stylesheet" href="output.css">
@@ -185,6 +185,21 @@
         .rs-enviar { display: block; width: 100%; margin-top: 1.1rem; min-height: 52px; border-radius: 8px; background: #2D5132; color: #fff; font-size: 1.1rem; font-weight: 700; }
         .rs-nota { margin-top: .8rem; font-size: .9rem; text-align: center; }
         .rs-nota a { text-decoration: underline; font-weight: 600; }
+        #rsResumen { display: none; margin-top: .6rem; padding: .8rem .9rem; background: #F6F1E4; border: 1px solid #d9cfb4; border-radius: 8px; font-size: .95rem; line-height: 1.4; }
+        #rsResumen h3 { font-weight: 700; color: #2D5132; }
+        #rsResumen ul { list-style: none; margin: .4rem 0 0; padding: 0; }
+        #rsResumen li { display: flex; gap: .5rem; align-items: flex-start; padding: .15rem 0; }
+        #rsResumen li b { font-weight: 600; }
+        #rsResumen .fc-icono { width: 19px; height: 19px; margin-top: 1px; }
+        .rs-incluye { border-top: 1px solid #d9cfb4; padding-top: .4rem !important; }
+        .rs-enlaces { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .5rem; }
+        .rs-enlaces button, .rs-enlaces a { min-height: 40px; display: inline-flex; align-items: center; color: #2D5132; font-weight: 600; text-decoration: underline; text-align: left; }
+
+        /* Aviso al tocar "Reservar" sin haber visto los alojamientos */
+        #avisoElegir { position: fixed; left: 50%; bottom: 84px; z-index: 60; width: min(440px, calc(100vw - 24px)); padding: .85rem 3.25rem .85rem 1rem; background: #6F4C3E; color: #fff; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.35); font: 500 1rem/1.4 Poppins, sans-serif; transform: translate(-50%, 20px); opacity: 0; visibility: hidden; transition: opacity .3s, transform .3s, visibility .3s; }
+        #avisoElegir.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+        #avisoElegir button { position: absolute; top: .25rem; right: .25rem; width: 44px; height: 44px; font-size: 1.4rem; line-height: 1; color: #fff; }
+    @media (max-width: 359px) { #accesosPortada { gap: 6px; } #accesosPortada a { font-size: 13px; padding-left: 10px; padding-right: 10px; white-space: nowrap; } }
     </style>
 </head>
 
@@ -200,12 +215,12 @@
           </svg>     
     </button>
 <div id="duda" class="fade-out items-center justify-center fixed w-30 text-center align-middle h-6 bottom-20 right-2 p-4 rounded-md z-50 text-sm font-geologica text-white bg-black bg-opacity-50">Tienes alguna duda?</div>
-<div id="logoWsp" class="fixed w-12 h-12 bottom-4 right-4 z-50" style="width: 48px; height: 48px;"><a href="https://wa.me/56979004253" target="_blank"><img src="https://ik.imagekit.io/kirt8tkpk/img/logowsp.webp?tr=w-96,f-auto" alt="Escribir por WhatsApp"></a></div>
+<div id="logoWsp" class="fixed w-12 h-12 bottom-4 right-4 z-50" style="width: 48px; height: 48px;"><a href="https://wa.me/56979004253" target="_blank"><img src="https://ik.imagekit.io/campinaalgarrobo/web/logos/whatsapp.webp?tr=w-96,f-auto" alt="Escribir por WhatsApp"></a></div>
 <nav id="navbar" aria-label="Navegación principal" class="navbar hidden items-center px-4 sm:px-12 fixed z-50 h-[40px] bg-fondoVerde top-0 left-0 w-full tracking-widest transition-all duration-300 ease-in-out">
         <div class="container lg:px-2 items-center lg:p-2 flex flex-row  w-full justify-between mx-auto  text-fondoCrema">   
             <div class="flex flex-row items-center justify-between w-full">
                 <ul id="opcionesNav" class="h-8 flex flex-row items-center justify-start md:justify-start lg:justify-between w-full">
-                    <a href="#bajada" class="w-1/2 md:w-1/3 text-2xl lg:text-3xl font-bold font-whisper tracking-widest 
+                    <a href="#carrusel" class="w-1/2 md:w-1/3 text-2xl lg:text-3xl font-bold font-whisper tracking-widest 
                 lg:w-1/4">La Campiña</a>
                
 
@@ -276,9 +291,9 @@
 <section id="carrusel" class="w-full h-screen object-fill flex-wrap">
     <div class="carousel-container relative w-full h-screen overflow-hidden">
         <div class="relative carousel flex h-full w-full overflow-hidden">
-            <picture><source media="(max-width: 768px)" srcset="https://ik.imagekit.io/kirt8tkpk/img/foto1chica.webp?tr=w-900,c-at_max,q-75,f-auto"><img src="https://ik.imagekit.io/kirt8tkpk/img/foto1.webp?tr=w-1920,c-at_max,q-75,f-auto" fetchpriority="high" id="imgCarrusel1" alt="Vista panorámica de cabañas La Campiña" class="absolute object-cover top-0 left-0 w-full flex h-full scale-125 opacity-100"></picture>
-            <picture><source media="(max-width: 768px)" data-srcset="https://ik.imagekit.io/kirt8tkpk/img/foto2chica.webp?tr=w-900,c-at_max,q-75,f-auto"><img data-src="https://ik.imagekit.io/kirt8tkpk/img/foto2.webp?tr=w-1920,c-at_max,q-75,f-auto" id="imgCarrusel2" alt="Entorno natural de cabañas La Campiña" class="absolute object-cover top-0 left-0 w-full h-full scale-125 opacity-0"></picture>
-            <picture><source media="(max-width: 768px)" data-srcset="https://ik.imagekit.io/kirt8tkpk/img/foto3chica.webp?tr=w-900,c-at_max,q-75,f-auto"><img data-src="https://ik.imagekit.io/kirt8tkpk/img/foto3.webp?tr=w-1920,c-at_max,q-75,f-auto" id="imgCarrusel3" alt="Instalaciones exteriores de La Campiña" class="absolute object-cover top-0 left-0 w-full h-full scale-125 opacity-0"></picture>
+            <picture><source media="(max-width: 768px)" srcset="https://ik.imagekit.io/campinaalgarrobo/web/portada/foto1chica.webp?tr=w-900,c-at_max,q-75,f-auto"><img src="https://ik.imagekit.io/campinaalgarrobo/web/portada/foto1.webp?tr=w-1920,c-at_max,q-75,f-auto" fetchpriority="high" id="imgCarrusel1" alt="Vista panorámica de cabañas La Campiña" class="absolute object-cover top-0 left-0 w-full flex h-full scale-125 opacity-100"></picture>
+            <picture><source media="(max-width: 768px)" data-srcset="https://ik.imagekit.io/campinaalgarrobo/web/portada/foto2chica.webp?tr=w-900,c-at_max,q-75,f-auto"><img data-src="https://ik.imagekit.io/campinaalgarrobo/web/portada/foto2.webp?tr=w-1920,c-at_max,q-75,f-auto" id="imgCarrusel2" alt="Entorno natural de cabañas La Campiña" class="absolute object-cover top-0 left-0 w-full h-full scale-125 opacity-0"></picture>
+            <picture><source media="(max-width: 768px)" data-srcset="https://ik.imagekit.io/campinaalgarrobo/web/portada/foto3chica.webp?tr=w-900,c-at_max,q-75,f-auto"><img data-src="https://ik.imagekit.io/campinaalgarrobo/web/portada/foto3.webp?tr=w-1920,c-at_max,q-75,f-auto" id="imgCarrusel3" alt="Instalaciones exteriores de La Campiña" class="absolute object-cover top-0 left-0 w-full h-full scale-125 opacity-0"></picture>
         </div>
     
 
@@ -293,9 +308,9 @@
             <div class="z-5 flex flex-col mt-4 justify-center items-start mx-32 
                          w-full md:px-0 lg:px-0 xl:px-32  mb-16 rounded border-1">
 
-                <img src="https://ik.imagekit.io/kirt8tkpk/img/logosintexto.webp?tr=w-200,c-at_max,f-auto" class="w-[100px] mx-auto" alt="" loading="lazy">
+                <img src="https://ik.imagekit.io/campinaalgarrobo/web/logos/logo-sin-texto.webp?tr=w-200,c-at_max,f-auto" class="w-[100px] mx-auto" alt="" loading="lazy">
                 <!-- texto banner -->
-                <img src="https://ik.imagekit.io/kirt8tkpk/img/titulo.png?v=2" alt="Título" class="mx-auto" >
+                <img src="https://ik.imagekit.io/campinaalgarrobo/web/logos/titulo.png" alt="Título" class="mx-auto" >
                 
                 
 
@@ -326,7 +341,7 @@
 
     <!-- Accesos directos de la portada -->
     <div id="accesosPortada">
-        <a href="#reservar" class="boton-reservar">Cotizar o reservar</a>
+        <a href="#cabanas" class="boton-reservar">Ver cabañas y suites</a>
         <a href="/tarifas" class="boton-tarifas">Ver tarifas</a>
     </div>
 
@@ -361,7 +376,7 @@
                     <!-- Slides -->
                     <div class="swiper-slide aspect-square">
                         <div class="image-wrapper aspect-square">
-                            <img class="aspect-square" src="https://ik.imagekit.io/kirt8tkpk/img/slider/1.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
+                            <img class="aspect-square" src="https://ik.imagekit.io/campinaalgarrobo/web/carrusel/1.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
                         </div>
                         <div class="details">
                             <h3 class="font-whisper text-4xl text-black">Naturaleza</h3>
@@ -369,7 +384,7 @@
                     </div>
                     <div class="swiper-slide aspect-square">
                         <div class="image-wrapper aspect-square">
-                            <img class="aspect-square" src="https://ik.imagekit.io/kirt8tkpk/img/slider/2.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
+                            <img class="aspect-square" src="https://ik.imagekit.io/campinaalgarrobo/web/carrusel/2.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
                         </div>
                         <div class="details">
                             <h3 class="font-whisper text-4xl text-black">Actividades</h3>
@@ -377,7 +392,7 @@
                     </div>
                     <div class="swiper-slide aspect-square">
                         <div class="image-wrapper aspect-square ">
-                            <img class="" src="https://ik.imagekit.io/kirt8tkpk/img/slider/3.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
+                            <img class="" src="https://ik.imagekit.io/campinaalgarrobo/web/carrusel/3.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
                         </div>
                         <div class="details">
                             <h3 class="font-whisper text-4xl text-black">Relajo</h3>
@@ -385,7 +400,7 @@
                     </div>
                     <div class="swiper-slide aspect-square">
                         <div class="image-wrapper aspect-square">
-                            <img class="" src="https://ik.imagekit.io/kirt8tkpk/img/slider/4.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
+                            <img class="" src="https://ik.imagekit.io/campinaalgarrobo/web/carrusel/4.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
                         </div>
                         <div class="details">
                             <h3 class="font-whisper text-4xl text-black">Comfort</h3>
@@ -393,7 +408,7 @@
                     </div>
                     <div class="swiper-slide aspect-square">
                         <div class="image-wrapper aspect-square ">
-                            <img class="" src="https://ik.imagekit.io/kirt8tkpk/img/slider/5.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
+                            <img class="" src="https://ik.imagekit.io/campinaalgarrobo/web/carrusel/5.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
                         </div>
                         <div class="details">
                             <h3 class="font-whisper text-4xl text-black">Playa</h3>
@@ -401,7 +416,7 @@
                     </div>
                     <div class="swiper-slide aspect-square">
                         <div class="image-wrapper aspect-square ">
-                            <img class="" src="https://ik.imagekit.io/kirt8tkpk/img/slider/6.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
+                            <img class="" src="https://ik.imagekit.io/campinaalgarrobo/web/carrusel/6.png?tr=w-600,c-at_max,q-75,f-auto" alt="" loading="lazy">
                         </div>
                         <div class="details">
                             <h3 class="font-whisper text-4xl text-black">Bosques</h3> 
@@ -445,25 +460,25 @@
                 </svg>
             </div>
 
-                     <img id="imgRecintoActual" src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero.webp" alt="Recinto" class="w-full h-full relative transition-opacity duration-500 ease-in-out" loading="lazy">
+                     <img id="imgRecintoActual" src="https://ik.imagekit.io/campinaalgarrobo/web/mapa/mapa.webp" alt="Recinto" class="w-full h-full relative transition-opacity duration-500 ease-in-out" loading="lazy">
 
-                    <img id="imgRecinto1" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero1.webp" alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto1" data-src="https://ik.imagekit.io/campinaalgarrobo/web/mapa/mapa1.webp" alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto2" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero2.webp" alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto2" data-src="https://ik.imagekit.io/campinaalgarrobo/web/mapa/mapa2.webp" alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto3" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero3.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto3" data-src="https://ik.imagekit.io/campinaalgarrobo/web/mapa/mapa3.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto4" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero4.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto4" data-src="https://ik.imagekit.io/campinaalgarrobo/web/mapa/mapa4.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto5" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero5.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto5" data-src="https://ik.imagekit.io/campinaalgarrobo/web/mapa/mapa5.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto6" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero6.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto6" data-src="https://ik.imagekit.io/campinaalgarrobo/web/mapa/mapa6.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto7" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero7.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto7" data-src="https://ik.imagekit.io/campinaalgarrobo/web/mapa/mapa7.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto8" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero8.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
+                    <img id="imgRecinto8" data-src="https://ik.imagekit.io/campinaalgarrobo/web/mapa/mapa8.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20" loading="lazy">
 
-                    <img id="imgRecinto9" loading="lazy" data-src="https://ik.imagekit.io/kirt8tkpk/img/recintoEntero9.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20">
+                    <img id="imgRecinto9" loading="lazy" data-src="https://ik.imagekit.io/campinaalgarrobo/web/mapa/mapa9.webp"alt="Recinto" class="pointer-events-none absolute object-contain  w-full h-full    top-0 left-0 opacity-0 transition-opacity duration-500 ease-in-out z-20">
         </div>
     </div>
 </section>
@@ -496,7 +511,7 @@
                     <!-- Fotos: se deslizan con el dedo o con las flechas, y se amplían al tocarlas -->
                     <div class="gl-pista">
                         <div class="gl-item">
-                            <video id="videoCabana" class="cursor-pointer" loop muted playsinline preload="none" poster="https://ik.imagekit.io/campinaalgarrobo/img/cabana-chica/1.jpg?tr=w-1000,c-at_max,q-75,f-auto" src="https://ik.imagekit.io/kirt8tkpk/video/videocanba%C3%B1achica.mp4"></video>
+                            <video id="videoCabana" class="cursor-pointer" loop muted playsinline preload="none" poster="https://ik.imagekit.io/campinaalgarrobo/img/cabana-chica/1.jpg?tr=w-1000,c-at_max,q-75,f-auto" src="https://ik.imagekit.io/campinaalgarrobo/web/video/cabana-chica.mp4"></video>
                             <button type="button" id="btnPlayCabana" class="gl-play"><span aria-hidden="true">&#9654;</span> Ver video</button>
                             <button type="button" id="btnMuteCabana" class="absolute bottom-4 right-4 z-40 p-2 text-white bg-black/60 hover:bg-black/80 rounded-full cursor-pointer transition duration-300 focus:outline-none" aria-label="Activar o desactivar sonido">
                                 <svg id="iconMutedCabana" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -521,7 +536,7 @@
 
                 
                 <div class="al-texto flex flex-col bg-none w-full mt-2 md:h-1/2 lg:h-[95%] lg:w-[30%] text-black flex-grow rounded-lg relative items-center   overflow-auto">
-                    <div class="z-0  absolute inset-0 bg-black opacity-0"></div>
+                    
                     <h3 id="tituloCabanas" class="solo-lector z-10 text-4xl md:text-4xl lg:text-5xl text-fondoCrema font-whisper">Selecciona la cabaña</h3>
                     <select id="selectCabanas" hidden aria-label="Selecciona la cabaña" class="">
                         <option class="font-antic" value="cabaña de 2 a 5 personas" selected="">Cabañas de 2 a 5 personas</option>
@@ -585,7 +600,7 @@
 
                 
                 <div class="al-texto flex flex-col bg-none  w-full mt-4 md:h-1/2 lg:h-[95%] lg:w-1/3 text-black flex-grow rounded-md relative items-center lg:m-4 overflow-auto">
-                    <div class="z-0 absolute inset-0 bg-black opacity-0"></div>
+                    
                     <h3 id="tituloSuites" class="solo-lector z-10 backtext-center text-4xl md:text-4xl lg:text-5xl text-black font-whisper">Selecciona la suite</h3>
                     <select id="selectSuites" hidden aria-label="Selecciona la suite" class="">
                         <option class="font-antic" value="Jardín de 1 a 2 personas" selected>Suite Jardín (1er piso, admite niños) </option>
@@ -627,7 +642,7 @@
                 
                 <div id="instalacionJardin" class="flip-container flex w-full h-1/5 lg:h-[200%] lg:w-[22%] lg:mx-2 lg:aspect-square overflow-hidden relative mb-4 lg:mb-0">
                     <div class="flipper">
-                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/kirt8tkpk/img/instalaciones/jardin.webp?tr=w-700,c-at_max,q-75,f-auto" alt="Jardines y senderos de La Campiña" loading="lazy">
+                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/campinaalgarrobo/web/instalaciones/jardin.webp?tr=w-700,c-at_max,q-75,f-auto" alt="Jardines y senderos de La Campiña" loading="lazy">
                         <div class="absolute inset-0 bg-black opacity-40" style="pointer-events: none;"></div>
                         <div class="absolute inset-0 flex items-center justify-center text-white" style="pointer-events: none;">
                             <span class="text-4xl font-whisper">Jardines y senderos</span>
@@ -637,7 +652,7 @@
     
                 <div id="instalacionPiscina" class="flip-container flex w-full h-1/5 lg:h-[200%] lg:w-[22%] lg:mx-2 lg:aspect-square overflow-hidden relative mb-4 lg:mb-0">
                     <div class="flipper">
-                        <img class="imgInstalacion w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/kirt8tkpk/img/instalaciones/Piscina1.webp?tr=w-700,c-at_max,q-75,f-auto" alt="Piscinas de La Campiña" loading="lazy">
+                        <img class="imgInstalacion w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/campinaalgarrobo/web/instalaciones/piscina.webp?tr=w-700,c-at_max,q-75,f-auto" alt="Piscinas de La Campiña" loading="lazy">
                         <div class="absolute inset-0 bg-black opacity-40" style="pointer-events: none;"></div>
                         <div class="absolute inset-0 flex items-center justify-center text-white" style="pointer-events: none;">
                             <span class="text-4xl font-whisper">Piscinas</span>
@@ -647,7 +662,7 @@
                 
                 <div id="instalacionJuegos" class="flip-container flex w-full h-1/5 lg:h-[200%] lg:w-[22%] lg:mx-2 lg:aspect-square overflow-hidden relative mb-4 lg:mb-0">
                     <div class="flipper">
-                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/kirt8tkpk/img/instalaciones/JuegosNinos.webp?v=2&tr=w-700,c-at_max,q-75,f-auto" alt="Área de juegos infantiles de La Campiña" loading="lazy">
+                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/campinaalgarrobo/web/instalaciones/juegos.webp?tr=w-700,c-at_max,q-75,f-auto" alt="Área de juegos infantiles de La Campiña" loading="lazy">
                         <div class="absolute inset-0 bg-black opacity-40" style="pointer-events: none;"></div>
                         <div class="absolute inset-0 flex items-center justify-center text-white" style="pointer-events: none;">
                             <span class="text-4xl font-whisper">Juegos para niños</span>
@@ -657,7 +672,7 @@
             
                 <div id="instalacionQuincho" class="flip-container flex w-full h-1/5 lg:h-[200%] lg:w-[22%] lg:mx-2 lg:aspect-square overflow-hidden relative mb-4 lg:mb-0">
                     <div class="flipper">
-                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/kirt8tkpk/img/instalaciones/Quincho.webp?v=2&tr=w-700,c-at_max,q-75,f-auto" alt="Quinchos de La Campiña" loading="lazy">
+                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/campinaalgarrobo/web/instalaciones/quincho.webp?tr=w-700,c-at_max,q-75,f-auto" alt="Quinchos de La Campiña" loading="lazy">
                         <div class="absolute inset-0 bg-black opacity-40" style="pointer-events: none;"></div>
                         <div class="absolute inset-0 flex items-center justify-center text-white" style="pointer-events: none;">
                             <span class="text-4xl font-whisper">Quinchos</span>
@@ -668,7 +683,7 @@
             
             <div id="instalacionAmenidades" class="flip-container relative flex h-1/5 w-full lg:mt-4 lg:h-1/3 lg:w-[92%] md:flex-row md:justify-between overflow-hidden">
                     <div class="flipper">
-                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/kirt8tkpk/img/foto1.webp?tr=w-1000,c-at_max,q-70,f-auto" alt="Amenidades y servicios adicionales de La Campiña" loading="lazy">
+                        <img class="w-full h-full object-cover transition-transform duration-300 ease-in-out" src="https://ik.imagekit.io/campinaalgarrobo/web/portada/foto1.webp?tr=w-1000,c-at_max,q-70,f-auto" alt="Amenidades y servicios adicionales de La Campiña" loading="lazy">
                         <div class="absolute inset-0 bg-black opacity-40" style="pointer-events: none;"></div>
                         <div class="absolute inset-0 flex items-center justify-center text-white" style="pointer-events: none;">
                             <span class="text-4xl md:text-5xl lg:text-7xl font-whisper text-center">Amenidades y Servicios adicionales</span>
@@ -691,7 +706,7 @@
                 <ul class="w-full relative flex flex-wrap flex-row md:h-full lg:space-y-2  md:items-center justify-center md:flex-col gap-0 lg:gap-2 overflow-hidden  sm:space-y-0 ">
                 <li class="w-[45%] md:w-full flex flex-col items-center justify-center md:py-4">
                 <button type="button" class="togglePanoramas rounded-md md:rounded-full flex flex-col md:flex-row items-center p-1 justify-center w-full h-full md:h-30 md:p-4 text-base text-white transition duration-75 group bg-[#F2C078] shadow-lg">
-                            <img src="https://ik.imagekit.io/kirt8tkpk/img/iconos/playas.png?tr=w-80,f-auto" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
+                            <img src="https://ik.imagekit.io/campinaalgarrobo/web/iconos/playas.png?tr=w-80,f-auto" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
 
                             <span class="text-center flex-1 font-antic font-bold md:ms-3  rtl:text-right whitespace-nowrap tracking-widest text-xs md:text-sm lg:text-base text-black">Playas<br>Caminables</span>
                                
@@ -734,7 +749,7 @@
                       </li>
                       <li class="w-[45%] md:w-full flex flex-col items-center justify-center md:py-4">
                         <button type="button" class="togglePanoramas rounded-md md:rounded-full flex flex-col md:flex-row items-center p-1 justify-center w-full h-full md:h-30 md:p-4 text-base text-white transition duration-75 group bg-[#FAEDCA] shadow-lg">
-                            <img src="https://ik.imagekit.io/kirt8tkpk/img/iconos/verano.png?tr=w-80,f-auto" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
+                            <img src="https://ik.imagekit.io/campinaalgarrobo/web/iconos/verano.png?tr=w-80,f-auto" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
                                                        <span class="text-center flex-1 font-antic font-bold md:ms-3  rtl:text-right whitespace-nowrap tracking-widest text-xs md:text-sm lg:text-base text-black">Playas<br>para Baño</span>
                                
                          </button>
@@ -753,7 +768,7 @@
                      </li>
                      <li class="w-[45%] md:w-full flex flex-col items-center justify-center md:py-4">
                         <button type="button" class="togglePanoramas rounded-md md:rounded-full flex flex-col md:flex-row items-center p-1 justify-center w-full h-full  md:p-4 text-base text-white transition duration-75 group bg-[#C1DBB3] shadow-lg">
-                            <img src="https://ik.imagekit.io/kirt8tkpk/img/iconos/actividades.png?tr=w-80,f-auto" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
+                            <img src="https://ik.imagekit.io/campinaalgarrobo/web/iconos/actividades.png?tr=w-80,f-auto" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
                             <span class="text-center flex-1 font-antic font-bold md:ms-3  rtl:text-right whitespace-nowrap tracking-widest text-xs md:text-sm lg:text-base text-black">Actividades</span>
                             
                         </button>
@@ -779,7 +794,7 @@
                      </li>
                      <li class="w-[45%] md:w-full flex flex-col items-center justify-center md:py-4">
                         <button type="button" class="togglePanoramas rounded-md md:rounded-full flex flex-col md:flex-row items-center p-1 justify-center w-full h-full  md:h-30 md:p-4 text-base text-white transition duration-75 bg-[#7EBC89] shadow-xl">
-                            <img src="https://ik.imagekit.io/kirt8tkpk/img/iconos/camera.png?tr=w-80,f-auto" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
+                            <img src="https://ik.imagekit.io/campinaalgarrobo/web/iconos/camera.png?tr=w-80,f-auto" alt="Playas" class="w-5 h-5 md:w-10 md:h-10">
                             <span class="text-center flex-1 font-antic font-bold md:ms-3  rtl:text-right whitespace-nowrap tracking-widest text-xs md:text-sm lg:text-base text-black">Atractivos<br>Turísticos</span>
                              
                             </button>
@@ -881,7 +896,7 @@
                 
                 <div class="w-full md:w-1/3 flex flex-col items-center justify-center">
                     <div class="w-1/2 md:w-1/2 lg:w-1/3">
-                        <img loading="lazy" src="https://ik.imagekit.io/kirt8tkpk/img/Logo.png?tr=w-400,c-at_max,f-auto" alt="Logo" class="w-full h-auto mx-auto rounded-full">
+                        <img loading="lazy" src="https://ik.imagekit.io/campinaalgarrobo/web/logos/logo.png?tr=w-400,c-at_max,f-auto" alt="Logo" class="w-full h-auto mx-auto rounded-full">
                     </div>
                 </div>
     
@@ -894,7 +909,7 @@
                 <div class="w-full md:w-1/3 flex flex-col items-center justify-center">
                     <p class="font-bold font-whisper text-5xl text-center text-fondoCrema">Nuestras Redes</p>
                     <a href="https://linktr.ee/cabanaslacampina.cl" class="font-antic md:text-xl text-center text-fondoCrema">
-                        <img loading="lazy" src="https://ik.imagekit.io/kirt8tkpk/img/Linktree_logo.svg.png" class="w-1/3 mx-auto" alt="">
+                        <img loading="lazy" src="https://ik.imagekit.io/campinaalgarrobo/web/logos/linktree.png" class="w-1/3 mx-auto" alt="">
                     </a>
                 </div>
             </div>   
@@ -949,6 +964,7 @@
                 <option value="Suite Balcón" data-tipo="suite">Suite Balcón (1 a 2 personas)</option>
                 <option value="Aún no lo decido" data-tipo="nose">Aún no lo decido</option>
             </select>
+            <div id="rsResumen" aria-live="polite"></div>
         </div>
         <div class="rs-fila">
             <div class="rs-campo"><label for="rsLlegada">Llegada</label><input type="date" id="rsLlegada"></div>
@@ -979,7 +995,10 @@
     </form>
 </div>
 
+<div id="avisoElegir" role="status">Mire primero las fotos y lo que incluye cada alojamiento. Cuando elija uno, toque <b>Cotizar/Reservar</b>.<button type="button" aria-label="Cerrar aviso">&times;</button></div>
+
 <script type="module" src="./src/js/script.js"></script>
+<script src="/src/js/whatsapp.js" defer></script>
 
 
 

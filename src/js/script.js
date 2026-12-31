@@ -696,13 +696,14 @@ menuLinks.forEach(link => {
 
 /* FUNCION PARA NAVBAR */
 document.addEventListener('DOMContentLoaded', () => {
-    const navbarLinks = document.querySelectorAll('#navbar a, #navbar2 a,#botonBanner, #botonPopup, #mobile-menu a, #botonBajada a, #botonBajada2 a'); // Selecciona todos los enlaces del navbar y el botón con ID
+    const navbarLinks = document.querySelectorAll('#navbar a, #navbar2 a, #accesosPortada a, #botonBanner, #botonPopup, #mobile-menu a, #botonBajada a, #botonBajada2 a'); // Selecciona todos los enlaces del navbar y el botón con ID
 
     navbarLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             const destino = this.getAttribute('href');
             if (!destino.startsWith('#') || destino === '#reservar') return; // Tarifas, Términos y Reservar funcionan por su cuenta
             e.preventDefault(); // Evitar el comportamiento predeterminado del enlace
+            if (destino === '#carrusel') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } // "La Campiña": vuelve al inicio de la página
             console.log(`Clicked link: ${this.getAttribute('href')}`); // Verificar el clic
 
             const targetId = this.getAttribute('href'); // Obtiene el ID del destino
@@ -715,7 +716,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             
             const navbar = document.getElementById("navbar");
-            let navbarHeight = navbar ? navbar.offsetHeight : 0; // Cambiar a let para permitir la reasignación
+            let navbarHeight = (navbar && navbar.offsetHeight) || 40; // Cambiar a let para permitir la reasignación
             
             // Establecer navbarHeight en 40 solo si el enlace tiene la clase 'animate-bounce'
             if (link.classList.contains('animate-bounce')) {
@@ -724,7 +725,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Verificar si el enlace pertenece a navbar2
             if (this.closest('#navbar2')) {
-                navbarHeight = navbar.offsetHeight; // Usar la altura del navbar
+                navbarHeight = navbar.offsetHeight || 40; // Usar la altura del navbar
             }
 
             // Verificar si el h2 existe antes de calcular la posición
@@ -754,6 +755,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const ease = easeInOutCubic(progress); // Función de easing
                 window.scrollTo(0, startPosition + distance * ease); // Desplaza la ventana ajustada por el alto de la navbar
                 if (timeElapsed < duration) requestAnimationFrame(animation); // Continúa la animación
+                else llegarASeccion(targetId.slice(1)); // Corrige si algo cargó en el camino y movió la página
             }
 
             requestAnimationFrame(animation); // Inicia la animación
@@ -764,13 +766,16 @@ document.addEventListener('DOMContentLoaded', () => {
 /* Al llegar desde Tarifas o Términos (/#preguntas, /#panoramas...): deja el título justo bajo el menú
    y corrige la posición mientras la página termina de cargar. Se detiene apenas la persona toca o desplaza. */
 function irASeccionDeLaDireccion() {
-    if (location.hash.length < 2 || location.hash === '#reservar') return;
-    const seccion = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (location.hash === '#reservar') { if (!vioAlojamientos()) mostrarAlojamientosPrimero(true); return; }
+    if (location.hash.length > 1) llegarASeccion(decodeURIComponent(location.hash.slice(1)));
+}
+function llegarASeccion(id) {
+    const seccion = document.getElementById(id);
     const titulo = seccion && seccion.querySelector('h1, h2');
     if (!titulo) return;
     const ubicar = () => {
         const navbar = document.getElementById('navbar');
-        const destino = titulo.getBoundingClientRect().top + window.pageYOffset - (navbar ? navbar.offsetHeight : 0) - 20;
+        const destino = titulo.getBoundingClientRect().top + window.pageYOffset - ((navbar && navbar.offsetHeight) || 40) - 20;
         if (Math.abs(destino - window.pageYOffset) > 2) window.scrollTo({ top: destino, behavior: 'instant' });
     };
     const observador = new ResizeObserver(ubicar);
@@ -997,7 +1002,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     popup.innerHTML = `
                         <div class="smooth-scroll relative flex flex-col items-center justify-center p-4 rounded-md bg-fondoCrema">
                             <button class="absolute top-0 right-[2px] text-black close-popup" id="close-popup">[x]</button>
-                            <img class="m-4 w-64 rounded-xl" src="https://ik.imagekit.io/kirt8tkpk/img/fotosTarjetas/${foundArea.id}.webp" alt="Imagen"><br>
+                            <img class="m-4 w-64 rounded-xl" src="https://ik.imagekit.io/campinaalgarrobo/web/tarjetas/${foundArea.id}.webp" alt="Imagen"><br>
                             <h4 class="font-whisper text-3xl">${nombreInstancias}</h4>
                            
 
@@ -1148,6 +1153,7 @@ function revisarReglas(campo) {
     }
     aviso.textContent = texto;
     aviso.style.display = texto ? 'block' : 'none';
+    mostrarResumen();
     if (texto && campo) (campo.closest('.rs-edades') || campo.closest('.rs-campo')).after(aviso);
 }
 
@@ -1241,15 +1247,84 @@ rs('formReserva').addEventListener('submit', e => {
     if (!window.open(url, '_blank')) window.location.href = url;
 });
 
-// Cualquier enlace a #reservar abre el formulario (también al llegar desde otra página)
+// ---- "Reservar": primero se ven los alojamientos ----
+// Quien aún no ha visto las fotos llega primero a ellas, una sola vez. Si vuelve a tocar "Reservar", se abre el formulario.
+function vioAlojamientos() {
+    try { return sessionStorage.getItem('vioAlojamientos') === '1'; } catch { return !!window.vioAlojamientosAqui; }
+}
+function marcarVistos() {
+    window.vioAlojamientosAqui = true;
+    try { sessionStorage.setItem('vioAlojamientos', '1'); } catch { /* sin almacenamiento, vale para esta visita */ }
+}
+function mostrarAlojamientosPrimero(alLlegar) {
+    marcarVistos();
+    if (location.hash === '#reservar') history.replaceState(null, '', location.pathname);
+    if (alLlegar) llegarASeccion('cabanas');
+    else document.querySelector('#navbar a[href="#cabanas"]').click();
+    const aviso = rs('avisoElegir');
+    aviso.classList.add('visible');
+    setTimeout(() => aviso.classList.remove('visible'), 9000);
+}
+function pedirReserva() {
+    if (vioAlojamientos()) abrirReserva();
+    else mostrarAlojamientosPrimero(false);
+}
+// Se considera visto cuando las fotos o la descripción están 3 segundos en pantalla
+if ('IntersectionObserver' in window) {
+    let espera;
+    const visibles = new Set();
+    const observador = new IntersectionObserver(entradas => {
+        entradas.forEach(e => visibles[e.isIntersecting ? 'add' : 'delete'](e.target));
+        clearTimeout(espera);
+        if (visibles.size) espera = setTimeout(() => { marcarVistos(); observador.disconnect(); }, 3000);
+    }, { threshold: 0.5 });
+    ['animation-carousel', 'animation-carousel-suites', 'parrafoCabanas', 'parrafoSuites'].forEach(id => observador.observe(rs(id)));
+}
+rs('avisoElegir').querySelector('button').addEventListener('click', () => rs('avisoElegir').classList.remove('visible'));
+
+// Cualquier enlace a #reservar (también al llegar desde otra página)
 document.addEventListener('click', e => {
     const enlace = e.target.closest('a[href="#reservar"]');
     if (!enlace) return;
     e.preventDefault();
-    abrirReserva();
+    pedirReserva();
 });
-if (location.hash === '#reservar') abrirReserva();
-window.addEventListener('hashchange', () => { if (location.hash === '#reservar') abrirReserva(); });
+window.addEventListener('hashchange', () => { if (location.hash === '#reservar') pedirReserva(); });
+
+// ---- Resumen del alojamiento dentro del formulario. Sale de FICHAS, no se edita aquí ----
+const ALOJAMIENTOS = {
+    'Cabaña de 2 a 5 personas': ['cabana-chica', 'selectCabanas', 'cabaña de 2 a 5 personas'],
+    'Cabaña de 5 a 8 personas': ['cabana-grande', 'selectCabanas', 'cabaña de 5 a 8 personas'],
+    'Suite Jardín': ['suite-jardin', 'selectSuites', 'Jardín de 1 a 2 personas'],
+    'Suite Clásica': ['suite-clasica', 'selectSuites', 'Clásica de 1 a 2 personas'],
+    'Suite Balcón': ['suite-balcon', 'selectSuites', 'Balcón de 1 a 2 personas'],
+};
+function mostrarResumen() {
+    const valor = rs('rsAlojamiento').value;
+    const caja = rs('rsResumen');
+    const datos = ALOJAMIENTOS[valor];
+    caja.style.display = valor ? 'block' : 'none';
+    if (!valor) return;
+    const enlaces = texto => `<div class="rs-enlaces"><button type="button" id="rsVerFotos">${texto}</button><a href="/tarifas" target="_blank">Ver tarifas</a></div>`;
+    if (!datos) {
+        caja.innerHTML = `<p>Compare las fotos, las camas y lo que incluye cada uno antes de escribirnos.</p>${enlaces('Ver cabañas y suites')}`;
+        return;
+    }
+    const f = FICHAS[datos[0]];
+    const items = [...f.destacados, ...f.incluye.filter(([i]) => i !== 'piscina'), ...f.antes.filter(([i]) => i === 'sinwifi')];
+    caja.innerHTML = `<h3>${f.para}</h3>
+        <ul class="rs-camas">${f.camas.map(([i, cama, personas]) => `<li>${icono(i)}<span>${cama}: <b>${personas}</b></span></li>`).join('')}</ul>
+        <ul class="rs-incluye">${items.map(([i, t]) => `<li>${icono(i)}<span>${t}</span></li>`).join('')}</ul>
+        ${enlaces('Ver fotos y todo lo que incluye')}`;
+}
+rs('rsResumen').addEventListener('click', e => {
+    if (e.target.id !== 'rsVerFotos') return;
+    const datos = ALOJAMIENTOS[rs('rsAlojamiento').value];
+    cerrarReserva(); // Lo que ya se escribió en el formulario se conserva
+    if (datos) document.querySelector(`[data-lista="${datos[1]}"] button[data-valor="${datos[2]}"]`).click();
+    document.querySelector(`#navbar a[href="#${datos && datos[1] === 'selectSuites' ? 'suites' : 'cabanas'}"]`).click();
+});
+if (location.hash === '#reservar' && vioAlojamientos()) abrirReserva();
 
 // ================================================================
 // GALERÍAS DE FOTOS (cabañas y suites) Y FOTO AMPLIADA
@@ -1457,12 +1532,12 @@ selectCabanas.addEventListener('change', () => {
     // Esperar a que termine la animación de desvanecimiento
     setTimeout(() => {
         if (selectCabanas.value === 'cabaña de 5 a 8 personas') {
-            cambiarVideo('https://ik.imagekit.io/kirt8tkpk/video/Caba%C3%B1a%205%20a%208.mp4', `${CARPETA_FOTOS}cabana-grande/1.jpg?v=2`);
+            cambiarVideo('https://ik.imagekit.io/campinaalgarrobo/web/video/cabana-grande.mp4', `${CARPETA_FOTOS}cabana-grande/1.jpg?v=2`);
             ponerFotosCabana(fotosDe('cabana-grande', 'Cabaña de 5 a 8 personas'));
             mostrarFicha('Cabanas', 'cabana-grande');
             titulo.textContent = 'Cabaña de 5 a 8 personas';
         } else {
-            cambiarVideo('https://ik.imagekit.io/kirt8tkpk/video/videocanba%C3%B1achica.mp4', `${CARPETA_FOTOS}cabana-chica/1.jpg`);
+            cambiarVideo('https://ik.imagekit.io/campinaalgarrobo/web/video/cabana-chica.mp4', `${CARPETA_FOTOS}cabana-chica/1.jpg`);
             ponerFotosCabana(fotosDe('cabana-chica', 'Cabaña de 2 a 5 personas'));
             mostrarFicha('Cabanas', 'cabana-chica');
             titulo.textContent = 'Cabaña de 2 a 5 personas';
@@ -1598,11 +1673,11 @@ function crearOverlay(div) {
     let iconoFondo = "";
 
     switch (div.id) {
-        case 'instalacionJardin': nombre = 'Jardines y senderos'; img = 'jardin'; parrafo = parrafoJardin; iconoFondo = iconoPlanta; break;
-        case 'instalacionPiscina': nombre = 'Piscina'; img = 'Piscina1'; parrafo = parrafoPiscina; iconoFondo = iconoPiscina; break;
-        case 'instalacionJuegos': nombre = 'Area de juegos de niños'; img = 'JuegosNinos'; parrafo = parrafoJuegos; iconoFondo = iconoNinos; break;
-        case 'instalacionQuincho': nombre = 'Quinchos'; img = 'Quincho'; parrafo = parrafoQuincho; iconoFondo = iconoQuincho; break;
-        case 'instalacionAmenidades': nombre = 'Amenidades y servicios'; img = 'amenidades'; parrafo = parrafoAmenidades; break;
+        case 'instalacionJardin': nombre = 'Jardines y senderos'; img = 'instalaciones/jardin'; parrafo = parrafoJardin; iconoFondo = iconoPlanta; break;
+        case 'instalacionPiscina': nombre = 'Piscina'; img = 'instalaciones/piscina'; parrafo = parrafoPiscina; iconoFondo = iconoPiscina; break;
+        case 'instalacionJuegos': nombre = 'Area de juegos de niños'; img = 'instalaciones/juegos'; parrafo = parrafoJuegos; iconoFondo = iconoNinos; break;
+        case 'instalacionQuincho': nombre = 'Quinchos'; img = 'instalaciones/quincho'; parrafo = parrafoQuincho; iconoFondo = iconoQuincho; break;
+        case 'instalacionAmenidades': nombre = 'Amenidades y servicios'; img = 'portada/foto1'; parrafo = parrafoAmenidades; break;
     }
 
     const overlay = document.createElement('div');
@@ -1621,7 +1696,7 @@ function crearOverlay(div) {
                 <p class="font-antic text-sm lg:text-lg  w-full px-8 text-center ">${parrafo}</p>
             </div>
             
-            <img src="${tamano(`https://ik.imagekit.io/kirt8tkpk/img/instalaciones/${img}.webp?v=2`, 1200)}" alt="${nombre}" class="relative w-full h-1/2 lg:h-full lg:w-1/2 object-cover overflow-hidden">
+            <img src="${tamano(`https://ik.imagekit.io/campinaalgarrobo/web/${img}.webp`, 1200)}" alt="${nombre}" class="relative w-full h-1/2 lg:h-full lg:w-1/2 object-cover overflow-hidden">
             <button id="close-overlay" style="position: absolute; top: 3px; right: 10px;">${iconoCierre}</button>
         </div>`;
 
@@ -1782,7 +1857,7 @@ let textoPueblitoLosArtesanos=`Este encantador espacio combina arte, naturaleza 
 const htmlImagenes = (nombre) => {
     const imagenes = [];
     for (let i = 1; i <= 4; i++) {
-        const imgSrc = `https://ik.imagekit.io/kirt8tkpk/img/panoramas/${nombre}/${i}.jpg?tr=w-520,q-75,f-webp`;
+        const imgSrc = `https://ik.imagekit.io/campinaalgarrobo/web/panoramas/${nombre.toLowerCase().replace(/ /g, '-')}/${i}.jpg?tr=w-520,q-75,f-webp`;
         imagenes.push(`
             <div class=" flex items-end justify-center relative">
                 <img loading="lazy" class=" h-64 w-64 object-cover" src="${imgSrc}" alt="">

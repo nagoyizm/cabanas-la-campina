@@ -7,25 +7,25 @@ html{
 }
 
   .navbar{
-    background-image: url('https://ik.imagekit.io/kirt8tkpk/img/fondoGroovy2.webp');
+    background-image: url('https://ik.imagekit.io/campinaalgarrobo/web/fondos/fondo2.webp');
     background-repeat: repeat;
   }
 
   #contenedor1{
-    background-image: url('https://ik.imagekit.io/kirt8tkpk/img/fondoGroovy2.webp') ;
+    background-image: url('https://ik.imagekit.io/campinaalgarrobo/web/fondos/fondo2.webp') ;
     background-repeat:repeat;
    
   }
 
   #contenedorintermedio1{
-    background: linear-gradient(to bottom, #2D5132 50%, #E3D7BB 90%),url('https://ik.imagekit.io/kirt8tkpk/img/fondoGroovy.webp');
+    background: linear-gradient(to bottom, #2D5132 50%, #E3D7BB 90%),url('https://ik.imagekit.io/campinaalgarrobo/web/fondos/fondo1.webp');
     background-repeat: repeat;
     background-blend-mode: overlay;
   }
 
 
   #contenedorintermedio2{
-    background: linear-gradient(to bottom, rgba(227, 215, 187, 1) 50%, rgba(255, 255, 255, 0) 100%), url('https://ik.imagekit.io/kirt8tkpk/img/fondoGroovy.webp');
+    background: linear-gradient(to bottom, rgba(227, 215, 187, 1) 50%, rgba(255, 255, 255, 0) 100%), url('https://ik.imagekit.io/campinaalgarrobo/web/fondos/fondo1.webp');
     /* Degradado de color a transparente */
     background-repeat: repeat;
     background-size: cover;
@@ -46,7 +46,7 @@ html{
   }
 
   footer{
-    background-image: url('https://ik.imagekit.io/kirt8tkpk/img/fondoGroovy2.webp') ;
+    background-image: url('https://ik.imagekit.io/campinaalgarrobo/web/fondos/fondo2.webp') ;
     background-repeat:repeat;
    
   }
