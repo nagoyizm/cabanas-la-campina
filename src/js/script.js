@@ -136,7 +136,7 @@ const FICHAS = {
             ['Segundo piso (abierto)', 'dos camas de una plaza.'],
         ],
         incluye: [
-            ['cocina', 'Cocina equipada: vajilla, tetera, refrigerador y microondas'],
+            ['cocina', 'Cocina equipada: 2 ollas, 1 sartén, vajilla, tetera, refrigerador y microondas'],
             ['parrilla', 'Terraza con comedor y quincho privado'],
             ['tv', 'Televisor con DirecTV'],
             ['calor', 'Calefacción'],
@@ -174,7 +174,7 @@ const FICHAS = {
             ['Segundo piso, pieza cerrada', 'dos camas de una plaza.'],
         ],
         incluye: [
-            ['cocina', 'Cocina equipada: vajilla, tetera, refrigerador y microondas'],
+            ['cocina', 'Cocina equipada: 2 ollas, 1 sartén, vajilla, tetera, refrigerador y microondas'],
             ['parrilla', 'Terraza con comedor y quincho privado'],
             ['tv', 'Televisor con DirecTV'],
             ['calor', 'Calefacción'],
